@@ -1,0 +1,28 @@
+{
+  "name": "super-organizer-h5",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "《超级整理师》H5 移动端复刻版 (Vite + TypeScript + PixiJS v8)",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4173",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "art:registry": "python3 tools/art-pipeline/build_registry.py",
+    "art:vector": "python3 tools/art-pipeline/gen_vector_ui_vfx.py",
+    "art:pack": "python3 tools/art-pipeline/process_and_pack.py",
+    "levels:gen": "tsx tools/level-gen/generate_levels.ts"
+  },
+  "dependencies": {
+    "pixi.js": "^8.6.6"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.6",
+    "vitest": "^2.1.8"
+  }
+}

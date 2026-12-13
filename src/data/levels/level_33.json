@@ -1,0 +1,3683 @@
+{
+  "levelId": "level_33",
+  "levelNumber": 33,
+  "chapter": 6,
+  "title": "超级食堂终章",
+  "sceneId": "school_canteen",
+  "sceneName": "学校食堂",
+  "threeStarTimeSec": 505,
+  "activeBoxCount": 2,
+  "initialBufferSlots": 5,
+  "boxQueue": [
+    {
+      "categoryId": "towel",
+      "targetCount": 7
+    },
+    {
+      "categoryId": "paper_wad",
+      "targetCount": 6
+    },
+    {
+      "categoryId": "cup",
+      "targetCount": 6
+    },
+    {
+      "categoryId": "fruit",
+      "targetCount": 7
+    },
+    {
+      "categoryId": "bag",
+      "targetCount": 6
+    },
+    {
+      "categoryId": "keys",
+      "targetCount": 6
+    },
+    {
+      "categoryId": "phone",
+      "targetCount": 6
+    },
+    {
+      "categoryId": "magazine",
+      "targetCount": 6
+    },
+    {
+      "categoryId": "uniform",
+      "targetCount": 6
+    },
+    {
+      "categoryId": "fruit_peel",
+      "targetCount": 6
+    },
+    {
+      "categoryId": "tissue",
+      "targetCount": 6
+    },
+    {
+      "categoryId": "cup",
+      "targetCount": 6
+    },
+    {
+      "categoryId": "keys",
+      "targetCount": 6
+    },
+    {
+      "categoryId": "hat",
+      "targetCount": 6
+    },
+    {
+      "categoryId": "vegetable",
+      "targetCount": 6
+    },
+    {
+      "categoryId": "big_fruit",
+      "targetCount": 6
+    },
+    {
+      "categoryId": "chips",
+      "targetCount": 6
+    },
+    {
+      "categoryId": "paper_wad",
+      "targetCount": 6
+    },
+    {
+      "categoryId": "bag",
+      "targetCount": 6
+    },
+    {
+      "categoryId": "glasses",
+      "targetCount": 6
+    },
+    {
+      "categoryId": "tableware",
+      "targetCount": 6
+    },
+    {
+      "categoryId": "condiment",
+      "targetCount": 6
+    },
+    {
+      "categoryId": "soda_can",
+      "targetCount": 6
+    },
+    {
+      "categoryId": "towel",
+      "targetCount": 6
+    },
+    {
+      "categoryId": "fruit",
+      "targetCount": 6
+    },
+    {
+      "categoryId": "phone",
+      "targetCount": 6
+    },
+    {
+      "categoryId": "magazine",
+      "targetCount": 6
+    },
+    {
+      "categoryId": "uniform",
+      "targetCount": 6
+    },
+    {
+      "categoryId": "fruit_peel",
+      "targetCount": 6
+    },
+    {
+      "categoryId": "tissue",
+      "targetCount": 6
+    },
+    {
+      "categoryId": "cup",
+      "targetCount": 6
+    },
+    {
+      "categoryId": "keys",
+      "targetCount": 6
+    },
+    {
+      "categoryId": "hat",
+      "targetCount": 6
+    },
+    {
+      "categoryId": "vegetable",
+      "targetCount": 6
+    },
+    {
+      "categoryId": "big_fruit",
+      "targetCount": 6
+    },
+    {
+      "categoryId": "chips",
+      "targetCount": 6
+    },
+    {
+      "categoryId": "paper_wad",
+      "targetCount": 6
+    },
+    {
+      "categoryId": "bag",
+      "targetCount": 6
+    },
+    {
+      "categoryId": "glasses",
+      "targetCount": 6
+    },
+    {
+      "categoryId": "tableware",
+      "targetCount": 6
+    },
+    {
+      "categoryId": "condiment",
+      "targetCount": 6
+    },
+    {
+      "categoryId": "soda_can",
+      "targetCount": 6
+    },
+    {
+      "categoryId": "towel",
+      "targetCount": 6
+    },
+    {
+      "categoryId": "fruit",
+      "targetCount": 6
+    },
+    {
+      "categoryId": "phone",
+      "targetCount": 6
+    },
+    {
+      "categoryId": "magazine",
+      "targetCount": 6
+    },
+    {
+      "categoryId": "uniform",
+      "targetCount": 6
+    },
+    {
+      "categoryId": "fruit_peel",
+      "targetCount": 6
+    },
+    {
+      "categoryId": "tissue",
+      "targetCount": 6
+    },
+    {
+      "categoryId": "cup",
+      "targetCount": 6
+    },
+    {
+      "categoryId": "keys",
+      "targetCount": 6
+    },
+    {
+      "categoryId": "hat",
+      "targetCount": 6
+    }
+  ],
+  "items": [
+    {
+      "instanceId": "lv33_it_001",
+      "assetId": "ITEM_CMN_42",
+      "frameName": "item_cmn_phone_pink",
+      "categoryId": "phone",
+      "x": 1994,
+      "y": 532,
+      "rotationDeg": 11,
+      "scale": 0.454,
+      "zIndex": 1
+    },
+    {
+      "instanceId": "lv33_it_002",
+      "assetId": "ITEM_CMN_43",
+      "frameName": "item_cmn_phone_lit",
+      "categoryId": "phone",
+      "x": 2641,
+      "y": 548,
+      "rotationDeg": 14,
+      "scale": 0.484,
+      "zIndex": 2
+    },
+    {
+      "instanceId": "lv33_it_003",
+      "assetId": "ITEM_CMN_05",
+      "frameName": "item_cmn_wad_kraft",
+      "categoryId": "paper_wad",
+      "x": 1910,
+      "y": 555,
+      "rotationDeg": -17,
+      "scale": 0.482,
+      "zIndex": 3
+    },
+    {
+      "instanceId": "lv33_it_004",
+      "assetId": "ITEM_CMN_39",
+      "frameName": "item_cmn_cup_paper_star",
+      "categoryId": "cup",
+      "x": 2751,
+      "y": 556,
+      "rotationDeg": -4,
+      "scale": 0.481,
+      "zIndex": 4
+    },
+    {
+      "instanceId": "lv33_it_005",
+      "assetId": "ITEM_CMN_02",
+      "frameName": "item_cmn_peel_orange",
+      "categoryId": "fruit_peel",
+      "x": 2509,
+      "y": 599,
+      "rotationDeg": -19,
+      "scale": 0.483,
+      "zIndex": 5
+    },
+    {
+      "instanceId": "lv33_it_006",
+      "assetId": "ITEM_CT_19",
+      "frameName": "item_ct_watermelon",
+      "categoryId": "big_fruit",
+      "x": 1820,
+      "y": 606,
+      "rotationDeg": -3,
+      "scale": 0.567,
+      "zIndex": 6
+    },
+    {
+      "instanceId": "lv33_it_007",
+      "assetId": "ITEM_CMN_56",
+      "frameName": "item_cmn_bag_backpack",
+      "categoryId": "bag",
+      "x": 2120,
+      "y": 623,
+      "rotationDeg": 9,
+      "scale": 0.586,
+      "zIndex": 7
+    },
+    {
+      "instanceId": "lv33_it_008",
+      "assetId": "ITEM_CMN_05",
+      "frameName": "item_cmn_wad_kraft",
+      "categoryId": "paper_wad",
+      "x": 2000,
+      "y": 629,
+      "rotationDeg": 8,
+      "scale": 0.464,
+      "zIndex": 8
+    },
+    {
+      "instanceId": "lv33_it_009",
+      "assetId": "ITEM_CMN_50",
+      "frameName": "item_cmn_notebook_spiral",
+      "categoryId": "magazine",
+      "x": 1761,
+      "y": 652,
+      "rotationDeg": 0,
+      "scale": 0.515,
+      "zIndex": 9
+    },
+    {
+      "instanceId": "lv33_it_010",
+      "assetId": "ITEM_CMN_10",
+      "frameName": "item_cmn_can_green_flat",
+      "categoryId": "soda_can",
+      "x": 1933,
+      "y": 653,
+      "rotationDeg": -4,
+      "scale": 0.53,
+      "zIndex": 10
+    },
+    {
+      "instanceId": "lv33_it_011",
+      "assetId": "ITEM_CMN_51",
+      "frameName": "item_cmn_fruit_apple_red",
+      "categoryId": "fruit",
+      "x": 2777,
+      "y": 686,
+      "rotationDeg": 4,
+      "scale": 0.443,
+      "zIndex": 11
+    },
+    {
+      "instanceId": "lv33_it_012",
+      "assetId": "ITEM_CMN_21",
+      "frameName": "item_cmn_tissue_green",
+      "categoryId": "tissue",
+      "x": 2369,
+      "y": 709,
+      "rotationDeg": -7,
+      "scale": 0.545,
+      "zIndex": 12
+    },
+    {
+      "instanceId": "lv33_it_013",
+      "assetId": "ITEM_CMN_26",
+      "frameName": "item_cmn_hat_cap_green",
+      "categoryId": "hat",
+      "x": 2654,
+      "y": 712,
+      "rotationDeg": 9,
+      "scale": 0.531,
+      "zIndex": 13
+    },
+    {
+      "instanceId": "lv33_it_014",
+      "assetId": "ITEM_CMN_49",
+      "frameName": "item_cmn_book_green",
+      "categoryId": "magazine",
+      "x": 2454,
+      "y": 715,
+      "rotationDeg": -19,
+      "scale": 0.506,
+      "zIndex": 14
+    },
+    {
+      "instanceId": "lv33_it_015",
+      "assetId": "ITEM_CT_14",
+      "frameName": "item_ct_uniform_drape",
+      "categoryId": "uniform",
+      "x": 2076,
+      "y": 725,
+      "rotationDeg": -9,
+      "scale": 0.584,
+      "zIndex": 15
+    },
+    {
+      "instanceId": "lv33_it_016",
+      "assetId": "ITEM_CT_20",
+      "frameName": "item_ct_durian",
+      "categoryId": "big_fruit",
+      "x": 2876,
+      "y": 729,
+      "rotationDeg": 8,
+      "scale": 0.607,
+      "zIndex": 16
+    },
+    {
+      "instanceId": "lv33_it_017",
+      "assetId": "ITEM_CT_14",
+      "frameName": "item_ct_uniform_drape",
+      "categoryId": "uniform",
+      "x": 1673,
+      "y": 732,
+      "rotationDeg": 6,
+      "scale": 0.61,
+      "zIndex": 17
+    },
+    {
+      "instanceId": "lv33_it_018",
+      "assetId": "ITEM_CMN_54",
+      "frameName": "item_cmn_fruit_pitaya",
+      "categoryId": "fruit",
+      "x": 1833,
+      "y": 739,
+      "rotationDeg": -4,
+      "scale": 0.537,
+      "zIndex": 18
+    },
+    {
+      "instanceId": "lv33_it_019",
+      "assetId": "ITEM_CMN_50",
+      "frameName": "item_cmn_notebook_spiral",
+      "categoryId": "magazine",
+      "x": 2187,
+      "y": 762,
+      "rotationDeg": 4,
+      "scale": 0.536,
+      "zIndex": 19
+    },
+    {
+      "instanceId": "lv33_it_020",
+      "assetId": "ITEM_CT_16",
+      "frameName": "item_ct_soy_sauce",
+      "categoryId": "condiment",
+      "x": 2569,
+      "y": 767,
+      "rotationDeg": 5,
+      "scale": 0.454,
+      "zIndex": 20
+    },
+    {
+      "instanceId": "lv33_it_021",
+      "assetId": "ITEM_CMN_09",
+      "frameName": "item_cmn_can_purple",
+      "categoryId": "soda_can",
+      "x": 1552,
+      "y": 780,
+      "rotationDeg": 6,
+      "scale": 0.507,
+      "zIndex": 21
+    },
+    {
+      "instanceId": "lv33_it_022",
+      "assetId": "ITEM_CT_14",
+      "frameName": "item_ct_uniform_drape",
+      "categoryId": "uniform",
+      "x": 2785,
+      "y": 781,
+      "rotationDeg": 3,
+      "scale": 0.573,
+      "zIndex": 22
+    },
+    {
+      "instanceId": "lv33_it_023",
+      "assetId": "ITEM_CMN_26",
+      "frameName": "item_cmn_hat_cap_green",
+      "categoryId": "hat",
+      "x": 1965,
+      "y": 809,
+      "rotationDeg": 7,
+      "scale": 0.532,
+      "zIndex": 23
+    },
+    {
+      "instanceId": "lv33_it_024",
+      "assetId": "ITEM_CT_15",
+      "frameName": "item_ct_uniform_fold",
+      "categoryId": "uniform",
+      "x": 2068,
+      "y": 815,
+      "rotationDeg": 2,
+      "scale": 0.583,
+      "zIndex": 24
+    },
+    {
+      "instanceId": "lv33_it_025",
+      "assetId": "ITEM_CT_19",
+      "frameName": "item_ct_watermelon",
+      "categoryId": "big_fruit",
+      "x": 2294,
+      "y": 818,
+      "rotationDeg": 9,
+      "scale": 0.581,
+      "zIndex": 25
+    },
+    {
+      "instanceId": "lv33_it_026",
+      "assetId": "ITEM_CMN_22",
+      "frameName": "item_cmn_tissue_roll",
+      "categoryId": "tissue",
+      "x": 2427,
+      "y": 847,
+      "rotationDeg": 5,
+      "scale": 0.512,
+      "zIndex": 26
+    },
+    {
+      "instanceId": "lv33_it_027",
+      "assetId": "ITEM_CMN_21",
+      "frameName": "item_cmn_tissue_green",
+      "categoryId": "tissue",
+      "x": 1639,
+      "y": 850,
+      "rotationDeg": 8,
+      "scale": 0.546,
+      "zIndex": 27
+    },
+    {
+      "instanceId": "lv33_it_028",
+      "assetId": "ITEM_CT_18",
+      "frameName": "item_ct_chili_jar",
+      "categoryId": "condiment",
+      "x": 1799,
+      "y": 852,
+      "rotationDeg": -9,
+      "scale": 0.444,
+      "zIndex": 28
+    },
+    {
+      "instanceId": "lv33_it_029",
+      "assetId": "ITEM_CT_14",
+      "frameName": "item_ct_uniform_drape",
+      "categoryId": "uniform",
+      "x": 2539,
+      "y": 852,
+      "rotationDeg": 7,
+      "scale": 0.571,
+      "zIndex": 29
+    },
+    {
+      "instanceId": "lv33_it_030",
+      "assetId": "ITEM_CMN_49",
+      "frameName": "item_cmn_book_green",
+      "categoryId": "magazine",
+      "x": 2641,
+      "y": 857,
+      "rotationDeg": 2,
+      "scale": 0.547,
+      "zIndex": 30
+    },
+    {
+      "instanceId": "lv33_it_031",
+      "assetId": "ITEM_CMN_45",
+      "frameName": "item_cmn_glasses_gold",
+      "categoryId": "glasses",
+      "x": 1539,
+      "y": 880,
+      "rotationDeg": 4,
+      "scale": 0.444,
+      "zIndex": 31
+    },
+    {
+      "instanceId": "lv33_it_032",
+      "assetId": "ITEM_CT_15",
+      "frameName": "item_ct_uniform_fold",
+      "categoryId": "uniform",
+      "x": 1910,
+      "y": 893,
+      "rotationDeg": 2,
+      "scale": 0.62,
+      "zIndex": 32
+    },
+    {
+      "instanceId": "lv33_it_033",
+      "assetId": "ITEM_CT_14",
+      "frameName": "item_ct_uniform_drape",
+      "categoryId": "uniform",
+      "x": 1370,
+      "y": 900,
+      "rotationDeg": 6,
+      "scale": 0.591,
+      "zIndex": 33
+    },
+    {
+      "instanceId": "lv33_it_034",
+      "assetId": "ITEM_CMN_57",
+      "frameName": "item_cmn_bag_canvas_cherry",
+      "categoryId": "bag",
+      "x": 1657,
+      "y": 939,
+      "rotationDeg": 2,
+      "scale": 0.625,
+      "zIndex": 34
+    },
+    {
+      "instanceId": "lv33_it_035",
+      "assetId": "ITEM_CMN_43",
+      "frameName": "item_cmn_phone_lit",
+      "categoryId": "phone",
+      "x": 2309,
+      "y": 942,
+      "rotationDeg": -12,
+      "scale": 0.465,
+      "zIndex": 35
+    },
+    {
+      "instanceId": "lv33_it_036",
+      "assetId": "ITEM_CMN_20",
+      "frameName": "item_cmn_tissue_blue",
+      "categoryId": "tissue",
+      "x": 1841,
+      "y": 955,
+      "rotationDeg": 4,
+      "scale": 0.554,
+      "zIndex": 36
+    },
+    {
+      "instanceId": "lv33_it_037",
+      "assetId": "ITEM_CMN_57",
+      "frameName": "item_cmn_bag_canvas_cherry",
+      "categoryId": "bag",
+      "x": 1248,
+      "y": 959,
+      "rotationDeg": -6,
+      "scale": 0.611,
+      "zIndex": 37
+    },
+    {
+      "instanceId": "lv33_it_038",
+      "assetId": "ITEM_CT_15",
+      "frameName": "item_ct_uniform_fold",
+      "categoryId": "uniform",
+      "x": 2401,
+      "y": 964,
+      "rotationDeg": -9,
+      "scale": 0.57,
+      "zIndex": 38
+    },
+    {
+      "instanceId": "lv33_it_039",
+      "assetId": "ITEM_CMN_44",
+      "frameName": "item_cmn_glasses_black",
+      "categoryId": "glasses",
+      "x": 1731,
+      "y": 975,
+      "rotationDeg": -16,
+      "scale": 0.461,
+      "zIndex": 39
+    },
+    {
+      "instanceId": "lv33_it_040",
+      "assetId": "ITEM_CMN_22",
+      "frameName": "item_cmn_tissue_roll",
+      "categoryId": "tissue",
+      "x": 1475,
+      "y": 997,
+      "rotationDeg": 6,
+      "scale": 0.526,
+      "zIndex": 40
+    },
+    {
+      "instanceId": "lv33_it_041",
+      "assetId": "ITEM_CMN_25",
+      "frameName": "item_cmn_towel_stripe",
+      "categoryId": "towel",
+      "x": 2001,
+      "y": 1024,
+      "rotationDeg": 20,
+      "scale": 0.518,
+      "zIndex": 41
+    },
+    {
+      "instanceId": "lv33_it_042",
+      "assetId": "ITEM_CT_17",
+      "frameName": "item_ct_salt_shaker",
+      "categoryId": "condiment",
+      "x": 1339,
+      "y": 1036,
+      "rotationDeg": -8,
+      "scale": 0.478,
+      "zIndex": 42
+    },
+    {
+      "instanceId": "lv33_it_043",
+      "assetId": "ITEM_CMN_29",
+      "frameName": "item_cmn_hat_straw",
+      "categoryId": "hat",
+      "x": 1638,
+      "y": 1062,
+      "rotationDeg": -6,
+      "scale": 0.528,
+      "zIndex": 43
+    },
+    {
+      "instanceId": "lv33_it_044",
+      "assetId": "ITEM_CMN_01",
+      "frameName": "item_cmn_peel_banana",
+      "categoryId": "fruit_peel",
+      "x": 911,
+      "y": 1063,
+      "rotationDeg": 4,
+      "scale": 0.472,
+      "zIndex": 44
+    },
+    {
+      "instanceId": "lv33_it_045",
+      "assetId": "ITEM_CMN_43",
+      "frameName": "item_cmn_phone_lit",
+      "categoryId": "phone",
+      "x": 1754,
+      "y": 1073,
+      "rotationDeg": -8,
+      "scale": 0.466,
+      "zIndex": 45
+    },
+    {
+      "instanceId": "lv33_it_046",
+      "assetId": "ITEM_CMN_06",
+      "frameName": "item_cmn_wad_pink",
+      "categoryId": "paper_wad",
+      "x": 1563,
+      "y": 1075,
+      "rotationDeg": 14,
+      "scale": 0.451,
+      "zIndex": 46
+    },
+    {
+      "instanceId": "lv33_it_047",
+      "assetId": "ITEM_CMN_47",
+      "frameName": "item_cmn_book_open_plant",
+      "categoryId": "magazine",
+      "x": 2726,
+      "y": 1101,
+      "rotationDeg": -4,
+      "scale": 0.608,
+      "zIndex": 47
+    },
+    {
+      "instanceId": "lv33_it_048",
+      "assetId": "ITEM_CT_13",
+      "frameName": "item_ct_veg_garlic",
+      "categoryId": "vegetable",
+      "x": 847,
+      "y": 1101,
+      "rotationDeg": -2,
+      "scale": 0.488,
+      "zIndex": 48
+    },
+    {
+      "instanceId": "lv33_it_049",
+      "assetId": "ITEM_CMN_06",
+      "frameName": "item_cmn_wad_pink",
+      "categoryId": "paper_wad",
+      "x": 1919,
+      "y": 1103,
+      "rotationDeg": -4,
+      "scale": 0.474,
+      "zIndex": 49
+    },
+    {
+      "instanceId": "lv33_it_050",
+      "assetId": "ITEM_CMN_03",
+      "frameName": "item_cmn_peel_pineapple",
+      "categoryId": "fruit_peel",
+      "x": 1460,
+      "y": 1125,
+      "rotationDeg": 6,
+      "scale": 0.487,
+      "zIndex": 50
+    },
+    {
+      "instanceId": "lv33_it_051",
+      "assetId": "ITEM_CMN_24",
+      "frameName": "item_cmn_towel_pink",
+      "categoryId": "towel",
+      "x": 914,
+      "y": 1175,
+      "rotationDeg": -25,
+      "scale": 0.585,
+      "zIndex": 51
+    },
+    {
+      "instanceId": "lv33_it_052",
+      "assetId": "ITEM_CMN_31",
+      "frameName": "item_cmn_key_car",
+      "categoryId": "keys",
+      "x": 791,
+      "y": 1176,
+      "rotationDeg": -9,
+      "scale": 0.485,
+      "zIndex": 52
+    },
+    {
+      "instanceId": "lv33_it_053",
+      "assetId": "ITEM_CT_17",
+      "frameName": "item_ct_salt_shaker",
+      "categoryId": "condiment",
+      "x": 2494,
+      "y": 1195,
+      "rotationDeg": 6,
+      "scale": 0.446,
+      "zIndex": 53
+    },
+    {
+      "instanceId": "lv33_it_054",
+      "assetId": "ITEM_CT_05",
+      "frameName": "item_ct_lunchbox",
+      "categoryId": "tableware",
+      "x": 1031,
+      "y": 1198,
+      "rotationDeg": 8,
+      "scale": 0.515,
+      "zIndex": 54
+    },
+    {
+      "instanceId": "lv33_it_055",
+      "assetId": "ITEM_CMN_56",
+      "frameName": "item_cmn_bag_backpack",
+      "categoryId": "bag",
+      "x": 2074,
+      "y": 1205,
+      "rotationDeg": 9,
+      "scale": 0.596,
+      "zIndex": 55
+    },
+    {
+      "instanceId": "lv33_it_056",
+      "assetId": "ITEM_CMN_02",
+      "frameName": "item_cmn_peel_orange",
+      "categoryId": "fruit_peel",
+      "x": 1610,
+      "y": 1205,
+      "rotationDeg": 16,
+      "scale": 0.458,
+      "zIndex": 56
+    },
+    {
+      "instanceId": "lv33_it_057",
+      "assetId": "ITEM_CMN_08",
+      "frameName": "item_cmn_can_red",
+      "categoryId": "soda_can",
+      "x": 613,
+      "y": 1209,
+      "rotationDeg": -1,
+      "scale": 0.516,
+      "zIndex": 57
+    },
+    {
+      "instanceId": "lv33_it_058",
+      "assetId": "ITEM_CT_11",
+      "frameName": "item_ct_veg_carrot",
+      "categoryId": "vegetable",
+      "x": 1509,
+      "y": 1216,
+      "rotationDeg": -10,
+      "scale": 0.462,
+      "zIndex": 58
+    },
+    {
+      "instanceId": "lv33_it_059",
+      "assetId": "ITEM_CMN_14",
+      "frameName": "item_cmn_chips_can_red",
+      "categoryId": "chips",
+      "x": 693,
+      "y": 1232,
+      "rotationDeg": 9,
+      "scale": 0.502,
+      "zIndex": 59
+    },
+    {
+      "instanceId": "lv33_it_060",
+      "assetId": "ITEM_CT_09",
+      "frameName": "item_ct_veg_eggplant",
+      "categoryId": "vegetable",
+      "x": 2756,
+      "y": 1255,
+      "rotationDeg": 7,
+      "scale": 0.506,
+      "zIndex": 60
+    },
+    {
+      "instanceId": "lv33_it_061",
+      "assetId": "ITEM_CT_07",
+      "frameName": "item_ct_flask_grey",
+      "categoryId": "tableware",
+      "x": 545,
+      "y": 1256,
+      "rotationDeg": 0,
+      "scale": 0.545,
+      "zIndex": 61
+    },
+    {
+      "instanceId": "lv33_it_062",
+      "assetId": "ITEM_CMN_24",
+      "frameName": "item_cmn_towel_pink",
+      "categoryId": "towel",
+      "x": 847,
+      "y": 1256,
+      "rotationDeg": -25,
+      "scale": 0.606,
+      "zIndex": 62
+    },
+    {
+      "instanceId": "lv33_it_063",
+      "assetId": "ITEM_CMN_18",
+      "frameName": "item_cmn_chips_bag_orange",
+      "categoryId": "chips",
+      "x": 1768,
+      "y": 1265,
+      "rotationDeg": -3,
+      "scale": 0.516,
+      "zIndex": 63
+    },
+    {
+      "instanceId": "lv33_it_064",
+      "assetId": "ITEM_CMN_21",
+      "frameName": "item_cmn_tissue_green",
+      "categoryId": "tissue",
+      "x": 1314,
+      "y": 1277,
+      "rotationDeg": 8,
+      "scale": 0.507,
+      "zIndex": 64
+    },
+    {
+      "instanceId": "lv33_it_065",
+      "assetId": "ITEM_CMN_41",
+      "frameName": "item_cmn_phone_black",
+      "categoryId": "phone",
+      "x": 1887,
+      "y": 1287,
+      "rotationDeg": 13,
+      "scale": 0.452,
+      "zIndex": 65
+    },
+    {
+      "instanceId": "lv33_it_066",
+      "assetId": "ITEM_CMN_45",
+      "frameName": "item_cmn_glasses_gold",
+      "categoryId": "glasses",
+      "x": 2452,
+      "y": 1288,
+      "rotationDeg": -14,
+      "scale": 0.456,
+      "zIndex": 66
+    },
+    {
+      "instanceId": "lv33_it_067",
+      "assetId": "ITEM_CMN_51",
+      "frameName": "item_cmn_fruit_apple_red",
+      "categoryId": "fruit",
+      "x": 2903,
+      "y": 1291,
+      "rotationDeg": -6,
+      "scale": 0.477,
+      "zIndex": 67
+    },
+    {
+      "instanceId": "lv33_it_068",
+      "assetId": "ITEM_CT_18",
+      "frameName": "item_ct_chili_jar",
+      "categoryId": "condiment",
+      "x": 2570,
+      "y": 1293,
+      "rotationDeg": 10,
+      "scale": 0.467,
+      "zIndex": 68
+    },
+    {
+      "instanceId": "lv33_it_069",
+      "assetId": "ITEM_CT_20",
+      "frameName": "item_ct_durian",
+      "categoryId": "big_fruit",
+      "x": 2342,
+      "y": 1299,
+      "rotationDeg": 4,
+      "scale": 0.575,
+      "zIndex": 69
+    },
+    {
+      "instanceId": "lv33_it_070",
+      "assetId": "ITEM_CMN_32",
+      "frameName": "item_cmn_key_single",
+      "categoryId": "keys",
+      "x": 997,
+      "y": 1305,
+      "rotationDeg": 9,
+      "scale": 0.489,
+      "zIndex": 70
+    },
+    {
+      "instanceId": "lv33_it_071",
+      "assetId": "ITEM_CMN_19",
+      "frameName": "item_cmn_chips_bag_yellow",
+      "categoryId": "chips",
+      "x": 1415,
+      "y": 1305,
+      "rotationDeg": -6,
+      "scale": 0.536,
+      "zIndex": 71
+    },
+    {
+      "instanceId": "lv33_it_072",
+      "assetId": "ITEM_CT_01",
+      "frameName": "item_ct_tray_steel",
+      "categoryId": "tableware",
+      "x": 433,
+      "y": 1307,
+      "rotationDeg": 6,
+      "scale": 0.591,
+      "zIndex": 72
+    },
+    {
+      "instanceId": "lv33_it_073",
+      "assetId": "ITEM_CMN_54",
+      "frameName": "item_cmn_fruit_pitaya",
+      "categoryId": "fruit",
+      "x": 2004,
+      "y": 1310,
+      "rotationDeg": -9,
+      "scale": 0.513,
+      "zIndex": 73
+    },
+    {
+      "instanceId": "lv33_it_074",
+      "assetId": "ITEM_CMN_39",
+      "frameName": "item_cmn_cup_paper_star",
+      "categoryId": "cup",
+      "x": 2222,
+      "y": 1323,
+      "rotationDeg": 10,
+      "scale": 0.48,
+      "zIndex": 74
+    },
+    {
+      "instanceId": "lv33_it_075",
+      "assetId": "ITEM_CMN_01",
+      "frameName": "item_cmn_peel_banana",
+      "categoryId": "fruit_peel",
+      "x": 1206,
+      "y": 1326,
+      "rotationDeg": -26,
+      "scale": 0.488,
+      "zIndex": 75
+    },
+    {
+      "instanceId": "lv33_it_076",
+      "assetId": "ITEM_CMN_46",
+      "frameName": "item_cmn_glasses_blue_sun",
+      "categoryId": "glasses",
+      "x": 930,
+      "y": 1326,
+      "rotationDeg": -26,
+      "scale": 0.466,
+      "zIndex": 76
+    },
+    {
+      "instanceId": "lv33_it_077",
+      "assetId": "ITEM_CMN_28",
+      "frameName": "item_cmn_hat_beanie_blue",
+      "categoryId": "hat",
+      "x": 510,
+      "y": 1334,
+      "rotationDeg": -9,
+      "scale": 0.541,
+      "zIndex": 77
+    },
+    {
+      "instanceId": "lv33_it_078",
+      "assetId": "ITEM_CMN_20",
+      "frameName": "item_cmn_tissue_blue",
+      "categoryId": "tissue",
+      "x": 660,
+      "y": 1335,
+      "rotationDeg": 7,
+      "scale": 0.546,
+      "zIndex": 78
+    },
+    {
+      "instanceId": "lv33_it_079",
+      "assetId": "ITEM_CT_16",
+      "frameName": "item_ct_soy_sauce",
+      "categoryId": "condiment",
+      "x": 763,
+      "y": 1339,
+      "rotationDeg": -7,
+      "scale": 0.48,
+      "zIndex": 79
+    },
+    {
+      "instanceId": "lv33_it_080",
+      "assetId": "ITEM_CMN_27",
+      "frameName": "item_cmn_hat_cap_orange",
+      "categoryId": "hat",
+      "x": 853,
+      "y": 1355,
+      "rotationDeg": -3,
+      "scale": 0.536,
+      "zIndex": 80
+    },
+    {
+      "instanceId": "lv33_it_081",
+      "assetId": "ITEM_CMN_23",
+      "frameName": "item_cmn_towel_beige",
+      "categoryId": "towel",
+      "x": 2737,
+      "y": 1368,
+      "rotationDeg": -22,
+      "scale": 0.503,
+      "zIndex": 81
+    },
+    {
+      "instanceId": "lv33_it_082",
+      "assetId": "ITEM_CMN_25",
+      "frameName": "item_cmn_towel_stripe",
+      "categoryId": "towel",
+      "x": 317,
+      "y": 1371,
+      "rotationDeg": -18,
+      "scale": 0.505,
+      "zIndex": 82
+    },
+    {
+      "instanceId": "lv33_it_083",
+      "assetId": "ITEM_CMN_07",
+      "frameName": "item_cmn_can_blue",
+      "categoryId": "soda_can",
+      "x": 1724,
+      "y": 1381,
+      "rotationDeg": 3,
+      "scale": 0.549,
+      "zIndex": 83
+    },
+    {
+      "instanceId": "lv33_it_084",
+      "assetId": "ITEM_CT_10",
+      "frameName": "item_ct_veg_cabbage",
+      "categoryId": "vegetable",
+      "x": 786,
+      "y": 1382,
+      "rotationDeg": -7,
+      "scale": 0.505,
+      "zIndex": 84
+    },
+    {
+      "instanceId": "lv33_it_085",
+      "assetId": "ITEM_CMN_17",
+      "frameName": "item_cmn_chips_can_pink_spill",
+      "categoryId": "chips",
+      "x": 1060,
+      "y": 1384,
+      "rotationDeg": 6,
+      "scale": 0.55,
+      "zIndex": 85
+    },
+    {
+      "instanceId": "lv33_it_086",
+      "assetId": "ITEM_CMN_32",
+      "frameName": "item_cmn_key_single",
+      "categoryId": "keys",
+      "x": 1845,
+      "y": 1385,
+      "rotationDeg": 0,
+      "scale": 0.47,
+      "zIndex": 86
+    },
+    {
+      "instanceId": "lv33_it_087",
+      "assetId": "ITEM_CMN_27",
+      "frameName": "item_cmn_hat_cap_orange",
+      "categoryId": "hat",
+      "x": 1576,
+      "y": 1393,
+      "rotationDeg": 10,
+      "scale": 0.538,
+      "zIndex": 87
+    },
+    {
+      "instanceId": "lv33_it_088",
+      "assetId": "ITEM_CMN_58",
+      "frameName": "item_cmn_bag_paper_kraft",
+      "categoryId": "bag",
+      "x": 2906,
+      "y": 1395,
+      "rotationDeg": 3,
+      "scale": 0.523,
+      "zIndex": 88
+    },
+    {
+      "instanceId": "lv33_it_089",
+      "assetId": "ITEM_CMN_52",
+      "frameName": "item_cmn_fruit_apple_green",
+      "categoryId": "fruit",
+      "x": 2496,
+      "y": 1397,
+      "rotationDeg": -1,
+      "scale": 0.471,
+      "zIndex": 89
+    },
+    {
+      "instanceId": "lv33_it_090",
+      "assetId": "ITEM_CMN_21",
+      "frameName": "item_cmn_tissue_green",
+      "categoryId": "tissue",
+      "x": 451,
+      "y": 1400,
+      "rotationDeg": -1,
+      "scale": 0.552,
+      "zIndex": 90
+    },
+    {
+      "instanceId": "lv33_it_091",
+      "assetId": "ITEM_CMN_38",
+      "frameName": "item_cmn_cup_red_flower",
+      "categoryId": "cup",
+      "x": 1337,
+      "y": 1400,
+      "rotationDeg": 4,
+      "scale": 0.533,
+      "zIndex": 91
+    },
+    {
+      "instanceId": "lv33_it_092",
+      "assetId": "ITEM_CT_20",
+      "frameName": "item_ct_durian",
+      "categoryId": "big_fruit",
+      "x": 371,
+      "y": 1414,
+      "rotationDeg": -3,
+      "scale": 0.61,
+      "zIndex": 92
+    },
+    {
+      "instanceId": "lv33_it_093",
+      "assetId": "ITEM_CMN_32",
+      "frameName": "item_cmn_key_single",
+      "categoryId": "keys",
+      "x": 565,
+      "y": 1417,
+      "rotationDeg": 8,
+      "scale": 0.483,
+      "zIndex": 93
+    },
+    {
+      "instanceId": "lv33_it_094",
+      "assetId": "ITEM_CMN_40",
+      "frameName": "item_cmn_cup_penguin",
+      "categoryId": "cup",
+      "x": 1441,
+      "y": 1430,
+      "rotationDeg": -6,
+      "scale": 0.453,
+      "zIndex": 94
+    },
+    {
+      "instanceId": "lv33_it_095",
+      "assetId": "ITEM_CMN_15",
+      "frameName": "item_cmn_chips_can_blue_spill",
+      "categoryId": "chips",
+      "x": 2295,
+      "y": 1457,
+      "rotationDeg": 3,
+      "scale": 0.525,
+      "zIndex": 95
+    },
+    {
+      "instanceId": "lv33_it_096",
+      "assetId": "ITEM_CMN_38",
+      "frameName": "item_cmn_cup_red_flower",
+      "categoryId": "cup",
+      "x": 686,
+      "y": 1462,
+      "rotationDeg": 3,
+      "scale": 0.511,
+      "zIndex": 96
+    },
+    {
+      "instanceId": "lv33_it_097",
+      "assetId": "ITEM_CMN_28",
+      "frameName": "item_cmn_hat_beanie_blue",
+      "categoryId": "hat",
+      "x": 990,
+      "y": 1464,
+      "rotationDeg": 9,
+      "scale": 0.529,
+      "zIndex": 97
+    },
+    {
+      "instanceId": "lv33_it_098",
+      "assetId": "ITEM_CT_14",
+      "frameName": "item_ct_uniform_drape",
+      "categoryId": "uniform",
+      "x": 2577,
+      "y": 1464,
+      "rotationDeg": 10,
+      "scale": 0.616,
+      "zIndex": 98
+    },
+    {
+      "instanceId": "lv33_it_099",
+      "assetId": "ITEM_CMN_31",
+      "frameName": "item_cmn_key_car",
+      "categoryId": "keys",
+      "x": 2834,
+      "y": 1471,
+      "rotationDeg": 13,
+      "scale": 0.466,
+      "zIndex": 99
+    },
+    {
+      "instanceId": "lv33_it_100",
+      "assetId": "ITEM_CMN_30",
+      "frameName": "item_cmn_key_bunch",
+      "categoryId": "keys",
+      "x": 2053,
+      "y": 1472,
+      "rotationDeg": -1,
+      "scale": 0.464,
+      "zIndex": 100
+    },
+    {
+      "instanceId": "lv33_it_101",
+      "assetId": "ITEM_CMN_44",
+      "frameName": "item_cmn_glasses_black",
+      "categoryId": "glasses",
+      "x": 477,
+      "y": 1478,
+      "rotationDeg": 21,
+      "scale": 0.448,
+      "zIndex": 101
+    },
+    {
+      "instanceId": "lv33_it_102",
+      "assetId": "ITEM_CMN_27",
+      "frameName": "item_cmn_hat_cap_orange",
+      "categoryId": "hat",
+      "x": 882,
+      "y": 1481,
+      "rotationDeg": 5,
+      "scale": 0.513,
+      "zIndex": 102
+    },
+    {
+      "instanceId": "lv33_it_103",
+      "assetId": "ITEM_CMN_26",
+      "frameName": "item_cmn_hat_cap_green",
+      "categoryId": "hat",
+      "x": 1936,
+      "y": 1486,
+      "rotationDeg": -3,
+      "scale": 0.532,
+      "zIndex": 103
+    },
+    {
+      "instanceId": "lv33_it_104",
+      "assetId": "ITEM_CMN_26",
+      "frameName": "item_cmn_hat_cap_green",
+      "categoryId": "hat",
+      "x": 411,
+      "y": 1492,
+      "rotationDeg": 5,
+      "scale": 0.515,
+      "zIndex": 104
+    },
+    {
+      "instanceId": "lv33_it_105",
+      "assetId": "ITEM_CMN_29",
+      "frameName": "item_cmn_hat_straw",
+      "categoryId": "hat",
+      "x": 2731,
+      "y": 1495,
+      "rotationDeg": 0,
+      "scale": 0.512,
+      "zIndex": 105
+    },
+    {
+      "instanceId": "lv33_it_106",
+      "assetId": "ITEM_CMN_09",
+      "frameName": "item_cmn_can_purple",
+      "categoryId": "soda_can",
+      "x": 280,
+      "y": 1507,
+      "rotationDeg": 5,
+      "scale": 0.524,
+      "zIndex": 106
+    },
+    {
+      "instanceId": "lv33_it_107",
+      "assetId": "ITEM_CMN_49",
+      "frameName": "item_cmn_book_green",
+      "categoryId": "magazine",
+      "x": 1609,
+      "y": 1508,
+      "rotationDeg": 19,
+      "scale": 0.534,
+      "zIndex": 107
+    },
+    {
+      "instanceId": "lv33_it_108",
+      "assetId": "ITEM_CT_03",
+      "frameName": "item_ct_bowl_blue",
+      "categoryId": "tableware",
+      "x": 1097,
+      "y": 1509,
+      "rotationDeg": -4,
+      "scale": 0.518,
+      "zIndex": 108
+    },
+    {
+      "instanceId": "lv33_it_109",
+      "assetId": "ITEM_CMN_48",
+      "frameName": "item_cmn_mag_travel",
+      "categoryId": "magazine",
+      "x": 2173,
+      "y": 1520,
+      "rotationDeg": 3,
+      "scale": 0.604,
+      "zIndex": 109
+    },
+    {
+      "instanceId": "lv33_it_110",
+      "assetId": "ITEM_CMN_46",
+      "frameName": "item_cmn_glasses_blue_sun",
+      "categoryId": "glasses",
+      "x": 2440,
+      "y": 1522,
+      "rotationDeg": -1,
+      "scale": 0.455,
+      "zIndex": 110
+    },
+    {
+      "instanceId": "lv33_it_111",
+      "assetId": "ITEM_CMN_41",
+      "frameName": "item_cmn_phone_black",
+      "categoryId": "phone",
+      "x": 538,
+      "y": 1531,
+      "rotationDeg": 6,
+      "scale": 0.462,
+      "zIndex": 111
+    },
+    {
+      "instanceId": "lv33_it_112",
+      "assetId": "ITEM_CMN_23",
+      "frameName": "item_cmn_towel_beige",
+      "categoryId": "towel",
+      "x": 812,
+      "y": 1541,
+      "rotationDeg": -9,
+      "scale": 0.526,
+      "zIndex": 112
+    },
+    {
+      "instanceId": "lv33_it_113",
+      "assetId": "ITEM_CT_15",
+      "frameName": "item_ct_uniform_fold",
+      "categoryId": "uniform",
+      "x": 1417,
+      "y": 1552,
+      "rotationDeg": -6,
+      "scale": 0.586,
+      "zIndex": 113
+    },
+    {
+      "instanceId": "lv33_it_114",
+      "assetId": "ITEM_CMN_39",
+      "frameName": "item_cmn_cup_paper_star",
+      "categoryId": "cup",
+      "x": 628,
+      "y": 1555,
+      "rotationDeg": -5,
+      "scale": 0.47,
+      "zIndex": 114
+    },
+    {
+      "instanceId": "lv33_it_115",
+      "assetId": "ITEM_CMN_02",
+      "frameName": "item_cmn_peel_orange",
+      "categoryId": "fruit_peel",
+      "x": 721,
+      "y": 1561,
+      "rotationDeg": -7,
+      "scale": 0.483,
+      "zIndex": 115
+    },
+    {
+      "instanceId": "lv33_it_116",
+      "assetId": "ITEM_CT_06",
+      "frameName": "item_ct_thermos_pink",
+      "categoryId": "tableware",
+      "x": 355,
+      "y": 1571,
+      "rotationDeg": 3,
+      "scale": 0.521,
+      "zIndex": 116
+    },
+    {
+      "instanceId": "lv33_it_117",
+      "assetId": "ITEM_CMN_29",
+      "frameName": "item_cmn_hat_straw",
+      "categoryId": "hat",
+      "x": 2788,
+      "y": 1576,
+      "rotationDeg": -2,
+      "scale": 0.519,
+      "zIndex": 117
+    },
+    {
+      "instanceId": "lv33_it_118",
+      "assetId": "ITEM_CMN_47",
+      "frameName": "item_cmn_book_open_plant",
+      "categoryId": "magazine",
+      "x": 1329,
+      "y": 1580,
+      "rotationDeg": -17,
+      "scale": 0.573,
+      "zIndex": 118
+    },
+    {
+      "instanceId": "lv33_it_119",
+      "assetId": "ITEM_CT_15",
+      "frameName": "item_ct_uniform_fold",
+      "categoryId": "uniform",
+      "x": 1137,
+      "y": 1582,
+      "rotationDeg": -3,
+      "scale": 0.585,
+      "zIndex": 119
+    },
+    {
+      "instanceId": "lv33_it_120",
+      "assetId": "ITEM_CT_08",
+      "frameName": "item_ct_veg_pumpkin",
+      "categoryId": "vegetable",
+      "x": 946,
+      "y": 1583,
+      "rotationDeg": -5,
+      "scale": 0.506,
+      "zIndex": 120
+    },
+    {
+      "instanceId": "lv33_it_121",
+      "assetId": "ITEM_CMN_30",
+      "frameName": "item_cmn_key_bunch",
+      "categoryId": "keys",
+      "x": 1894,
+      "y": 1585,
+      "rotationDeg": -2,
+      "scale": 0.447,
+      "zIndex": 121
+    },
+    {
+      "instanceId": "lv33_it_122",
+      "assetId": "ITEM_CMN_04",
+      "frameName": "item_cmn_wad_white",
+      "categoryId": "paper_wad",
+      "x": 2000,
+      "y": 1589,
+      "rotationDeg": -24,
+      "scale": 0.451,
+      "zIndex": 122
+    },
+    {
+      "instanceId": "lv33_it_123",
+      "assetId": "ITEM_CMN_20",
+      "frameName": "item_cmn_tissue_blue",
+      "categoryId": "tissue",
+      "x": 1749,
+      "y": 1600,
+      "rotationDeg": 9,
+      "scale": 0.522,
+      "zIndex": 123
+    },
+    {
+      "instanceId": "lv33_it_124",
+      "assetId": "ITEM_CT_15",
+      "frameName": "item_ct_uniform_fold",
+      "categoryId": "uniform",
+      "x": 2666,
+      "y": 1615,
+      "rotationDeg": -2,
+      "scale": 0.595,
+      "zIndex": 124
+    },
+    {
+      "instanceId": "lv33_it_125",
+      "assetId": "ITEM_CMN_40",
+      "frameName": "item_cmn_cup_penguin",
+      "categoryId": "cup",
+      "x": 819,
+      "y": 1624,
+      "rotationDeg": 8,
+      "scale": 0.454,
+      "zIndex": 125
+    },
+    {
+      "instanceId": "lv33_it_126",
+      "assetId": "ITEM_CMN_37",
+      "frameName": "item_cmn_cup_grid_mug",
+      "categoryId": "cup",
+      "x": 481,
+      "y": 1627,
+      "rotationDeg": -3,
+      "scale": 0.521,
+      "zIndex": 126
+    },
+    {
+      "instanceId": "lv33_it_127",
+      "assetId": "ITEM_CMN_53",
+      "frameName": "item_cmn_fruit_orange",
+      "categoryId": "fruit",
+      "x": 2257,
+      "y": 1628,
+      "rotationDeg": 8,
+      "scale": 0.444,
+      "zIndex": 127
+    },
+    {
+      "instanceId": "lv33_it_128",
+      "assetId": "ITEM_CT_19",
+      "frameName": "item_ct_watermelon",
+      "categoryId": "big_fruit",
+      "x": 2117,
+      "y": 1628,
+      "rotationDeg": 1,
+      "scale": 0.597,
+      "zIndex": 128
+    },
+    {
+      "instanceId": "lv33_it_129",
+      "assetId": "ITEM_CMN_48",
+      "frameName": "item_cmn_mag_travel",
+      "categoryId": "magazine",
+      "x": 240,
+      "y": 1649,
+      "rotationDeg": 24,
+      "scale": 0.597,
+      "zIndex": 129
+    },
+    {
+      "instanceId": "lv33_it_130",
+      "assetId": "ITEM_CMN_38",
+      "frameName": "item_cmn_cup_red_flower",
+      "categoryId": "cup",
+      "x": 1058,
+      "y": 1666,
+      "rotationDeg": -3,
+      "scale": 0.544,
+      "zIndex": 130
+    },
+    {
+      "instanceId": "lv33_it_131",
+      "assetId": "ITEM_CMN_55",
+      "frameName": "item_cmn_bag_tote_dark",
+      "categoryId": "bag",
+      "x": 599,
+      "y": 1672,
+      "rotationDeg": 8,
+      "scale": 0.619,
+      "zIndex": 131
+    },
+    {
+      "instanceId": "lv33_it_132",
+      "assetId": "ITEM_CMN_08",
+      "frameName": "item_cmn_can_red",
+      "categoryId": "soda_can",
+      "x": 733,
+      "y": 1677,
+      "rotationDeg": 3,
+      "scale": 0.508,
+      "zIndex": 132
+    },
+    {
+      "instanceId": "lv33_it_133",
+      "assetId": "ITEM_CMN_03",
+      "frameName": "item_cmn_peel_pineapple",
+      "categoryId": "fruit_peel",
+      "x": 887,
+      "y": 1679,
+      "rotationDeg": 0,
+      "scale": 0.488,
+      "zIndex": 133
+    },
+    {
+      "instanceId": "lv33_it_134",
+      "assetId": "ITEM_CMN_48",
+      "frameName": "item_cmn_mag_travel",
+      "categoryId": "magazine",
+      "x": 1893,
+      "y": 1694,
+      "rotationDeg": -25,
+      "scale": 0.588,
+      "zIndex": 134
+    },
+    {
+      "instanceId": "lv33_it_135",
+      "assetId": "ITEM_CMN_42",
+      "frameName": "item_cmn_phone_pink",
+      "categoryId": "phone",
+      "x": 344,
+      "y": 1698,
+      "rotationDeg": -22,
+      "scale": 0.489,
+      "zIndex": 135
+    },
+    {
+      "instanceId": "lv33_it_136",
+      "assetId": "ITEM_CMN_16",
+      "frameName": "item_cmn_chips_can_green",
+      "categoryId": "chips",
+      "x": 2450,
+      "y": 1701,
+      "rotationDeg": 8,
+      "scale": 0.513,
+      "zIndex": 136
+    },
+    {
+      "instanceId": "lv33_it_137",
+      "assetId": "ITEM_CT_02",
+      "frameName": "item_ct_tray_beige",
+      "categoryId": "tableware",
+      "x": 2026,
+      "y": 1703,
+      "rotationDeg": 6,
+      "scale": 0.61,
+      "zIndex": 137
+    },
+    {
+      "instanceId": "lv33_it_138",
+      "assetId": "ITEM_CMN_04",
+      "frameName": "item_cmn_wad_white",
+      "categoryId": "paper_wad",
+      "x": 966,
+      "y": 1703,
+      "rotationDeg": -2,
+      "scale": 0.474,
+      "zIndex": 138
+    },
+    {
+      "instanceId": "lv33_it_139",
+      "assetId": "ITEM_CMN_37",
+      "frameName": "item_cmn_cup_grid_mug",
+      "categoryId": "cup",
+      "x": 431,
+      "y": 1705,
+      "rotationDeg": 7,
+      "scale": 0.546,
+      "zIndex": 139
+    },
+    {
+      "instanceId": "lv33_it_140",
+      "assetId": "ITEM_CMN_32",
+      "frameName": "item_cmn_key_single",
+      "categoryId": "keys",
+      "x": 2614,
+      "y": 1706,
+      "rotationDeg": -2,
+      "scale": 0.451,
+      "zIndex": 140
+    },
+    {
+      "instanceId": "lv33_it_141",
+      "assetId": "ITEM_CMN_20",
+      "frameName": "item_cmn_tissue_blue",
+      "categoryId": "tissue",
+      "x": 1188,
+      "y": 1710,
+      "rotationDeg": 0,
+      "scale": 0.544,
+      "zIndex": 141
+    },
+    {
+      "instanceId": "lv33_it_142",
+      "assetId": "ITEM_CT_16",
+      "frameName": "item_ct_soy_sauce",
+      "categoryId": "condiment",
+      "x": 2023,
+      "y": 510,
+      "rotationDeg": -9,
+      "scale": 0.485,
+      "zIndex": 142
+    },
+    {
+      "instanceId": "lv33_it_143",
+      "assetId": "ITEM_CMN_08",
+      "frameName": "item_cmn_can_red",
+      "categoryId": "soda_can",
+      "x": 2668,
+      "y": 525,
+      "rotationDeg": -4,
+      "scale": 0.535,
+      "zIndex": 143
+    },
+    {
+      "instanceId": "lv33_it_144",
+      "assetId": "ITEM_CMN_53",
+      "frameName": "item_cmn_fruit_orange",
+      "categoryId": "fruit",
+      "x": 2026,
+      "y": 610,
+      "rotationDeg": -6,
+      "scale": 0.464,
+      "zIndex": 144
+    },
+    {
+      "instanceId": "lv33_it_145",
+      "assetId": "ITEM_CMN_25",
+      "frameName": "item_cmn_towel_stripe",
+      "categoryId": "towel",
+      "x": 2090,
+      "y": 618,
+      "rotationDeg": 3,
+      "scale": 0.521,
+      "zIndex": 145
+    },
+    {
+      "instanceId": "lv33_it_146",
+      "assetId": "ITEM_CMN_41",
+      "frameName": "item_cmn_phone_black",
+      "categoryId": "phone",
+      "x": 2518,
+      "y": 618,
+      "rotationDeg": 2,
+      "scale": 0.461,
+      "zIndex": 146
+    },
+    {
+      "instanceId": "lv33_it_147",
+      "assetId": "ITEM_CMN_09",
+      "frameName": "item_cmn_can_purple",
+      "categoryId": "soda_can",
+      "x": 1725,
+      "y": 655,
+      "rotationDeg": -5,
+      "scale": 0.553,
+      "zIndex": 147
+    },
+    {
+      "instanceId": "lv33_it_148",
+      "assetId": "ITEM_CMN_54",
+      "frameName": "item_cmn_fruit_pitaya",
+      "categoryId": "fruit",
+      "x": 2816,
+      "y": 668,
+      "rotationDeg": -1,
+      "scale": 0.542,
+      "zIndex": 148
+    },
+    {
+      "instanceId": "lv33_it_149",
+      "assetId": "ITEM_CMN_52",
+      "frameName": "item_cmn_fruit_apple_green",
+      "categoryId": "fruit",
+      "x": 2646,
+      "y": 684,
+      "rotationDeg": -5,
+      "scale": 0.455,
+      "zIndex": 149
+    },
+    {
+      "instanceId": "lv33_it_150",
+      "assetId": "ITEM_CMN_30",
+      "frameName": "item_cmn_key_bunch",
+      "categoryId": "keys",
+      "x": 1691,
+      "y": 708,
+      "rotationDeg": 17,
+      "scale": 0.447,
+      "zIndex": 150
+    },
+    {
+      "instanceId": "lv33_it_151",
+      "assetId": "ITEM_CT_01",
+      "frameName": "item_ct_tray_steel",
+      "categoryId": "tableware",
+      "x": 2031,
+      "y": 716,
+      "rotationDeg": 3,
+      "scale": 0.612,
+      "zIndex": 151
+    },
+    {
+      "instanceId": "lv33_it_152",
+      "assetId": "ITEM_CT_04",
+      "frameName": "item_ct_chopsticks",
+      "categoryId": "tableware",
+      "x": 2845,
+      "y": 719,
+      "rotationDeg": -8,
+      "scale": 0.451,
+      "zIndex": 152
+    },
+    {
+      "instanceId": "lv33_it_153",
+      "assetId": "ITEM_CMN_19",
+      "frameName": "item_cmn_chips_bag_yellow",
+      "categoryId": "chips",
+      "x": 2350,
+      "y": 733,
+      "rotationDeg": -4,
+      "scale": 0.546,
+      "zIndex": 153
+    },
+    {
+      "instanceId": "lv33_it_154",
+      "assetId": "ITEM_CT_19",
+      "frameName": "item_ct_watermelon",
+      "categoryId": "big_fruit",
+      "x": 1881,
+      "y": 735,
+      "rotationDeg": 9,
+      "scale": 0.613,
+      "zIndex": 154
+    },
+    {
+      "instanceId": "lv33_it_155",
+      "assetId": "ITEM_CMN_10",
+      "frameName": "item_cmn_can_green_flat",
+      "categoryId": "soda_can",
+      "x": 2227,
+      "y": 742,
+      "rotationDeg": 10,
+      "scale": 0.526,
+      "zIndex": 155
+    },
+    {
+      "instanceId": "lv33_it_156",
+      "assetId": "ITEM_CMN_38",
+      "frameName": "item_cmn_cup_red_flower",
+      "categoryId": "cup",
+      "x": 2749,
+      "y": 788,
+      "rotationDeg": -4,
+      "scale": 0.505,
+      "zIndex": 156
+    },
+    {
+      "instanceId": "lv33_it_157",
+      "assetId": "ITEM_CMN_23",
+      "frameName": "item_cmn_towel_beige",
+      "categoryId": "towel",
+      "x": 1568,
+      "y": 797,
+      "rotationDeg": -25,
+      "scale": 0.512,
+      "zIndex": 157
+    },
+    {
+      "instanceId": "lv33_it_158",
+      "assetId": "ITEM_CT_19",
+      "frameName": "item_ct_watermelon",
+      "categoryId": "big_fruit",
+      "x": 1993,
+      "y": 814,
+      "rotationDeg": 9,
+      "scale": 0.577,
+      "zIndex": 158
+    },
+    {
+      "instanceId": "lv33_it_159",
+      "assetId": "ITEM_CMN_51",
+      "frameName": "item_cmn_fruit_apple_red",
+      "categoryId": "fruit",
+      "x": 2444,
+      "y": 819,
+      "rotationDeg": 5,
+      "scale": 0.476,
+      "zIndex": 159
+    },
+    {
+      "instanceId": "lv33_it_160",
+      "assetId": "ITEM_CMN_02",
+      "frameName": "item_cmn_peel_orange",
+      "categoryId": "fruit_peel",
+      "x": 1768,
+      "y": 830,
+      "rotationDeg": 10,
+      "scale": 0.477,
+      "zIndex": 160
+    },
+    {
+      "instanceId": "lv33_it_161",
+      "assetId": "ITEM_CMN_39",
+      "frameName": "item_cmn_cup_paper_star",
+      "categoryId": "cup",
+      "x": 2558,
+      "y": 830,
+      "rotationDeg": 3,
+      "scale": 0.471,
+      "zIndex": 161
+    },
+    {
+      "instanceId": "lv33_it_162",
+      "assetId": "ITEM_CMN_47",
+      "frameName": "item_cmn_book_open_plant",
+      "categoryId": "magazine",
+      "x": 2268,
+      "y": 832,
+      "rotationDeg": -24,
+      "scale": 0.609,
+      "zIndex": 162
+    },
+    {
+      "instanceId": "lv33_it_163",
+      "assetId": "ITEM_CMN_30",
+      "frameName": "item_cmn_key_bunch",
+      "categoryId": "keys",
+      "x": 2675,
+      "y": 842,
+      "rotationDeg": 18,
+      "scale": 0.453,
+      "zIndex": 163
+    },
+    {
+      "instanceId": "lv33_it_164",
+      "assetId": "ITEM_CMN_29",
+      "frameName": "item_cmn_hat_straw",
+      "categoryId": "hat",
+      "x": 1600,
+      "y": 846,
+      "rotationDeg": -4,
+      "scale": 0.505,
+      "zIndex": 164
+    },
+    {
+      "instanceId": "lv33_it_165",
+      "assetId": "ITEM_CMN_41",
+      "frameName": "item_cmn_phone_black",
+      "categoryId": "phone",
+      "x": 1853,
+      "y": 934,
+      "rotationDeg": -8,
+      "scale": 0.455,
+      "zIndex": 165
+    },
+    {
+      "instanceId": "lv33_it_166",
+      "assetId": "ITEM_CT_18",
+      "frameName": "item_ct_chili_jar",
+      "categoryId": "condiment",
+      "x": 2348,
+      "y": 936,
+      "rotationDeg": 2,
+      "scale": 0.457,
+      "zIndex": 166
+    },
+    {
+      "instanceId": "lv33_it_167",
+      "assetId": "ITEM_CMN_22",
+      "frameName": "item_cmn_tissue_roll",
+      "categoryId": "tissue",
+      "x": 1221,
+      "y": 945,
+      "rotationDeg": -7,
+      "scale": 0.548,
+      "zIndex": 167
+    },
+    {
+      "instanceId": "lv33_it_168",
+      "assetId": "ITEM_CMN_03",
+      "frameName": "item_cmn_peel_pineapple",
+      "categoryId": "fruit_peel",
+      "x": 1435,
+      "y": 973,
+      "rotationDeg": 20,
+      "scale": 0.478,
+      "zIndex": 168
+    },
+    {
+      "instanceId": "lv33_it_169",
+      "assetId": "ITEM_CMN_01",
+      "frameName": "item_cmn_peel_banana",
+      "categoryId": "fruit_peel",
+      "x": 1733,
+      "y": 1006,
+      "rotationDeg": 21,
+      "scale": 0.467,
+      "zIndex": 169
+    },
+    {
+      "instanceId": "lv33_it_170",
+      "assetId": "ITEM_CMN_14",
+      "frameName": "item_cmn_chips_can_red",
+      "categoryId": "chips",
+      "x": 1320,
+      "y": 1008,
+      "rotationDeg": -1,
+      "scale": 0.547,
+      "zIndex": 170
+    },
+    {
+      "instanceId": "lv33_it_171",
+      "assetId": "ITEM_CMN_52",
+      "frameName": "item_cmn_fruit_apple_green",
+      "categoryId": "fruit",
+      "x": 951,
+      "y": 1039,
+      "rotationDeg": -4,
+      "scale": 0.458,
+      "zIndex": 171
+    },
+    {
+      "instanceId": "lv33_it_172",
+      "assetId": "ITEM_CMN_27",
+      "frameName": "item_cmn_hat_cap_orange",
+      "categoryId": "hat",
+      "x": 1649,
+      "y": 1040,
+      "rotationDeg": 9,
+      "scale": 0.527,
+      "zIndex": 172
+    },
+    {
+      "instanceId": "lv33_it_173",
+      "assetId": "ITEM_CMN_04",
+      "frameName": "item_cmn_wad_white",
+      "categoryId": "paper_wad",
+      "x": 1761,
+      "y": 1045,
+      "rotationDeg": 18,
+      "scale": 0.45,
+      "zIndex": 173
+    },
+    {
+      "instanceId": "lv33_it_174",
+      "assetId": "ITEM_CMN_58",
+      "frameName": "item_cmn_bag_paper_kraft",
+      "categoryId": "bag",
+      "x": 1955,
+      "y": 1116,
+      "rotationDeg": -8,
+      "scale": 0.525,
+      "zIndex": 174
+    },
+    {
+      "instanceId": "lv33_it_175",
+      "assetId": "ITEM_CMN_44",
+      "frameName": "item_cmn_glasses_black",
+      "categoryId": "glasses",
+      "x": 1423,
+      "y": 1117,
+      "rotationDeg": -20,
+      "scale": 0.48,
+      "zIndex": 175
+    },
+    {
+      "instanceId": "lv33_it_176",
+      "assetId": "ITEM_CMN_42",
+      "frameName": "item_cmn_phone_pink",
+      "categoryId": "phone",
+      "x": 1622,
+      "y": 1180,
+      "rotationDeg": -19,
+      "scale": 0.485,
+      "zIndex": 176
+    },
+    {
+      "instanceId": "lv33_it_177",
+      "assetId": "ITEM_CMN_43",
+      "frameName": "item_cmn_phone_lit",
+      "categoryId": "phone",
+      "x": 2104,
+      "y": 1188,
+      "rotationDeg": -22,
+      "scale": 0.451,
+      "zIndex": 177
+    },
+    {
+      "instanceId": "lv33_it_178",
+      "assetId": "ITEM_CT_03",
+      "frameName": "item_ct_bowl_blue",
+      "categoryId": "tableware",
+      "x": 872,
+      "y": 1197,
+      "rotationDeg": 8,
+      "scale": 0.532,
+      "zIndex": 178
+    },
+    {
+      "instanceId": "lv33_it_179",
+      "assetId": "ITEM_CT_13",
+      "frameName": "item_ct_veg_garlic",
+      "categoryId": "vegetable",
+      "x": 1079,
+      "y": 1198,
+      "rotationDeg": 3,
+      "scale": 0.453,
+      "zIndex": 179
+    },
+    {
+      "instanceId": "lv33_it_180",
+      "assetId": "ITEM_CMN_31",
+      "frameName": "item_cmn_key_car",
+      "categoryId": "keys",
+      "x": 654,
+      "y": 1238,
+      "rotationDeg": -2,
+      "scale": 0.464,
+      "zIndex": 180
+    },
+    {
+      "instanceId": "lv33_it_181",
+      "assetId": "ITEM_CMN_46",
+      "frameName": "item_cmn_glasses_blue_sun",
+      "categoryId": "glasses",
+      "x": 799,
+      "y": 1243,
+      "rotationDeg": -6,
+      "scale": 0.484,
+      "zIndex": 181
+    },
+    {
+      "instanceId": "lv33_it_182",
+      "assetId": "ITEM_CMN_28",
+      "frameName": "item_cmn_hat_beanie_blue",
+      "categoryId": "hat",
+      "x": 1984,
+      "y": 1282,
+      "rotationDeg": 2,
+      "scale": 0.504,
+      "zIndex": 182
+    },
+    {
+      "instanceId": "lv33_it_183",
+      "assetId": "ITEM_CT_20",
+      "frameName": "item_ct_durian",
+      "categoryId": "big_fruit",
+      "x": 1279,
+      "y": 1290,
+      "rotationDeg": 6,
+      "scale": 0.606,
+      "zIndex": 183
+    },
+    {
+      "instanceId": "lv33_it_184",
+      "assetId": "ITEM_CT_17",
+      "frameName": "item_ct_salt_shaker",
+      "categoryId": "condiment",
+      "x": 2471,
+      "y": 1308,
+      "rotationDeg": 8,
+      "scale": 0.481,
+      "zIndex": 184
+    },
+    {
+      "instanceId": "lv33_it_185",
+      "assetId": "ITEM_CMN_24",
+      "frameName": "item_cmn_towel_pink",
+      "categoryId": "towel",
+      "x": 538,
+      "y": 1309,
+      "rotationDeg": 23,
+      "scale": 0.578,
+      "zIndex": 185
+    },
+    {
+      "instanceId": "lv33_it_186",
+      "assetId": "ITEM_CMN_27",
+      "frameName": "item_cmn_hat_cap_orange",
+      "categoryId": "hat",
+      "x": 903,
+      "y": 1315,
+      "rotationDeg": 4,
+      "scale": 0.538,
+      "zIndex": 186
+    },
+    {
+      "instanceId": "lv33_it_187",
+      "assetId": "ITEM_CMN_07",
+      "frameName": "item_cmn_can_blue",
+      "categoryId": "soda_can",
+      "x": 2873,
+      "y": 1316,
+      "rotationDeg": -6,
+      "scale": 0.507,
+      "zIndex": 187
+    },
+    {
+      "instanceId": "lv33_it_188",
+      "assetId": "ITEM_CMN_49",
+      "frameName": "item_cmn_book_green",
+      "categoryId": "magazine",
+      "x": 721,
+      "y": 1324,
+      "rotationDeg": -1,
+      "scale": 0.527,
+      "zIndex": 188
+    },
+    {
+      "instanceId": "lv33_it_189",
+      "assetId": "ITEM_CMN_42",
+      "frameName": "item_cmn_phone_pink",
+      "categoryId": "phone",
+      "x": 1433,
+      "y": 1333,
+      "rotationDeg": -20,
+      "scale": 0.453,
+      "zIndex": 189
+    },
+    {
+      "instanceId": "lv33_it_190",
+      "assetId": "ITEM_CT_18",
+      "frameName": "item_ct_chili_jar",
+      "categoryId": "condiment",
+      "x": 1176,
+      "y": 1358,
+      "rotationDeg": 4,
+      "scale": 0.487,
+      "zIndex": 190
+    },
+    {
+      "instanceId": "lv33_it_191",
+      "assetId": "ITEM_CMN_40",
+      "frameName": "item_cmn_cup_penguin",
+      "categoryId": "cup",
+      "x": 359,
+      "y": 1360,
+      "rotationDeg": -5,
+      "scale": 0.465,
+      "zIndex": 191
+    },
+    {
+      "instanceId": "lv33_it_192",
+      "assetId": "ITEM_CMN_45",
+      "frameName": "item_cmn_glasses_gold",
+      "categoryId": "glasses",
+      "x": 2776,
+      "y": 1365,
+      "rotationDeg": -13,
+      "scale": 0.479,
+      "zIndex": 192
+    },
+    {
+      "instanceId": "lv33_it_193",
+      "assetId": "ITEM_CMN_57",
+      "frameName": "item_cmn_bag_canvas_cherry",
+      "categoryId": "bag",
+      "x": 693,
+      "y": 1367,
+      "rotationDeg": -9,
+      "scale": 0.594,
+      "zIndex": 193
+    },
+    {
+      "instanceId": "lv33_it_194",
+      "assetId": "ITEM_CMN_23",
+      "frameName": "item_cmn_towel_beige",
+      "categoryId": "towel",
+      "x": 1316,
+      "y": 1382,
+      "rotationDeg": -19,
+      "scale": 0.516,
+      "zIndex": 194
+    },
+    {
+      "instanceId": "lv33_it_195",
+      "assetId": "ITEM_CT_19",
+      "frameName": "item_ct_watermelon",
+      "categoryId": "big_fruit",
+      "x": 2463,
+      "y": 1400,
+      "rotationDeg": -8,
+      "scale": 0.576,
+      "zIndex": 195
+    },
+    {
+      "instanceId": "lv33_it_196",
+      "assetId": "ITEM_CT_02",
+      "frameName": "item_ct_tray_beige",
+      "categoryId": "tableware",
+      "x": 1819,
+      "y": 1403,
+      "rotationDeg": -1,
+      "scale": 0.573,
+      "zIndex": 196
+    },
+    {
+      "instanceId": "lv33_it_197",
+      "assetId": "ITEM_CMN_05",
+      "frameName": "item_cmn_wad_kraft",
+      "categoryId": "paper_wad",
+      "x": 2271,
+      "y": 1440,
+      "rotationDeg": 5,
+      "scale": 0.482,
+      "zIndex": 197
+    },
+    {
+      "instanceId": "lv33_it_198",
+      "assetId": "ITEM_CMN_01",
+      "frameName": "item_cmn_peel_banana",
+      "categoryId": "fruit_peel",
+      "x": 722,
+      "y": 1447,
+      "rotationDeg": 11,
+      "scale": 0.453,
+      "zIndex": 198
+    },
+    {
+      "instanceId": "lv33_it_199",
+      "assetId": "ITEM_CT_07",
+      "frameName": "item_ct_flask_grey",
+      "categoryId": "tableware",
+      "x": 465,
+      "y": 1459,
+      "rotationDeg": 3,
+      "scale": 0.529,
+      "zIndex": 199
+    },
+    {
+      "instanceId": "lv33_it_200",
+      "assetId": "ITEM_CMN_10",
+      "frameName": "item_cmn_can_green_flat",
+      "categoryId": "soda_can",
+      "x": 2809,
+      "y": 1461,
+      "rotationDeg": -1,
+      "scale": 0.533,
+      "zIndex": 200
+    },
+    {
+      "instanceId": "lv33_it_201",
+      "assetId": "ITEM_CMN_17",
+      "frameName": "item_cmn_chips_can_pink_spill",
+      "categoryId": "chips",
+      "x": 2695,
+      "y": 1468,
+      "rotationDeg": 9,
+      "scale": 0.531,
+      "zIndex": 201
+    },
+    {
+      "instanceId": "lv33_it_202",
+      "assetId": "ITEM_CMN_51",
+      "frameName": "item_cmn_fruit_apple_red",
+      "categoryId": "fruit",
+      "x": 968,
+      "y": 1479,
+      "rotationDeg": -4,
+      "scale": 0.467,
+      "zIndex": 202
+    },
+    {
+      "instanceId": "lv33_it_203",
+      "assetId": "ITEM_CMN_22",
+      "frameName": "item_cmn_tissue_roll",
+      "categoryId": "tissue",
+      "x": 837,
+      "y": 1485,
+      "rotationDeg": 3,
+      "scale": 0.554,
+      "zIndex": 203
+    },
+    {
+      "instanceId": "lv33_it_204",
+      "assetId": "ITEM_CMN_04",
+      "frameName": "item_cmn_wad_white",
+      "categoryId": "paper_wad",
+      "x": 2598,
+      "y": 1486,
+      "rotationDeg": -13,
+      "scale": 0.481,
+      "zIndex": 204
+    },
+    {
+      "instanceId": "lv33_it_205",
+      "assetId": "ITEM_CMN_05",
+      "frameName": "item_cmn_wad_kraft",
+      "categoryId": "paper_wad",
+      "x": 2032,
+      "y": 1497,
+      "rotationDeg": 14,
+      "scale": 0.48,
+      "zIndex": 205
+    },
+    {
+      "instanceId": "lv33_it_206",
+      "assetId": "ITEM_CMN_09",
+      "frameName": "item_cmn_can_purple",
+      "categoryId": "soda_can",
+      "x": 2432,
+      "y": 1499,
+      "rotationDeg": 0,
+      "scale": 0.547,
+      "zIndex": 206
+    },
+    {
+      "instanceId": "lv33_it_207",
+      "assetId": "ITEM_CMN_56",
+      "frameName": "item_cmn_bag_backpack",
+      "categoryId": "bag",
+      "x": 1944,
+      "y": 1518,
+      "rotationDeg": -8,
+      "scale": 0.595,
+      "zIndex": 207
+    },
+    {
+      "instanceId": "lv33_it_208",
+      "assetId": "ITEM_CMN_57",
+      "frameName": "item_cmn_bag_canvas_cherry",
+      "categoryId": "bag",
+      "x": 1411,
+      "y": 1528,
+      "rotationDeg": -1,
+      "scale": 0.588,
+      "zIndex": 208
+    },
+    {
+      "instanceId": "lv33_it_209",
+      "assetId": "ITEM_CMN_37",
+      "frameName": "item_cmn_cup_grid_mug",
+      "categoryId": "cup",
+      "x": 305,
+      "y": 1539,
+      "rotationDeg": -10,
+      "scale": 0.504,
+      "zIndex": 209
+    },
+    {
+      "instanceId": "lv33_it_210",
+      "assetId": "ITEM_CMN_31",
+      "frameName": "item_cmn_key_car",
+      "categoryId": "keys",
+      "x": 596,
+      "y": 1549,
+      "rotationDeg": 1,
+      "scale": 0.466,
+      "zIndex": 210
+    },
+    {
+      "instanceId": "lv33_it_211",
+      "assetId": "ITEM_CMN_46",
+      "frameName": "item_cmn_glasses_blue_sun",
+      "categoryId": "glasses",
+      "x": 948,
+      "y": 1558,
+      "rotationDeg": -15,
+      "scale": 0.481,
+      "zIndex": 211
+    },
+    {
+      "instanceId": "lv33_it_212",
+      "assetId": "ITEM_CT_14",
+      "frameName": "item_ct_uniform_drape",
+      "categoryId": "uniform",
+      "x": 399,
+      "y": 1570,
+      "rotationDeg": 6,
+      "scale": 0.618,
+      "zIndex": 212
+    },
+    {
+      "instanceId": "lv33_it_213",
+      "assetId": "ITEM_CT_20",
+      "frameName": "item_ct_durian",
+      "categoryId": "big_fruit",
+      "x": 1865,
+      "y": 1571,
+      "rotationDeg": -9,
+      "scale": 0.607,
+      "zIndex": 213
+    },
+    {
+      "instanceId": "lv33_it_214",
+      "assetId": "ITEM_CMN_03",
+      "frameName": "item_cmn_peel_pineapple",
+      "categoryId": "fruit_peel",
+      "x": 1089,
+      "y": 1575,
+      "rotationDeg": 24,
+      "scale": 0.477,
+      "zIndex": 214
+    },
+    {
+      "instanceId": "lv33_it_215",
+      "assetId": "ITEM_CMN_25",
+      "frameName": "item_cmn_towel_stripe",
+      "categoryId": "towel",
+      "x": 1778,
+      "y": 1588,
+      "rotationDeg": 22,
+      "scale": 0.55,
+      "zIndex": 215
+    },
+    {
+      "instanceId": "lv33_it_216",
+      "assetId": "ITEM_CMN_58",
+      "frameName": "item_cmn_bag_paper_kraft",
+      "categoryId": "bag",
+      "x": 471,
+      "y": 1599,
+      "rotationDeg": 0,
+      "scale": 0.52,
+      "zIndex": 216
+    },
+    {
+      "instanceId": "lv33_it_217",
+      "assetId": "ITEM_CT_16",
+      "frameName": "item_ct_soy_sauce",
+      "categoryId": "condiment",
+      "x": 210,
+      "y": 1637,
+      "rotationDeg": 5,
+      "scale": 0.477,
+      "zIndex": 217
+    },
+    {
+      "instanceId": "lv33_it_218",
+      "assetId": "ITEM_CT_17",
+      "frameName": "item_ct_salt_shaker",
+      "categoryId": "condiment",
+      "x": 1055,
+      "y": 1638,
+      "rotationDeg": 8,
+      "scale": 0.445,
+      "zIndex": 218
+    },
+    {
+      "instanceId": "lv33_it_219",
+      "assetId": "ITEM_CT_12",
+      "frameName": "item_ct_veg_broccoli",
+      "categoryId": "vegetable",
+      "x": 2137,
+      "y": 1642,
+      "rotationDeg": -6,
+      "scale": 0.482,
+      "zIndex": 219
+    },
+    {
+      "instanceId": "lv33_it_220",
+      "assetId": "ITEM_CT_20",
+      "frameName": "item_ct_durian",
+      "categoryId": "big_fruit",
+      "x": 605,
+      "y": 1644,
+      "rotationDeg": 3,
+      "scale": 0.625,
+      "zIndex": 220
+    },
+    {
+      "instanceId": "lv33_it_221",
+      "assetId": "ITEM_CMN_50",
+      "frameName": "item_cmn_notebook_spiral",
+      "categoryId": "magazine",
+      "x": 300,
+      "y": 1685,
+      "rotationDeg": -1,
+      "scale": 0.506,
+      "zIndex": 221
+    },
+    {
+      "instanceId": "lv33_it_222",
+      "assetId": "ITEM_CMN_24",
+      "frameName": "item_cmn_towel_pink",
+      "categoryId": "towel",
+      "x": 1924,
+      "y": 1704,
+      "rotationDeg": 4,
+      "scale": 0.584,
+      "zIndex": 222
+    },
+    {
+      "instanceId": "lv33_it_223",
+      "assetId": "ITEM_CT_11",
+      "frameName": "item_ct_veg_carrot",
+      "categoryId": "vegetable",
+      "x": 2467,
+      "y": 1730,
+      "rotationDeg": 1,
+      "scale": 0.467,
+      "zIndex": 223
+    },
+    {
+      "instanceId": "lv33_it_224",
+      "assetId": "ITEM_CMN_55",
+      "frameName": "item_cmn_bag_tote_dark",
+      "categoryId": "bag",
+      "x": 2040,
+      "y": 1731,
+      "rotationDeg": 5,
+      "scale": 0.615,
+      "zIndex": 224
+    },
+    {
+      "instanceId": "lv33_it_225",
+      "assetId": "ITEM_CT_05",
+      "frameName": "item_ct_lunchbox",
+      "categoryId": "tableware",
+      "x": 946,
+      "y": 1732,
+      "rotationDeg": 2,
+      "scale": 0.553,
+      "zIndex": 225
+    },
+    {
+      "instanceId": "lv33_it_226",
+      "assetId": "ITEM_CMN_44",
+      "frameName": "item_cmn_glasses_black",
+      "categoryId": "glasses",
+      "x": 2641,
+      "y": 1736,
+      "rotationDeg": 18,
+      "scale": 0.465,
+      "zIndex": 226
+    },
+    {
+      "instanceId": "lv33_it_227",
+      "assetId": "ITEM_CMN_56",
+      "frameName": "item_cmn_bag_backpack",
+      "categoryId": "bag",
+      "x": 2024,
+      "y": 512,
+      "rotationDeg": -2,
+      "scale": 0.6,
+      "zIndex": 227
+    },
+    {
+      "instanceId": "lv33_it_228",
+      "assetId": "ITEM_CMN_21",
+      "frameName": "item_cmn_tissue_green",
+      "categoryId": "tissue",
+      "x": 2520,
+      "y": 617,
+      "rotationDeg": -3,
+      "scale": 0.517,
+      "zIndex": 228
+    },
+    {
+      "instanceId": "lv33_it_229",
+      "assetId": "ITEM_CMN_52",
+      "frameName": "item_cmn_fruit_apple_green",
+      "categoryId": "fruit",
+      "x": 2043,
+      "y": 636,
+      "rotationDeg": 2,
+      "scale": 0.479,
+      "zIndex": 229
+    },
+    {
+      "instanceId": "lv33_it_230",
+      "assetId": "ITEM_CT_08",
+      "frameName": "item_ct_veg_pumpkin",
+      "categoryId": "vegetable",
+      "x": 1743,
+      "y": 682,
+      "rotationDeg": 9,
+      "scale": 0.525,
+      "zIndex": 230
+    },
+    {
+      "instanceId": "lv33_it_231",
+      "assetId": "ITEM_CMN_37",
+      "frameName": "item_cmn_cup_grid_mug",
+      "categoryId": "cup",
+      "x": 2688,
+      "y": 697,
+      "rotationDeg": 6,
+      "scale": 0.525,
+      "zIndex": 231
+    },
+    {
+      "instanceId": "lv33_it_232",
+      "assetId": "ITEM_CMN_01",
+      "frameName": "item_cmn_peel_banana",
+      "categoryId": "fruit_peel",
+      "x": 2397,
+      "y": 717,
+      "rotationDeg": 8,
+      "scale": 0.475,
+      "zIndex": 232
+    },
+    {
+      "instanceId": "lv33_it_233",
+      "assetId": "ITEM_CMN_28",
+      "frameName": "item_cmn_hat_beanie_blue",
+      "categoryId": "hat",
+      "x": 2761,
+      "y": 718,
+      "rotationDeg": -3,
+      "scale": 0.505,
+      "zIndex": 233
+    },
+    {
+      "instanceId": "lv33_it_234",
+      "assetId": "ITEM_CMN_55",
+      "frameName": "item_cmn_bag_tote_dark",
+      "categoryId": "bag",
+      "x": 1564,
+      "y": 758,
+      "rotationDeg": 7,
+      "scale": 0.593,
+      "zIndex": 234
+    },
+    {
+      "instanceId": "lv33_it_235",
+      "assetId": "ITEM_CMN_20",
+      "frameName": "item_cmn_tissue_blue",
+      "categoryId": "tissue",
+      "x": 2271,
+      "y": 810,
+      "rotationDeg": 6,
+      "scale": 0.504,
+      "zIndex": 235
+    },
+    {
+      "instanceId": "lv33_it_236",
+      "assetId": "ITEM_CMN_20",
+      "frameName": "item_cmn_tissue_blue",
+      "categoryId": "tissue",
+      "x": 2005,
+      "y": 827,
+      "rotationDeg": -5,
+      "scale": 0.507,
+      "zIndex": 236
+    },
+    {
+      "instanceId": "lv33_it_237",
+      "assetId": "ITEM_CMN_30",
+      "frameName": "item_cmn_key_bunch",
+      "categoryId": "keys",
+      "x": 1625,
+      "y": 878,
+      "rotationDeg": 10,
+      "scale": 0.448,
+      "zIndex": 237
+    },
+    {
+      "instanceId": "lv33_it_238",
+      "assetId": "ITEM_CMN_30",
+      "frameName": "item_cmn_key_bunch",
+      "categoryId": "keys",
+      "x": 2532,
+      "y": 884,
+      "rotationDeg": -6,
+      "scale": 0.458,
+      "zIndex": 238
+    },
+    {
+      "instanceId": "lv33_it_239",
+      "assetId": "ITEM_CMN_31",
+      "frameName": "item_cmn_key_car",
+      "categoryId": "keys",
+      "x": 1833,
+      "y": 933,
+      "rotationDeg": 5,
+      "scale": 0.466,
+      "zIndex": 239
+    },
+    {
+      "instanceId": "lv33_it_240",
+      "assetId": "ITEM_CMN_22",
+      "frameName": "item_cmn_tissue_roll",
+      "categoryId": "tissue",
+      "x": 2266,
+      "y": 935,
+      "rotationDeg": 5,
+      "scale": 0.531,
+      "zIndex": 240
+    },
+    {
+      "instanceId": "lv33_it_241",
+      "assetId": "ITEM_CMN_16",
+      "frameName": "item_cmn_chips_can_green",
+      "categoryId": "chips",
+      "x": 1224,
+      "y": 983,
+      "rotationDeg": 6,
+      "scale": 0.529,
+      "zIndex": 241
+    },
+    {
+      "instanceId": "lv33_it_242",
+      "assetId": "ITEM_CMN_53",
+      "frameName": "item_cmn_fruit_orange",
+      "categoryId": "fruit",
+      "x": 1361,
+      "y": 1015,
+      "rotationDeg": 5,
+      "scale": 0.479,
+      "zIndex": 242
+    },
+    {
+      "instanceId": "lv33_it_243",
+      "assetId": "ITEM_CMN_24",
+      "frameName": "item_cmn_towel_pink",
+      "categoryId": "towel",
+      "x": 1611,
+      "y": 1040,
+      "rotationDeg": 14,
+      "scale": 0.584,
+      "zIndex": 243
+    },
+    {
+      "instanceId": "lv33_it_244",
+      "assetId": "ITEM_CMN_26",
+      "frameName": "item_cmn_hat_cap_green",
+      "categoryId": "hat",
+      "x": 913,
+      "y": 1043,
+      "rotationDeg": 8,
+      "scale": 0.537,
+      "zIndex": 244
+    },
+    {
+      "instanceId": "lv33_it_245",
+      "assetId": "ITEM_CT_12",
+      "frameName": "item_ct_veg_broccoli",
+      "categoryId": "vegetable",
+      "x": 1725,
+      "y": 1049,
+      "rotationDeg": 6,
+      "scale": 0.457,
+      "zIndex": 245
+    },
+    {
+      "instanceId": "lv33_it_246",
+      "assetId": "ITEM_CMN_31",
+      "frameName": "item_cmn_key_car",
+      "categoryId": "keys",
+      "x": 1906,
+      "y": 1128,
+      "rotationDeg": 1,
+      "scale": 0.45,
+      "zIndex": 246
+    },
+    {
+      "instanceId": "lv33_it_247",
+      "assetId": "ITEM_CT_14",
+      "frameName": "item_ct_uniform_drape",
+      "categoryId": "uniform",
+      "x": 878,
+      "y": 1169,
+      "rotationDeg": -1,
+      "scale": 0.608,
+      "zIndex": 247
+    },
+    {
+      "instanceId": "lv33_it_248",
+      "assetId": "ITEM_CMN_57",
+      "frameName": "item_cmn_bag_canvas_cherry",
+      "categoryId": "bag",
+      "x": 1618,
+      "y": 1177,
+      "rotationDeg": -7,
+      "scale": 0.587,
+      "zIndex": 248
+    },
+    {
+      "instanceId": "lv33_it_249",
+      "assetId": "ITEM_CMN_22",
+      "frameName": "item_cmn_tissue_roll",
+      "categoryId": "tissue",
+      "x": 1020,
+      "y": 1215,
+      "rotationDeg": -7,
+      "scale": 0.519,
+      "zIndex": 249
+    },
+    {
+      "instanceId": "lv33_it_250",
+      "assetId": "ITEM_CMN_15",
+      "frameName": "item_cmn_chips_can_blue_spill",
+      "categoryId": "chips",
+      "x": 1321,
+      "y": 1251,
+      "rotationDeg": 0,
+      "scale": 0.517,
+      "zIndex": 250
+    },
+    {
+      "instanceId": "lv33_it_251",
+      "assetId": "ITEM_CMN_32",
+      "frameName": "item_cmn_key_single",
+      "categoryId": "keys",
+      "x": 873,
+      "y": 1275,
+      "rotationDeg": 26,
+      "scale": 0.468,
+      "zIndex": 251
+    },
+    {
+      "instanceId": "lv33_it_252",
+      "assetId": "ITEM_CMN_30",
+      "frameName": "item_cmn_key_bunch",
+      "categoryId": "keys",
+      "x": 2014,
+      "y": 1282,
+      "rotationDeg": 14,
+      "scale": 0.445,
+      "zIndex": 252
+    },
+    {
+      "instanceId": "lv33_it_253",
+      "assetId": "ITEM_CT_15",
+      "frameName": "item_ct_uniform_fold",
+      "categoryId": "uniform",
+      "x": 2941,
+      "y": 1305,
+      "rotationDeg": 3,
+      "scale": 0.612,
+      "zIndex": 253
+    },
+    {
+      "instanceId": "lv33_it_254",
+      "assetId": "ITEM_CMN_06",
+      "frameName": "item_cmn_wad_pink",
+      "categoryId": "paper_wad",
+      "x": 1229,
+      "y": 1334,
+      "rotationDeg": 16,
+      "scale": 0.443,
+      "zIndex": 254
+    },
+    {
+      "instanceId": "lv33_it_255",
+      "assetId": "ITEM_CMN_45",
+      "frameName": "item_cmn_glasses_gold",
+      "categoryId": "glasses",
+      "x": 736,
+      "y": 1341,
+      "rotationDeg": -19,
+      "scale": 0.457,
+      "zIndex": 255
+    },
+    {
+      "instanceId": "lv33_it_256",
+      "assetId": "ITEM_CMN_06",
+      "frameName": "item_cmn_wad_pink",
+      "categoryId": "paper_wad",
+      "x": 1818,
+      "y": 1374,
+      "rotationDeg": 20,
+      "scale": 0.452,
+      "zIndex": 256
+    },
+    {
+      "instanceId": "lv33_it_257",
+      "assetId": "ITEM_CMN_30",
+      "frameName": "item_cmn_key_bunch",
+      "categoryId": "keys",
+      "x": 303,
+      "y": 1391,
+      "rotationDeg": 19,
+      "scale": 0.458,
+      "zIndex": 257
+    },
+    {
+      "instanceId": "lv33_it_258",
+      "assetId": "ITEM_CT_15",
+      "frameName": "item_ct_uniform_fold",
+      "categoryId": "uniform",
+      "x": 1300,
+      "y": 1402,
+      "rotationDeg": 4,
+      "scale": 0.599,
+      "zIndex": 258
+    },
+    {
+      "instanceId": "lv33_it_259",
+      "assetId": "ITEM_CMN_43",
+      "frameName": "item_cmn_phone_lit",
+      "categoryId": "phone",
+      "x": 2477,
+      "y": 1409,
+      "rotationDeg": 13,
+      "scale": 0.467,
+      "zIndex": 259
+    },
+    {
+      "instanceId": "lv33_it_260",
+      "assetId": "ITEM_CMN_18",
+      "frameName": "item_cmn_chips_bag_orange",
+      "categoryId": "chips",
+      "x": 2825,
+      "y": 1452,
+      "rotationDeg": 1,
+      "scale": 0.552,
+      "zIndex": 260
+    },
+    {
+      "instanceId": "lv33_it_261",
+      "assetId": "ITEM_CT_10",
+      "frameName": "item_ct_veg_cabbage",
+      "categoryId": "vegetable",
+      "x": 2622,
+      "y": 1454,
+      "rotationDeg": 10,
+      "scale": 0.52,
+      "zIndex": 261
+    },
+    {
+      "instanceId": "lv33_it_262",
+      "assetId": "ITEM_CMN_02",
+      "frameName": "item_cmn_peel_orange",
+      "categoryId": "fruit_peel",
+      "x": 2318,
+      "y": 1464,
+      "rotationDeg": -23,
+      "scale": 0.473,
+      "zIndex": 262
+    },
+    {
+      "instanceId": "lv33_it_263",
+      "assetId": "ITEM_CMN_03",
+      "frameName": "item_cmn_peel_pineapple",
+      "categoryId": "fruit_peel",
+      "x": 505,
+      "y": 1482,
+      "rotationDeg": -22,
+      "scale": 0.461,
+      "zIndex": 263
+    },
+    {
+      "instanceId": "lv33_it_264",
+      "assetId": "ITEM_CMN_48",
+      "frameName": "item_cmn_mag_travel",
+      "categoryId": "magazine",
+      "x": 2089,
+      "y": 1486,
+      "rotationDeg": 16,
+      "scale": 0.582,
+      "zIndex": 264
+    },
+    {
+      "instanceId": "lv33_it_265",
+      "assetId": "ITEM_CMN_43",
+      "frameName": "item_cmn_phone_lit",
+      "categoryId": "phone",
+      "x": 1961,
+      "y": 1491,
+      "rotationDeg": 14,
+      "scale": 0.467,
+      "zIndex": 265
+    },
+    {
+      "instanceId": "lv33_it_266",
+      "assetId": "ITEM_CMN_47",
+      "frameName": "item_cmn_book_open_plant",
+      "categoryId": "magazine",
+      "x": 310,
+      "y": 1506,
+      "rotationDeg": -21,
+      "scale": 0.607,
+      "zIndex": 266
+    },
+    {
+      "instanceId": "lv33_it_267",
+      "assetId": "ITEM_CMN_56",
+      "frameName": "item_cmn_bag_backpack",
+      "categoryId": "bag",
+      "x": 2462,
+      "y": 1509,
+      "rotationDeg": 6,
+      "scale": 0.619,
+      "zIndex": 267
+    },
+    {
+      "instanceId": "lv33_it_268",
+      "assetId": "ITEM_CMN_01",
+      "frameName": "item_cmn_peel_banana",
+      "categoryId": "fruit_peel",
+      "x": 2761,
+      "y": 1510,
+      "rotationDeg": -24,
+      "scale": 0.462,
+      "zIndex": 268
+    },
+    {
+      "instanceId": "lv33_it_269",
+      "assetId": "ITEM_CMN_21",
+      "frameName": "item_cmn_tissue_green",
+      "categoryId": "tissue",
+      "x": 589,
+      "y": 1569,
+      "rotationDeg": -3,
+      "scale": 0.541,
+      "zIndex": 269
+    },
+    {
+      "instanceId": "lv33_it_270",
+      "assetId": "ITEM_CT_14",
+      "frameName": "item_ct_uniform_drape",
+      "categoryId": "uniform",
+      "x": 385,
+      "y": 1576,
+      "rotationDeg": -8,
+      "scale": 0.586,
+      "zIndex": 270
+    },
+    {
+      "instanceId": "lv33_it_271",
+      "assetId": "ITEM_CMN_50",
+      "frameName": "item_cmn_notebook_spiral",
+      "categoryId": "magazine",
+      "x": 1173,
+      "y": 1580,
+      "rotationDeg": -17,
+      "scale": 0.553,
+      "zIndex": 271
+    },
+    {
+      "instanceId": "lv33_it_272",
+      "assetId": "ITEM_CMN_40",
+      "frameName": "item_cmn_cup_penguin",
+      "categoryId": "cup",
+      "x": 1725,
+      "y": 1588,
+      "rotationDeg": 10,
+      "scale": 0.468,
+      "zIndex": 272
+    },
+    {
+      "instanceId": "lv33_it_273",
+      "assetId": "ITEM_CMN_39",
+      "frameName": "item_cmn_cup_paper_star",
+      "categoryId": "cup",
+      "x": 1868,
+      "y": 1600,
+      "rotationDeg": -6,
+      "scale": 0.459,
+      "zIndex": 273
+    },
+    {
+      "instanceId": "lv33_it_274",
+      "assetId": "ITEM_CMN_50",
+      "frameName": "item_cmn_notebook_spiral",
+      "categoryId": "magazine",
+      "x": 965,
+      "y": 1607,
+      "rotationDeg": -16,
+      "scale": 0.516,
+      "zIndex": 274
+    },
+    {
+      "instanceId": "lv33_it_275",
+      "assetId": "ITEM_CT_09",
+      "frameName": "item_ct_veg_eggplant",
+      "categoryId": "vegetable",
+      "x": 2086,
+      "y": 1617,
+      "rotationDeg": -1,
+      "scale": 0.52,
+      "zIndex": 275
+    },
+    {
+      "instanceId": "lv33_it_276",
+      "assetId": "ITEM_CMN_03",
+      "frameName": "item_cmn_peel_pineapple",
+      "categoryId": "fruit_peel",
+      "x": 2618,
+      "y": 1681,
+      "rotationDeg": -4,
+      "scale": 0.48,
+      "zIndex": 276
+    },
+    {
+      "instanceId": "lv33_it_277",
+      "assetId": "ITEM_CMN_32",
+      "frameName": "item_cmn_key_single",
+      "categoryId": "keys",
+      "x": 2404,
+      "y": 1693,
+      "rotationDeg": -10,
+      "scale": 0.477,
+      "zIndex": 277
+    },
+    {
+      "instanceId": "lv33_it_278",
+      "assetId": "ITEM_CT_15",
+      "frameName": "item_ct_uniform_fold",
+      "categoryId": "uniform",
+      "x": 379,
+      "y": 1697,
+      "rotationDeg": -6,
+      "scale": 0.603,
+      "zIndex": 278
+    },
+    {
+      "instanceId": "lv33_it_279",
+      "assetId": "ITEM_CMN_49",
+      "frameName": "item_cmn_book_green",
+      "categoryId": "magazine",
+      "x": 944,
+      "y": 1710,
+      "rotationDeg": 24,
+      "scale": 0.52,
+      "zIndex": 279
+    },
+    {
+      "instanceId": "lv33_it_280",
+      "assetId": "ITEM_CMN_39",
+      "frameName": "item_cmn_cup_paper_star",
+      "categoryId": "cup",
+      "x": 2024,
+      "y": 624,
+      "rotationDeg": -6,
+      "scale": 0.472,
+      "zIndex": 280
+    },
+    {
+      "instanceId": "lv33_it_281",
+      "assetId": "ITEM_CMN_51",
+      "frameName": "item_cmn_fruit_apple_red",
+      "categoryId": "fruit",
+      "x": 1788,
+      "y": 661,
+      "rotationDeg": -9,
+      "scale": 0.445,
+      "zIndex": 281
+    },
+    {
+      "instanceId": "lv33_it_282",
+      "assetId": "ITEM_CMN_58",
+      "frameName": "item_cmn_bag_paper_kraft",
+      "categoryId": "bag",
+      "x": 2378,
+      "y": 687,
+      "rotationDeg": 5,
+      "scale": 0.507,
+      "zIndex": 282
+    },
+    {
+      "instanceId": "lv33_it_283",
+      "assetId": "ITEM_CMN_23",
+      "frameName": "item_cmn_towel_beige",
+      "categoryId": "towel",
+      "x": 2636,
+      "y": 726,
+      "rotationDeg": 11,
+      "scale": 0.512,
+      "zIndex": 283
+    },
+    {
+      "instanceId": "lv33_it_284",
+      "assetId": "ITEM_CMN_05",
+      "frameName": "item_cmn_wad_kraft",
+      "categoryId": "paper_wad",
+      "x": 1560,
+      "y": 758,
+      "rotationDeg": -24,
+      "scale": 0.464,
+      "zIndex": 284
+    },
+    {
+      "instanceId": "lv33_it_285",
+      "assetId": "ITEM_CMN_23",
+      "frameName": "item_cmn_towel_beige",
+      "categoryId": "towel",
+      "x": 1984,
+      "y": 794,
+      "rotationDeg": 0,
+      "scale": 0.531,
+      "zIndex": 285
+    },
+    {
+      "instanceId": "lv33_it_286",
+      "assetId": "ITEM_CMN_40",
+      "frameName": "item_cmn_cup_penguin",
+      "categoryId": "cup",
+      "x": 2332,
+      "y": 831,
+      "rotationDeg": 7,
+      "scale": 0.452,
+      "zIndex": 286
+    },
+    {
+      "instanceId": "lv33_it_287",
+      "assetId": "ITEM_CMN_23",
+      "frameName": "item_cmn_towel_beige",
+      "categoryId": "towel",
+      "x": 1623,
+      "y": 834,
+      "rotationDeg": 9,
+      "scale": 0.53,
+      "zIndex": 287
+    },
+    {
+      "instanceId": "lv33_it_288",
+      "assetId": "ITEM_CMN_55",
+      "frameName": "item_cmn_bag_tote_dark",
+      "categoryId": "bag",
+      "x": 2287,
+      "y": 937,
+      "rotationDeg": 4,
+      "scale": 0.602,
+      "zIndex": 288
+    },
+    {
+      "instanceId": "lv33_it_289",
+      "assetId": "ITEM_CMN_41",
+      "frameName": "item_cmn_phone_black",
+      "categoryId": "phone",
+      "x": 1356,
+      "y": 1028,
+      "rotationDeg": 8,
+      "scale": 0.485,
+      "zIndex": 289
+    },
+    {
+      "instanceId": "lv33_it_290",
+      "assetId": "ITEM_CMN_25",
+      "frameName": "item_cmn_towel_stripe",
+      "categoryId": "towel",
+      "x": 1614,
+      "y": 1070,
+      "rotationDeg": -2,
+      "scale": 0.553,
+      "zIndex": 290
+    },
+    {
+      "instanceId": "lv33_it_291",
+      "assetId": "ITEM_CMN_06",
+      "frameName": "item_cmn_wad_pink",
+      "categoryId": "paper_wad",
+      "x": 1768,
+      "y": 1088,
+      "rotationDeg": -8,
+      "scale": 0.463,
+      "zIndex": 291
+    },
+    {
+      "instanceId": "lv33_it_292",
+      "assetId": "ITEM_CMN_25",
+      "frameName": "item_cmn_towel_stripe",
+      "categoryId": "towel",
+      "x": 1943,
+      "y": 1097,
+      "rotationDeg": 17,
+      "scale": 0.534,
+      "zIndex": 292
+    },
+    {
+      "instanceId": "lv33_it_293",
+      "assetId": "ITEM_CMN_42",
+      "frameName": "item_cmn_phone_pink",
+      "categoryId": "phone",
+      "x": 943,
+      "y": 1184,
+      "rotationDeg": 7,
+      "scale": 0.45,
+      "zIndex": 293
+    },
+    {
+      "instanceId": "lv33_it_294",
+      "assetId": "ITEM_CMN_52",
+      "frameName": "item_cmn_fruit_apple_green",
+      "categoryId": "fruit",
+      "x": 1007,
+      "y": 1200,
+      "rotationDeg": -8,
+      "scale": 0.476,
+      "zIndex": 294
+    },
+    {
+      "instanceId": "lv33_it_295",
+      "assetId": "ITEM_CMN_54",
+      "frameName": "item_cmn_fruit_pitaya",
+      "categoryId": "fruit",
+      "x": 1641,
+      "y": 1210,
+      "rotationDeg": -4,
+      "scale": 0.524,
+      "zIndex": 295
+    },
+    {
+      "instanceId": "lv33_it_296",
+      "assetId": "ITEM_CMN_05",
+      "frameName": "item_cmn_wad_kraft",
+      "categoryId": "paper_wad",
+      "x": 838,
+      "y": 1282,
+      "rotationDeg": -1,
+      "scale": 0.479,
+      "zIndex": 296
+    },
+    {
+      "instanceId": "lv33_it_297",
+      "assetId": "ITEM_CMN_32",
+      "frameName": "item_cmn_key_single",
+      "categoryId": "keys",
+      "x": 1351,
+      "y": 1288,
+      "rotationDeg": -20,
+      "scale": 0.472,
+      "zIndex": 297
+    },
+    {
+      "instanceId": "lv33_it_298",
+      "assetId": "ITEM_CMN_02",
+      "frameName": "item_cmn_peel_orange",
+      "categoryId": "fruit_peel",
+      "x": 2025,
+      "y": 1302,
+      "rotationDeg": -3,
+      "scale": 0.467,
+      "zIndex": 298
+    },
+    {
+      "instanceId": "lv33_it_299",
+      "assetId": "ITEM_CMN_32",
+      "frameName": "item_cmn_key_single",
+      "categoryId": "keys",
+      "x": 324,
+      "y": 1354,
+      "rotationDeg": 18,
+      "scale": 0.451,
+      "zIndex": 299
+    },
+    {
+      "instanceId": "lv33_it_300",
+      "assetId": "ITEM_CMN_31",
+      "frameName": "item_cmn_key_car",
+      "categoryId": "keys",
+      "x": 1879,
+      "y": 1385,
+      "rotationDeg": 22,
+      "scale": 0.45,
+      "zIndex": 300
+    },
+    {
+      "instanceId": "lv33_it_301",
+      "assetId": "ITEM_CMN_51",
+      "frameName": "item_cmn_fruit_apple_red",
+      "categoryId": "fruit",
+      "x": 1317,
+      "y": 1389,
+      "rotationDeg": 3,
+      "scale": 0.468,
+      "zIndex": 301
+    },
+    {
+      "instanceId": "lv33_it_302",
+      "assetId": "ITEM_CMN_37",
+      "frameName": "item_cmn_cup_grid_mug",
+      "categoryId": "cup",
+      "x": 2514,
+      "y": 1420,
+      "rotationDeg": -6,
+      "scale": 0.53,
+      "zIndex": 302
+    },
+    {
+      "instanceId": "lv33_it_303",
+      "assetId": "ITEM_CMN_41",
+      "frameName": "item_cmn_phone_black",
+      "categoryId": "phone",
+      "x": 2852,
+      "y": 1445,
+      "rotationDeg": 8,
+      "scale": 0.452,
+      "zIndex": 303
+    },
+    {
+      "instanceId": "lv33_it_304",
+      "assetId": "ITEM_CMN_39",
+      "frameName": "item_cmn_cup_paper_star",
+      "categoryId": "cup",
+      "x": 2272,
+      "y": 1445,
+      "rotationDeg": -6,
+      "scale": 0.47,
+      "zIndex": 304
+    },
+    {
+      "instanceId": "lv33_it_305",
+      "assetId": "ITEM_CMN_40",
+      "frameName": "item_cmn_cup_penguin",
+      "categoryId": "cup",
+      "x": 2567,
+      "y": 1451,
+      "rotationDeg": -6,
+      "scale": 0.471,
+      "zIndex": 305
+    },
+    {
+      "instanceId": "lv33_it_306",
+      "assetId": "ITEM_CMN_04",
+      "frameName": "item_cmn_wad_white",
+      "categoryId": "paper_wad",
+      "x": 2037,
+      "y": 1463,
+      "rotationDeg": 13,
+      "scale": 0.446,
+      "zIndex": 306
+    },
+    {
+      "instanceId": "lv33_it_307",
+      "assetId": "ITEM_CMN_06",
+      "frameName": "item_cmn_wad_pink",
+      "categoryId": "paper_wad",
+      "x": 2467,
+      "y": 1541,
+      "rotationDeg": 4,
+      "scale": 0.489,
+      "zIndex": 307
+    },
+    {
+      "instanceId": "lv33_it_308",
+      "assetId": "ITEM_CMN_24",
+      "frameName": "item_cmn_towel_pink",
+      "categoryId": "towel",
+      "x": 592,
+      "y": 1544,
+      "rotationDeg": -14,
+      "scale": 0.594,
+      "zIndex": 308
+    },
+    {
+      "instanceId": "lv33_it_309",
+      "assetId": "ITEM_CMN_42",
+      "frameName": "item_cmn_phone_pink",
+      "categoryId": "phone",
+      "x": 943,
+      "y": 1600,
+      "rotationDeg": 7,
+      "scale": 0.448,
+      "zIndex": 309
+    },
+    {
+      "instanceId": "lv33_it_310",
+      "assetId": "ITEM_CMN_40",
+      "frameName": "item_cmn_cup_penguin",
+      "categoryId": "cup",
+      "x": 1866,
+      "y": 1605,
+      "rotationDeg": -6,
+      "scale": 0.47,
+      "zIndex": 310
+    },
+    {
+      "instanceId": "lv33_it_311",
+      "assetId": "ITEM_CMN_04",
+      "frameName": "item_cmn_wad_white",
+      "categoryId": "paper_wad",
+      "x": 2121,
+      "y": 1609,
+      "rotationDeg": -5,
+      "scale": 0.469,
+      "zIndex": 311
+    },
+    {
+      "instanceId": "lv33_it_312",
+      "assetId": "ITEM_CMN_31",
+      "frameName": "item_cmn_key_car",
+      "categoryId": "keys",
+      "x": 1742,
+      "y": 1617,
+      "rotationDeg": -4,
+      "scale": 0.457,
+      "zIndex": 312
+    },
+    {
+      "instanceId": "lv33_it_313",
+      "assetId": "ITEM_CMN_54",
+      "frameName": "item_cmn_fruit_pitaya",
+      "categoryId": "fruit",
+      "x": 2432,
+      "y": 1682,
+      "rotationDeg": -2,
+      "scale": 0.517,
+      "zIndex": 313
+    },
+    {
+      "instanceId": "lv33_it_314",
+      "assetId": "ITEM_CMN_38",
+      "frameName": "item_cmn_cup_red_flower",
+      "categoryId": "cup",
+      "x": 326,
+      "y": 1689,
+      "rotationDeg": -9,
+      "scale": 0.521,
+      "zIndex": 314
+    }
+  ],
+  "solverMeta": {
+    "solvable": true,
+    "minPeakSlots": 4,
+    "maxDepth": 3,
+    "totalItems": 314
+  }
+}

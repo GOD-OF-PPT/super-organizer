@@ -1,0 +1,495 @@
+{
+  "frames": {
+    "item_lr_blanket_knit": {
+      "frame": {
+        "x": 4,
+        "y": 4,
+        "w": 348,
+        "h": 264
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 348,
+        "h": 264
+      },
+      "sourceSize": {
+        "w": 348,
+        "h": 264
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    "item_lr_cushion_bear": {
+      "frame": {
+        "x": 358,
+        "y": 4,
+        "w": 268,
+        "h": 248
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 268,
+        "h": 248
+      },
+      "sourceSize": {
+        "w": 268,
+        "h": 248
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    "item_lr_cushion_plaid": {
+      "frame": {
+        "x": 632,
+        "y": 4,
+        "w": 264,
+        "h": 242
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 264,
+        "h": 242
+      },
+      "sourceSize": {
+        "w": 264,
+        "h": 242
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    "item_lr_cushion_round": {
+      "frame": {
+        "x": 4,
+        "y": 274,
+        "w": 256,
+        "h": 242
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 242
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 242
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    "item_lr_plant_monstera": {
+      "frame": {
+        "x": 266,
+        "y": 274,
+        "w": 188,
+        "h": 224
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 188,
+        "h": 224
+      },
+      "sourceSize": {
+        "w": 188,
+        "h": 224
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    "item_lr_plant_tulip": {
+      "frame": {
+        "x": 460,
+        "y": 274,
+        "w": 176,
+        "h": 218
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 176,
+        "h": 218
+      },
+      "sourceSize": {
+        "w": 176,
+        "h": 218
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    "item_lr_lamp_mushroom": {
+      "frame": {
+        "x": 642,
+        "y": 274,
+        "w": 184,
+        "h": 212
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 184,
+        "h": 212
+      },
+      "sourceSize": {
+        "w": 184,
+        "h": 212
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    "item_lr_cookie_tin": {
+      "frame": {
+        "x": 4,
+        "y": 522,
+        "w": 214,
+        "h": 188
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 214,
+        "h": 188
+      },
+      "sourceSize": {
+        "w": 214,
+        "h": 188
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    "item_lr_photo_frame": {
+      "frame": {
+        "x": 224,
+        "y": 522,
+        "w": 196,
+        "h": 178
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 196,
+        "h": 178
+      },
+      "sourceSize": {
+        "w": 196,
+        "h": 178
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    "item_lr_nuts_jar": {
+      "frame": {
+        "x": 426,
+        "y": 522,
+        "w": 154,
+        "h": 172
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 154,
+        "h": 172
+      },
+      "sourceSize": {
+        "w": 154,
+        "h": 172
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    "item_lr_gamepad_white": {
+      "frame": {
+        "x": 586,
+        "y": 522,
+        "w": 204,
+        "h": 154
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 204,
+        "h": 154
+      },
+      "sourceSize": {
+        "w": 204,
+        "h": 154
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    "item_lr_wood_train": {
+      "frame": {
+        "x": 796,
+        "y": 522,
+        "w": 218,
+        "h": 148
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 218,
+        "h": 148
+      },
+      "sourceSize": {
+        "w": 218,
+        "h": 148
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    "item_lr_gamepad_rb": {
+      "frame": {
+        "x": 4,
+        "y": 716,
+        "w": 212,
+        "h": 148
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 212,
+        "h": 148
+      },
+      "sourceSize": {
+        "w": 212,
+        "h": 148
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    "item_lr_plant_succulent": {
+      "frame": {
+        "x": 222,
+        "y": 716,
+        "w": 144,
+        "h": 148
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 144,
+        "h": 148
+      },
+      "sourceSize": {
+        "w": 144,
+        "h": 148
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    "item_lr_rubik_cube": {
+      "frame": {
+        "x": 372,
+        "y": 716,
+        "w": 134,
+        "h": 138
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 134,
+        "h": 138
+      },
+      "sourceSize": {
+        "w": 134,
+        "h": 138
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    "item_lr_scented_candle": {
+      "frame": {
+        "x": 512,
+        "y": 716,
+        "w": 124,
+        "h": 134
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 124,
+        "h": 134
+      },
+      "sourceSize": {
+        "w": 124,
+        "h": 134
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    "item_lr_poker_box": {
+      "frame": {
+        "x": 642,
+        "y": 716,
+        "w": 138,
+        "h": 124
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 138,
+        "h": 124
+      },
+      "sourceSize": {
+        "w": 138,
+        "h": 124
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    "item_lr_chocolate_bar": {
+      "frame": {
+        "x": 786,
+        "y": 716,
+        "w": 146,
+        "h": 112
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 146,
+        "h": 112
+      },
+      "sourceSize": {
+        "w": 146,
+        "h": 112
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    "item_lr_remote_tv": {
+      "frame": {
+        "x": 4,
+        "y": 870,
+        "w": 168,
+        "h": 104
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 168,
+        "h": 104
+      },
+      "sourceSize": {
+        "w": 168,
+        "h": 104
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    "item_lr_remote_ac": {
+      "frame": {
+        "x": 178,
+        "y": 870,
+        "w": 158,
+        "h": 98
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 158,
+        "h": 98
+      },
+      "sourceSize": {
+        "w": 158,
+        "h": 98
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    }
+  },
+  "meta": {
+    "app": "super-organizer-art-pipeline",
+    "version": "2.0",
+    "image": "atlas_scene_living_room.webp",
+    "format": "RGBA8888",
+    "size": {
+      "w": 1024,
+      "h": 1024
+    },
+    "scale": "1"
+  }
+}

@@ -1,0 +1,495 @@
+{
+  "frames": {
+    "item_rb_plush_bear": {
+      "frame": {
+        "x": 4,
+        "y": 4,
+        "w": 224,
+        "h": 204
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 204
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 204
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    "item_rb_plush_rabbit_sit": {
+      "frame": {
+        "x": 234,
+        "y": 4,
+        "w": 218,
+        "h": 196
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 218,
+        "h": 196
+      },
+      "sourceSize": {
+        "w": 218,
+        "h": 196
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    "item_rb_ball_basketball": {
+      "frame": {
+        "x": 458,
+        "y": 4,
+        "w": 196,
+        "h": 196
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 196,
+        "h": 196
+      },
+      "sourceSize": {
+        "w": 196,
+        "h": 196
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    "item_rb_ball_soccer": {
+      "frame": {
+        "x": 660,
+        "y": 4,
+        "w": 188,
+        "h": 188
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 188,
+        "h": 188
+      },
+      "sourceSize": {
+        "w": 188,
+        "h": 188
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    "item_rb_ball_volleyball": {
+      "frame": {
+        "x": 4,
+        "y": 214,
+        "w": 184,
+        "h": 184
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 184,
+        "h": 184
+      },
+      "sourceSize": {
+        "w": 184,
+        "h": 184
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    "item_rb_plush_rabbit_lie": {
+      "frame": {
+        "x": 194,
+        "y": 214,
+        "w": 232,
+        "h": 182
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 232,
+        "h": 182
+      },
+      "sourceSize": {
+        "w": 232,
+        "h": 182
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    "item_rb_shoe_loafer": {
+      "frame": {
+        "x": 432,
+        "y": 214,
+        "w": 234,
+        "h": 178
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 234,
+        "h": 178
+      },
+      "sourceSize": {
+        "w": 234,
+        "h": 178
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    "item_rb_shoe_heel_black": {
+      "frame": {
+        "x": 672,
+        "y": 214,
+        "w": 228,
+        "h": 172
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 228,
+        "h": 172
+      },
+      "sourceSize": {
+        "w": 228,
+        "h": 172
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    "item_rb_dumbbell": {
+      "frame": {
+        "x": 4,
+        "y": 404,
+        "w": 264,
+        "h": 168
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 264,
+        "h": 168
+      },
+      "sourceSize": {
+        "w": 264,
+        "h": 168
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    "item_rb_shoe_flat_green": {
+      "frame": {
+        "x": 274,
+        "y": 404,
+        "w": 224,
+        "h": 168
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 168
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 168
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    "item_rb_glove_orange": {
+      "frame": {
+        "x": 504,
+        "y": 404,
+        "w": 216,
+        "h": 168
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 216,
+        "h": 168
+      },
+      "sourceSize": {
+        "w": 216,
+        "h": 168
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    "item_rb_racket_tennis": {
+      "frame": {
+        "x": 4,
+        "y": 578,
+        "w": 312,
+        "h": 164
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 312,
+        "h": 164
+      },
+      "sourceSize": {
+        "w": 312,
+        "h": 164
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    "item_rb_glove_blue": {
+      "frame": {
+        "x": 322,
+        "y": 578,
+        "w": 212,
+        "h": 164
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 212,
+        "h": 164
+      },
+      "sourceSize": {
+        "w": 212,
+        "h": 164
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    "item_rb_glove_yellow": {
+      "frame": {
+        "x": 540,
+        "y": 578,
+        "w": 210,
+        "h": 162
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 210,
+        "h": 162
+      },
+      "sourceSize": {
+        "w": 210,
+        "h": 162
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    "item_rb_hanger_clip": {
+      "frame": {
+        "x": 756,
+        "y": 578,
+        "w": 242,
+        "h": 152
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 242,
+        "h": 152
+      },
+      "sourceSize": {
+        "w": 242,
+        "h": 152
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    "item_rb_racket_badminton": {
+      "frame": {
+        "x": 4,
+        "y": 748,
+        "w": 308,
+        "h": 148
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 308,
+        "h": 148
+      },
+      "sourceSize": {
+        "w": 308,
+        "h": 148
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    "item_rb_hanger_wood": {
+      "frame": {
+        "x": 318,
+        "y": 748,
+        "w": 248,
+        "h": 148
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 248,
+        "h": 148
+      },
+      "sourceSize": {
+        "w": 248,
+        "h": 148
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    "item_rb_racket_pingpong": {
+      "frame": {
+        "x": 572,
+        "y": 748,
+        "w": 188,
+        "h": 146
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 188,
+        "h": 146
+      },
+      "sourceSize": {
+        "w": 188,
+        "h": 146
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    "item_rb_hanger_black": {
+      "frame": {
+        "x": 766,
+        "y": 748,
+        "w": 238,
+        "h": 142
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 238,
+        "h": 142
+      },
+      "sourceSize": {
+        "w": 238,
+        "h": 142
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    "item_rb_handgrip": {
+      "frame": {
+        "x": 4,
+        "y": 902,
+        "w": 144,
+        "h": 132
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 144,
+        "h": 132
+      },
+      "sourceSize": {
+        "w": 144,
+        "h": 132
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    }
+  },
+  "meta": {
+    "app": "super-organizer-art-pipeline",
+    "version": "2.0",
+    "image": "atlas_scene_rooftop_balcony.webp",
+    "format": "RGBA8888",
+    "size": {
+      "w": 1024,
+      "h": 1088
+    },
+    "scale": "1"
+  }
+}

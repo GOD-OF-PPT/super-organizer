@@ -1,53 +1,83 @@
 # Super Organizer H5（《超级整理师》H5 复刻版）
 
-本项目旨在以 **移动端 Web / H5** 为目标平台，完整复刻热门休闲益智寻物收纳小游戏《超级整理师》（Super Organizer）。
+本项目以 **移动端 Web / H5** 为目标平台，1:1 复刻并优化 iOS App Store 休闲益智收纳小游戏 **《超级整理师 - 找一找隐藏的物品》**，已完成 `M0 ~ M6` 全量交付与多轮真机体验优化（含 **236 张**正式 WebP 图集与 `3200×2000` 超宽全景 2.5D 轴测房间底图、PixiJS v8 低功耗按需渲染引擎、Beam-Search 防死局求解器、**6 章 36 关**递进挑战与可视化微调编辑器）。
 
-## 项目目标与核心体验
+- 🌐 **线上体验地址（Cloudflare Workers）**：https://super-organizer.cici.asia/
 
-- **平台定位**：手机端竖屏优先（Mobile-First），兼容主流手机浏览器、微信 / 抖音 WebView，轻量即开即玩。
-- **核心玩法**：微缩杂乱生活场景寻物 + 多层堆叠遮挡剥离 + 顶部订单收纳盒打包 + 底部有限暂存槽策略管理 + 通关「凌乱 → 整洁」强迫症治愈蜕变演出。
-- **核心爽感循环**：全局扫图发现目标 → 点选物品沿曲线飞入订单盒 → 集满封箱并触发暂存槽自动连锁吸纳（Combo）→ 清空全部杂物揭幕整洁房间。
+## 核心玩法与特色
+
+- **超宽 `3200×2000` 全景 2.5D 微缩房间 + 精准等轴多边形自然堆叠**：覆盖 6 大经典场景（`温馨客厅`、`顶楼阳台`、`学校食堂`、`办公区`、`电影院`、`泳池边`），采用双阶段蓝噪铺面 + 3~4 层轻量局部微叠算法、`32×32` Alpha Bitmask 真实遮挡判定（`12%` 阈值）与同层等轴 `Y` 轴遮挡序。
+- **6 章 36 关递进难度曲线（`Lv.1 ~ Lv.36`）**：由第 1 章 64 件 / 12 箱逐步递进至第 6 章传奇宗师 332 件 / 55 箱，引入 4 层微叠与跨品类穿插混排，全部 36 关均通过 Beam-Search `2 箱 + 5 槽` 无道具可解性自动化校验。
+- **独立防遮挡操作区与移动端手感优化**：
+  - 顶部 2 开 + 1 可解锁中文语义收纳箱（支持一键 `装满` 与满箱自动连消 `Combo`）+ 7 格横向暂存栏（默认开启满槽宽容态 `fullSlotGraceMode`）；
+  - 底部独立暖色操作栏承载全景定位滑块（含 `◀ N` / `N ▶` 离屏目标提示）与 4 枚对称道具圆钮，与场景素材彻底零重叠；
+  - 全局移动端防长按文本选中与菜单呼出、上下安全区垂直拖拽与 26px 宽容点击命中。
+- **移动端低功耗 0-FPS 按需渲染架构**：
+  - 按实际容器宽度自适应原生视网膜分辨率（关闭 4× MSAA、启用 `low-power` WebGL），场景物品与接触阴影单批合批渲染；
+  - 静止思考、首页选关、弹窗与切后台时自动停用渲染与 `Ticker.system` 降为 **0.0 FPS**，配合单场景显存回收与 `cleanBg` 懒加载，大幅降低长时间游玩发热量。
+
+## 快速启动与命令
+
+```bash
+# 1. 安装依赖
+pnpm install
+
+# 2. 启动本地 H5 开发服 (支持手机竖屏调试)
+pnpm dev
+
+# 3. 打开隐藏的内置可视化关卡堆叠微调器与防死局校验页
+# 浏览器访问 http://127.0.0.1:5173/?editor=1
+
+# 4. 运行全套 Vitest 单元测试与 36 关防死局求解器回归
+pnpm test
+
+# 5. 构建生产静态包 (dist/)
+pnpm run build
+
+# 6. 本地预览生产包
+pnpm run preview
+```
+
+### 工具链脚本
+
+```bash
+pnpm run art:registry  # 编译注册表 -> src/data/asset-registry.json (236 项 / 54 品类)
+pnpm run art:vector    # SVG + rsvg-convert 直出矢量 UI / VFX
+pnpm run art:pack      # 切分九宫格、统一描边、打 8 套 WebP 图集与烘焙 32×32 Bitmask
+pnpm run levels:gen    # 基于等轴热区多边形与 Beam-Search 求解器生成并校验全部 36 关及 docs/level-design.md
+```
 
 ## 项目文档导航
 
-- 📘 **[《超级整理师》H5 玩法策划方案](./docs/gameplay-design.md)**：涵盖原型机制拆解、竖屏三段式 UI 架构、遮挡与槽位数值规则、道具与复活系统、防死局关卡 JSON 结构、难度曲线及解压反馈设计。
-- 🎨 **[《超级整理师》移动端（手机）美术需求与资产规范](./docs/art-requirements.md)**：涵盖治愈系 2D 手绘风格纲要、手机竖屏适配与 2.5x 缩放清晰度标准、首批 6 大主题场景与 150+ 物件全量资产清单、UI / 特效规格及 H5 图集与包体性能预算。
+- 📘 **[完整玩法与交互策划方案（v2.0）](./docs/gameplay-design.md)**
+- 🎨 **[2.5D 微缩堆叠与移动端美术规范（v2.0）](./docs/art-requirements.md)**
+- 🗂️ **[全量贴图枚举总表（Asset Manifest）](./docs/asset-manifest.md)**
+- 🚀 **[完整研发推进路线图（M0 ~ M6）](./docs/development-roadmap.md)**
+- 🗺️ **[6 章 36 关全量配置与求解器校验报告](./docs/level-design.md)**
 
-## 建议 H5 技术栈与目录规划
-
-为兼顾手机端 60fps 大画布双指缩放流畅度、百件物品层级遮挡判定精度与轻量化 HUD 开发效率，推荐采用以下技术架构：
-
-- **构建与语言**：Vite + TypeScript
-- **核心游戏画布层**：PixiJS（WebGL 硬件加速，兼容 Canvas 2D 回退），承载场景底图、百件物品堆叠渲染、像素/多边形点击判定、双指捏合缩放与飞行粒子特效
-- **UI / HUD 界面层**：轻量级 HTML/CSS（或 Preact / Vue 3），负责安全区自适应、顶部订单盒 HUD、底部暂存槽与弹窗动画
-- **本地存档**：`localStorage` / `IndexedDB`（关卡进度、星级图鉴、道具数量）
-
-### 后续工程目录规划
+## 仓库目录结构
 
 ```text
 super-organizer/
-├── docs/
-│   ├── gameplay-design.md      # 玩法策划方案 (GDD)
-│   └── art-requirements.md     # 移动端/手机美术需求与资产清单
-├── public/
-│   └── assets/                 # 静态资源、主题图集 (WebP/PNG + Atlas JSON) 与音效
+├── docs/                           # 玩法、美术、贴图清单、研发路线图与 36 关设计报告
+├── tools/
+│   ├── art-pipeline/               # 注册表编译、矢量 UI/VFX 生成、九宫格抠图与 WebP 图集/Bitmask 打包
+│   └── level-gen/                  # 等轴多边形蓝噪铺面 + 4 层微叠 + Beam-Search 防死局关卡生成器
+├── public/assets/
+│   ├── backgrounds/                # 12 张 3200×2000 WebP 2.5D 全景底图 (6 场景 × base/clean)
+│   └── atlases/                    # 8 套 WebP 图集 + PixiJS Spritesheet JSON
 ├── src/
-│   ├── core/                   # 核心状态机、遮挡计算、订单匹配、防死局校验器、存档与激励抽象层
-│   ├── scenes/                 # PixiJS 场景画布控制器（平移/双指缩放/拾取/飞行动画/VFX）
-│   ├── ui/                     # 顶部订单盒、底部暂存槽、道具栏、结算与图鉴弹窗
-│   ├── levels/                 # JSON 关卡配置与主题数据注册表
-│   └── main.ts                 # 入口与竖屏视口适配初始化
-├── .gitignore
-└── README.md
+│   ├── core/                       # types, 32×32 Bitmask occlusion, GameSession, Beam-Search solver, StorageManager
+│   ├── audio/                      # Web Audio API 程序化音效（自动断开节点 + 静默挂起）与触觉震动
+│   ├── render/                     # AssetLoader (单场景显存回收+懒加载) 与 PixiJS v8 0-FPS 按需渲染 GameStage
+│   ├── ui/                         # 6 章 36 关手账选关、新手引导、设置/复活弹窗、Before/After 对比结算
+│   ├── editor/                     # ?editor=1 可视化关卡堆叠微调与一键 Solver 校验
+│   ├── data/                       # asset-registry.json, item-bitmasks.json, scene-hotspots.ts, levels/level_01~36.json
+│   └── main.ts                     # 应用入口、防长按选中拦截与生命周期节能协调
+├── tests/                          # Vitest 资源、遮挡、核心状态机与 36 关防死局自动化回归测试
+└── .github/workflows/deploy.yml    # GitHub Pages 自动化测试构建部署流
 ```
 
-## 仓库与远程配置
+## 远程仓库
 
-- **GitHub 远程仓库**：`https://github.com/GOD-OF-PPT/super-organizer.git`
-- **默认分支**：`main`
-
-如需将本地提交推送至 GitHub 远程仓库，可执行：
-
-```bash
-git push -u origin main
-```
+- **GitHub**：`https://github.com/GOD-OF-PPT/super-organizer.git`（默认分支 `main`）

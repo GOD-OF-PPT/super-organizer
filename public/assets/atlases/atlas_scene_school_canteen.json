@@ -1,0 +1,495 @@
+{
+  "frames": {
+    "item_ct_uniform_drape": {
+      "frame": {
+        "x": 4,
+        "y": 4,
+        "w": 324,
+        "h": 286
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 324,
+        "h": 286
+      },
+      "sourceSize": {
+        "w": 324,
+        "h": 286
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    "item_ct_uniform_fold": {
+      "frame": {
+        "x": 4,
+        "y": 296,
+        "w": 292,
+        "h": 248
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 292,
+        "h": 248
+      },
+      "sourceSize": {
+        "w": 292,
+        "h": 248
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    "item_ct_durian": {
+      "frame": {
+        "x": 4,
+        "y": 550,
+        "w": 244,
+        "h": 242
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 244,
+        "h": 242
+      },
+      "sourceSize": {
+        "w": 244,
+        "h": 242
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    "item_ct_watermelon": {
+      "frame": {
+        "x": 254,
+        "y": 550,
+        "w": 248,
+        "h": 238
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 248,
+        "h": 238
+      },
+      "sourceSize": {
+        "w": 248,
+        "h": 238
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    "item_ct_tray_steel": {
+      "frame": {
+        "x": 4,
+        "y": 798,
+        "w": 304,
+        "h": 218
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 304,
+        "h": 218
+      },
+      "sourceSize": {
+        "w": 304,
+        "h": 218
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    "item_ct_tray_beige": {
+      "frame": {
+        "x": 4,
+        "y": 1022,
+        "w": 298,
+        "h": 214
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 298,
+        "h": 214
+      },
+      "sourceSize": {
+        "w": 298,
+        "h": 214
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    "item_ct_thermos_pink": {
+      "frame": {
+        "x": 308,
+        "y": 1022,
+        "w": 146,
+        "h": 214
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 146,
+        "h": 214
+      },
+      "sourceSize": {
+        "w": 146,
+        "h": 214
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    "item_ct_lunchbox": {
+      "frame": {
+        "x": 4,
+        "y": 1242,
+        "w": 234,
+        "h": 186
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 234,
+        "h": 186
+      },
+      "sourceSize": {
+        "w": 234,
+        "h": 186
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    "item_ct_veg_cabbage": {
+      "frame": {
+        "x": 244,
+        "y": 1242,
+        "w": 198,
+        "h": 172
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 198,
+        "h": 172
+      },
+      "sourceSize": {
+        "w": 198,
+        "h": 172
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    "item_ct_veg_pumpkin": {
+      "frame": {
+        "x": 4,
+        "y": 1434,
+        "w": 172,
+        "h": 164
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 172,
+        "h": 164
+      },
+      "sourceSize": {
+        "w": 172,
+        "h": 164
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    "item_ct_flask_grey": {
+      "frame": {
+        "x": 182,
+        "y": 1434,
+        "w": 188,
+        "h": 156
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 188,
+        "h": 156
+      },
+      "sourceSize": {
+        "w": 188,
+        "h": 156
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    "item_ct_soy_sauce": {
+      "frame": {
+        "x": 376,
+        "y": 1434,
+        "w": 112,
+        "h": 154
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 112,
+        "h": 154
+      },
+      "sourceSize": {
+        "w": 112,
+        "h": 154
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    "item_ct_bowl_blue": {
+      "frame": {
+        "x": 4,
+        "y": 1604,
+        "w": 176,
+        "h": 146
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 176,
+        "h": 146
+      },
+      "sourceSize": {
+        "w": 176,
+        "h": 146
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    "item_ct_chili_jar": {
+      "frame": {
+        "x": 186,
+        "y": 1604,
+        "w": 118,
+        "h": 138
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 118,
+        "h": 138
+      },
+      "sourceSize": {
+        "w": 118,
+        "h": 138
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    "item_ct_salt_shaker": {
+      "frame": {
+        "x": 310,
+        "y": 1604,
+        "w": 102,
+        "h": 134
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 102,
+        "h": 134
+      },
+      "sourceSize": {
+        "w": 102,
+        "h": 134
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    "item_ct_veg_garlic": {
+      "frame": {
+        "x": 4,
+        "y": 1756,
+        "w": 132,
+        "h": 126
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 132,
+        "h": 126
+      },
+      "sourceSize": {
+        "w": 132,
+        "h": 126
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    "item_ct_veg_eggplant": {
+      "frame": {
+        "x": 142,
+        "y": 1756,
+        "w": 192,
+        "h": 122
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 122
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 122
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    "item_ct_veg_broccoli": {
+      "frame": {
+        "x": 340,
+        "y": 1756,
+        "w": 124,
+        "h": 118
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 124,
+        "h": 118
+      },
+      "sourceSize": {
+        "w": 124,
+        "h": 118
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    "item_ct_veg_carrot": {
+      "frame": {
+        "x": 4,
+        "y": 1888,
+        "w": 168,
+        "h": 104
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 168,
+        "h": 104
+      },
+      "sourceSize": {
+        "w": 168,
+        "h": 104
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    "item_ct_chopsticks": {
+      "frame": {
+        "x": 178,
+        "y": 1888,
+        "w": 198,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 198,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 198,
+        "h": 96
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    }
+  },
+  "meta": {
+    "app": "super-organizer-art-pipeline",
+    "version": "2.0",
+    "image": "atlas_scene_school_canteen.webp",
+    "format": "RGBA8888",
+    "size": {
+      "w": 512,
+      "h": 2048
+    },
+    "scale": "1"
+  }
+}
