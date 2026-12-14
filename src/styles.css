@@ -178,7 +178,7 @@ body,
 .home-header {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   margin-bottom: 10px;
 }
 
@@ -186,7 +186,7 @@ body,
   margin-left: auto;
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
 }
 
 .coin-pill,
@@ -195,8 +195,8 @@ body,
   background: var(--card);
   border: 2.5px solid var(--ink);
   border-radius: 999px;
-  padding: 5px 10px;
-  font-size: 12.5px;
+  padding: 5px 8.5px;
+  font-size: 12px;
   font-weight: 800;
   color: var(--ink);
   white-space: nowrap;
@@ -210,6 +210,18 @@ body,
 
 .cloud-pill-btn {
   background: #dff4fa;
+}
+
+.bgm-pill-btn {
+  min-width: 34px;
+  padding: 5px 7px;
+  text-align: center;
+  background: #ffe89e;
+}
+
+.bgm-pill-btn.off {
+  background: #ece3d4;
+  opacity: 0.82;
 }
 
 .home-hero {

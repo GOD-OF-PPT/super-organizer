@@ -138,7 +138,8 @@ function createSkeletonSave(playerId, nickname) {
     },
     settings: {
       sfxEnabled: true,
-      bgmEnabled: false,
+      bgmEnabled: true,
+      bgmInitialized: true,
       vibrateEnabled: true,
       fullSlotGraceMode: true,
     },
@@ -273,6 +274,16 @@ function mergeSaveDataOnServer(existingRaw, incomingRaw, scoreRows, playerId) {
     takeoutHint: Boolean(tutA.takeoutHint || tutB.takeoutHint),
   };
 
+  const mergedSettingsRaw = {
+    ...base.settings,
+    ...(older?.settings || {}),
+    ...(newer?.settings || {}),
+  };
+  const hasBgmInit = Boolean(older?.settings?.bgmInitialized || newer?.settings?.bgmInitialized);
+  const mergedSettings = hasBgmInit
+    ? { ...mergedSettingsRaw, bgmInitialized: true }
+    : { ...mergedSettingsRaw, bgmEnabled: true, bgmInitialized: true };
+
   const merged = {
     ...base,
     playerProfile: {
@@ -291,11 +302,7 @@ function mergeSaveDataOnServer(existingRaw, incomingRaw, scoreRows, playerId) {
       ...(older?.propsInventory || {}),
       ...(newer?.propsInventory || {}),
     },
-    settings: {
-      ...base.settings,
-      ...(older?.settings || {}),
-      ...(newer?.settings || {}),
-    },
+    settings: mergedSettings,
     tutorialCompleted,
     levelRecords: mergedRecords,
     activeSnapshot,

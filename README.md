@@ -12,6 +12,9 @@
   - 顶部 2 开 + 1 可解锁中文语义收纳箱（支持一键 `装满` 与满箱自动连消 `Combo`）+ 7 格横向暂存栏（默认开启满槽宽容态 `fullSlotGraceMode`）；
   - 底部独立暖色操作栏承载全景定位滑块（含 `◀ N` / `N ▶` 离屏目标提示）与 4 枚对称道具圆钮，与场景素材彻底零重叠；
   - 全局移动端防长按文本选中与菜单呼出、上下安全区垂直拖拽与 26px 宽容点击命中。
+- **治愈系离线预渲染背景音乐 + 全场景 ASMR 整理音效**：
+  - 内置 3 首原创循环轻音乐（《午后手账时光》《阳光微缩房间》《轻快收纳圆舞》），通过 `OfflineAudioContext` 一次性离线合成带 1.6s 混响尾折返的无缝立体声 PCM 循环，运行期仅占用单个 `AudioBufferSourceNode`，零下载体积膨胀、几乎零 CPU 功耗；
+  - 全覆盖木质轻弹拾取、卡林巴递升装箱、纸箱封箱胶带「嘶啪」+ 连消和弦、扫把清扫、锁扣解锁、自动归箱滑音与胜利竖琴（自动压低 BGM 避让），首页顶栏、关内顶栏与设置弹窗均可一键开关。
 - **移动端低功耗 0-FPS 按需渲染架构**：
   - 按实际容器宽度自适应原生视网膜分辨率（关闭 4× MSAA、启用 `low-power` WebGL），场景物品与接触阴影单批合批渲染；
   - 静止思考、首页选关、弹窗与切后台时自动停用渲染与 `Ticker.system` 降为 **0.0 FPS**，配合单场景显存回收与 `cleanBg` 懒加载，大幅降低长时间游玩发热量。
@@ -77,7 +80,7 @@ super-organizer/
 │   └── atlases/                    # 8 套 WebP 图集 + PixiJS Spritesheet JSON
 ├── src/
 │   ├── core/                       # types, 32×32 Bitmask occlusion, GameSession, Beam-Search solver, StorageManager, LeaderboardService
-│   ├── audio/                      # Web Audio API 程序化音效（自动断开节点 + 静默挂起）与触觉震动
+│   ├── audio/                      # OfflineAudioContext 3 首治愈轻音乐合成器 + 全套 ASMR 整理音效与触觉震动
 │   ├── render/                     # AssetLoader (单场景显存回收+懒加载) 与 PixiJS v8 0-FPS 按需渲染 GameStage
 │   ├── ui/                         # 6 章 36 关手账选关、每关排行榜弹窗、防误触二次确认、Before/After 对比结算
 │   ├── editor/                     # ?editor=1 可视化关卡堆叠微调与一键 Solver 校验

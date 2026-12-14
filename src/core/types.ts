@@ -155,6 +155,7 @@ export interface SaveData {
   settings: {
     sfxEnabled: boolean;
     bgmEnabled: boolean;
+    bgmInitialized?: boolean;
     vibrateEnabled: boolean;
     fullSlotGraceMode: boolean;
   };

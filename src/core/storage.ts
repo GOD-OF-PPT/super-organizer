@@ -212,7 +212,8 @@ export function createDefaultSaveData(preferredId?: string): SaveData {
     },
     settings: {
       sfxEnabled: true,
-      bgmEnabled: false,
+      bgmEnabled: true,
+      bgmInitialized: true,
       vibrateEnabled: true,
       fullSlotGraceMode: true,
     },
@@ -261,6 +262,12 @@ function normalizePartialSave(parsed: Partial<SaveData>, fallbackId?: string): S
     syncCode,
   };
 
+  const rawSettings: Partial<SaveData["settings"]> = parsed.settings ?? {};
+  // One-time upgrade for pre-BGM saves where bgmEnabled was placeholder false before BGM existed
+  const normalizedSettings: SaveData["settings"] = rawSettings.bgmInitialized
+    ? { ...def.settings, ...rawSettings, bgmInitialized: true }
+    : { ...def.settings, ...rawSettings, bgmEnabled: true, bgmInitialized: true };
+
   const merged: SaveData = {
     ...def,
     ...parsed,
@@ -268,7 +275,7 @@ function normalizePartialSave(parsed: Partial<SaveData>, fallbackId?: string): S
     playerProfile: mergedProfile,
     dailyFreeQuota: { ...def.dailyFreeQuota, ...(parsed.dailyFreeQuota ?? {}) },
     propsInventory: { ...def.propsInventory, ...(parsed.propsInventory ?? {}) },
-    settings: { ...def.settings, ...(parsed.settings ?? {}) },
+    settings: normalizedSettings,
     tutorialCompleted: { ...def.tutorialCompleted, ...(parsed.tutorialCompleted ?? {}) },
     levelRecords: { ...(parsed.levelRecords ?? {}) },
     activeSnapshot: parsed.activeSnapshot ?? null,
@@ -465,6 +472,7 @@ export class StorageManager {
       const needsPersist =
         !parsed.playerProfile?.playerId ||
         !parsed.playerProfile?.syncCode ||
+        !parsed.settings?.bgmInitialized ||
         parsed.schemaVersion !== 2;
       if (needsPersist) {
         try {

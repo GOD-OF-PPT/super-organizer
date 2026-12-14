@@ -1,5 +1,6 @@
 import "./styles.css";
 import { SoundManager } from "./audio/SoundManager.ts";
+import type { BgmTrackId } from "./audio/bgmComposer.ts";
 import { LeaderboardService } from "./core/leaderboard.ts";
 import { buildBitmaskLookup } from "./core/occlusion.ts";
 import { GameSession } from "./core/session.ts";
@@ -54,6 +55,38 @@ class SuperOrganizerApp {
       if (!isFormControl(e.target)) e.preventDefault();
     });
 
+    // Unlock Web Audio reliably on the very first user gesture across iOS Safari / PWA / Android
+    const unlockOnGesture = () => {
+      if (!document.hidden) {
+        this.sound.unlock();
+      }
+    };
+    document.addEventListener("pointerdown", unlockOnGesture, { capture: true, passive: true });
+    document.addEventListener("touchend", unlockOnGesture, { capture: true, passive: true });
+    document.addEventListener("keydown", unlockOnGesture, { capture: true, passive: true });
+
+    // Delegated cozy UI click SFX for all DOM buttons, chapter cards, and setting checkboxes
+    uiMount.addEventListener("click", (e) => {
+      const target = e.target as HTMLElement | null;
+      if (!target) return;
+      const interactive = target.closest(
+        'button:not(:disabled), .chapter-card, input[type="checkbox"]'
+      );
+      if (!interactive) return;
+      this.sound.unlock();
+      if (
+        interactive.id === "btn-home-leaderboard" ||
+        interactive.id === "btn-home-cloud" ||
+        interactive.id === "btn-set-leaderboard" ||
+        interactive.id === "btn-vic-rank" ||
+        interactive.classList.contains("card-rank-btn")
+      ) {
+        this.sound.playModalOpen();
+      } else {
+        this.sound.playUiTap();
+      }
+    });
+
     this.syncAudioSettings();
 
     this.overlays = new UIOverlays(uiMount, this.storage, this.leaderboard, ALL_LEVELS, {
@@ -79,6 +112,7 @@ class SuperOrganizerApp {
           void this.applyPendingReleaseReload(this.pendingReleaseBuild);
           return;
         }
+        this.sound.setBgmTrack("home");
         this.overlays.showHome(this.currentLevel?.chapter ?? 1);
       },
       onNextLevel: () => {
@@ -90,6 +124,7 @@ class SuperOrganizerApp {
         } else {
           this.currentSession = null;
           this.stage.sleepAndClearForHome();
+          this.sound.setBgmTrack("home");
           this.overlays.showHome(6);
         }
       },
@@ -119,6 +154,16 @@ class SuperOrganizerApp {
           this.overlays.showSettingsModal(this.currentLevel, remainBoxes);
         }
       },
+      onToggleBgm: () => {
+        const s = this.storage.getData().settings;
+        s.bgmEnabled = !s.bgmEnabled;
+        s.bgmInitialized = true;
+        this.storage.save();
+        this.syncAudioSettings();
+        this.overlays.showToast(s.bgmEnabled ? "🎵 背景音乐已开启" : "🔇 背景音乐已关闭");
+        return s.bgmEnabled;
+      },
+      isBgmEnabled: () => this.storage.getData().settings.bgmEnabled,
       onVictory: (stars, timeSec, maxCombo) => {
         if (!this.currentLevel) return;
         const { coinsEarned } = this.storage.recordLevelClear(
@@ -194,6 +239,7 @@ class SuperOrganizerApp {
         if (this.currentSession && this.currentSession.status === "playing") {
           this.stage.setStageActive(true);
         }
+        this.sound.resumeFromBackground();
         void this.checkAppReleaseUpdate();
       }
     });
@@ -237,6 +283,7 @@ class SuperOrganizerApp {
       return;
     }
 
+    this.sound.setBgmTrack("home");
     this.overlays.showHome(1);
     if (hydrateRes.restored) {
       this.overlays.showToast(
@@ -260,6 +307,7 @@ class SuperOrganizerApp {
     if (!level) return;
 
     this.currentLevel = level;
+    this.sound.setBgmTrack(this.resolveBgmTrackForScene(level.sceneId));
     this.overlays.showLoading(`正在布置「${level.sceneName}」...`);
 
     const bundle = await this.loader.loadScene(level.sceneId);
@@ -510,10 +558,19 @@ class SuperOrganizerApp {
     window.location.reload();
   }
 
+  private resolveBgmTrackForScene(sceneId: LevelData["sceneId"]): BgmTrackId {
+    if (sceneId === "living_room" || sceneId === "rooftop_balcony" || sceneId === "poolside") {
+      return "cozy_sunlit";
+    }
+    return "playful_breeze";
+  }
+
   private syncAudioSettings(): void {
     const s = this.storage.getData().settings;
     this.sound.sfxEnabled = s.sfxEnabled;
+    this.sound.setBgmEnabled(s.bgmEnabled);
     this.sound.vibrateEnabled = s.vibrateEnabled;
+    this.stage?.refreshAudioBadge();
     if (this.currentSession) {
       this.currentSession.config.fullSlotGraceMode = s.fullSlotGraceMode;
     }

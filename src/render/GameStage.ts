@@ -97,6 +97,8 @@ export type StagePropReason = "unlock_slot" | "hint" | "takeout" | "extra_box" |
 
 export interface StageCallbacks {
   onOpenSettings: () => void;
+  onToggleBgm?: () => boolean;
+  isBgmEnabled?: () => boolean;
   onVictory: (stars: 1 | 2 | 3, timeSec: number, maxCombo: number) => void;
   onFailed: () => void;
   onStateChanged: () => void;
@@ -157,6 +159,8 @@ export class GameStage {
 
   // HUD dynamic refs
   private sceneTitleText!: Text;
+  private bgmToggleBg: Graphics | null = null;
+  private bgmToggleText: Text | null = null;
   private slotBarFrame!: NineSliceSprite;
   private slotCells: Sprite[] = [];
   private slotDangerOverlay: Sprite[] = [];
@@ -241,6 +245,21 @@ export class GameStage {
     this.loader = loader;
     this.sound = sound;
     this.callbacks = callbacks;
+  }
+
+  public refreshAudioBadge(): void {
+    if (!this.bgmToggleBg || !this.bgmToggleText) return;
+    const on = this.callbacks.isBgmEnabled ? this.callbacks.isBgmEnabled() : this.sound.bgmEnabled;
+    this.bgmToggleBg.clear();
+    this.bgmToggleBg
+      .circle(0, 3, 34)
+      .fill({ color: 0x4a3525, alpha: 0.25 })
+      .circle(0, 0, 34)
+      .fill(on ? 0xfff8de : 0xe8dcc8)
+      .stroke({ width: 5, color: 0x4a3525 });
+    this.bgmToggleText.text = on ? "🎵" : "🔇";
+    this.bgmToggleText.alpha = on ? 1 : 0.72;
+    this.requestRender(2);
   }
 
   public getStageHeight(): number {
@@ -537,7 +556,7 @@ export class GameStage {
   }
 
   public triggerReviveVisual(movedItems: BufferItemState[]): void {
-    this.sound.playProp();
+    this.sound.playRevive();
     this.refreshBufferVisual();
     this.refreshHoldTrayVisual();
     this.refreshPropsBadges();
@@ -691,10 +710,37 @@ export class GameStage {
     gear.cursor = "pointer";
     gear.on("pointertap", () => {
       this.sound.unlock();
-      this.sound.playPick();
+      this.sound.playModalOpen();
       this.callbacks.onOpenSettings();
     });
     this.topBarContainer.addChild(gear);
+
+    // Quick BGM toggle pill directly beside settings gear (1-tap mute/unmute mid-level)
+    const bgmBtn = new Container();
+    bgmBtn.position.set(166, TOP_BAR_H / 2 - 2);
+    bgmBtn.eventMode = "static";
+    bgmBtn.cursor = "pointer";
+    const bgmBg = new Graphics();
+    const bgmTxt = new Text({
+      text: "🎵",
+      style: new TextStyle({
+        fontFamily: "'Apple Color Emoji', 'Segoe UI Emoji', 'PingFang SC', sans-serif",
+        fontSize: 32,
+      }),
+    });
+    bgmTxt.anchor.set(0.5);
+    bgmTxt.position.set(0, 1);
+    bgmBtn.addChild(bgmBg, bgmTxt);
+    this.bgmToggleBg = bgmBg;
+    this.bgmToggleText = bgmTxt;
+    this.refreshAudioBadge();
+    bgmBtn.on("pointertap", () => {
+      this.sound.unlock();
+      this.sound.playUiTap();
+      this.callbacks.onToggleBgm?.();
+      this.refreshAudioBadge();
+    });
+    this.topBarContainer.addChild(bgmBtn);
 
     // Clean Scene Name (top-right, generous inset so stroked text never clips at screen border)
     this.sceneTitleText = new Text({
@@ -757,7 +803,7 @@ export class GameStage {
         }
         const item = this.session.bufferSlots[idx];
         if (item) {
-          this.sound.playPick();
+          this.sound.playBufferInspect();
           this.showCategoryTooltip(idx, item.displayName);
         }
       });
@@ -1488,7 +1534,7 @@ export class GameStage {
 
         const boxBefore = this.session.activeBoxes[slotIndex];
         const nextStep = (boxBefore?.settledCount ?? 0) + 1;
-        this.sound.playBoxDeposit(nextStep);
+        this.sound.playBoxDeposit(nextStep, boxBefore?.targetCount ?? 6);
 
         bv.bounceTimer = 200;
         bv.highlightTimer = 260;
@@ -1594,7 +1640,7 @@ export class GameStage {
   }
 
   private executeAutoTransfers(transfers: AutoCollectTransfer[]): void {
-    for (const tr of transfers) {
+    transfers.forEach((tr, idx) => {
       const startX =
         tr.source === "buffer"
           ? DESIGN_WIDTH / 2 + (Math.random() - 0.5) * 320
@@ -1602,6 +1648,7 @@ export class GameStage {
       const startY = tr.source === "buffer" ? SLOT_BAR_Y : SLOT_BAR_Y + 125;
 
       const launch = () => {
+        this.sound.playAutoCollectFly(idx);
         const tex = this.loader.getFrameTexture(tr.item.frameName);
         const startScale = 88 / Math.max(tex.width || 100, tex.height || 100);
         this.flyItemToBox(tr.item.frameName, startX, startY, 0, startScale, tr.targetBoxSlot);
@@ -1612,7 +1659,7 @@ export class GameStage {
       } else {
         this.addTween(tr.delayMs, () => {}, launch);
       }
-    }
+    });
   }
 
   private animateBoxClearAndPop(
@@ -1646,6 +1693,7 @@ export class GameStage {
         bv.labelText.visible = true;
         this.syncSingleBoxVisual(bv, newBox);
         if (newBox) {
+          this.sound.playNewBoxSpawn();
           bv.frontContainer.y = baseY - 100;
           bv.backContainer.y = baseY - 100;
           bv.frontContainer.alpha = 1;
@@ -1798,7 +1846,7 @@ export class GameStage {
     const unlockedIdx = this.session.unlockBufferSlot();
     if (unlockedIdx == null) return;
 
-    this.sound.playProp();
+    this.sound.playUnlock();
     this.refreshBufferVisual();
     this.refreshPropsBadges();
     this.callbacks.onStateChanged();
@@ -1828,7 +1876,7 @@ export class GameStage {
     const { transfers } = this.session.fillBoxInstantly(slotIndex);
     if (transfers.length === 0) return;
 
-    this.sound.playProp();
+    this.sound.playFillBox();
     if (bv) bv.fillPillContainer.visible = false;
 
     const launches: Array<{
@@ -1908,7 +1956,7 @@ export class GameStage {
     if (!this.callbacks.onRequestProp("takeout")) return;
     const moved = this.session.useTakeout();
     if (moved.length > 0) {
-      this.sound.playProp();
+      this.sound.playTakeout();
       this.refreshBufferVisual();
       this.refreshHoldTrayVisual();
       this.refreshPropsBadges();
@@ -1933,7 +1981,7 @@ export class GameStage {
     const vis = this.sceneVisuals.get(focusId);
     if (!vis) return;
 
-    this.sound.playProp();
+    this.sound.playBroomSweep();
 
     // If Broom swept a buried item onto the top surface, raise its interleaved container zIndex to top!
     if (rec.sweptToSurface) {
@@ -1986,7 +2034,7 @@ export class GameStage {
       return;
     }
     if (!this.callbacks.onRequestProp("extra_box")) return;
-    this.sound.playProp();
+    this.sound.playUnlock();
     const { newBox, autoTransfers } = this.session.unlockExtraBox();
     this.rebuildBoxesVisual();
     this.refreshPropsBadges();
@@ -2068,7 +2116,7 @@ export class GameStage {
       this.bgCleanSprite.texture = this.bgBaseSprite.texture;
     }
 
-    this.sound.playVictory();
+    this.sound.playVictory(this.session.computeStars());
     this.clearHintSpotlight();
     this.requestRender(3);
 

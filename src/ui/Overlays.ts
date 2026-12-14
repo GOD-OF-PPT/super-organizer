@@ -174,6 +174,13 @@ export class UIOverlays {
           <div class="coin-pill">📦 ${clearedCount}/${this.levels.length}</div>
           <div class="star-pill">★ ${totalStars}/${maxStars}</div>
           <div class="home-header-actions">
+            <button
+              type="button"
+              class="icon-pill-btn bgm-pill-btn ${save.settings.bgmEnabled ? "on" : "off"}"
+              id="btn-home-bgm"
+              aria-label="${save.settings.bgmEnabled ? "关闭背景音乐" : "开启背景音乐"}"
+              title="${save.settings.bgmEnabled ? "背景音乐已开启" : "背景音乐已关闭"}"
+            >${save.settings.bgmEnabled ? "🎵" : "🔇"}</button>
             <button type="button" class="icon-pill-btn cloud-pill-btn" id="btn-home-cloud">☁️ 云存档</button>
             <button type="button" class="icon-pill-btn" id="btn-home-leaderboard">🏆 榜单</button>
           </div>
@@ -211,6 +218,20 @@ export class UIOverlays {
         const ch = Number(btn.dataset.chapter) as ChapterNumber;
         this.showHome(ch);
       });
+    });
+
+    const bgmBtn = this.root.querySelector<HTMLButtonElement>("#btn-home-bgm");
+    bgmBtn?.addEventListener("click", () => {
+      const s = this.storage.getData().settings;
+      s.bgmEnabled = !s.bgmEnabled;
+      s.bgmInitialized = true;
+      this.storage.save();
+      this.cb.onSettingsChanged();
+      bgmBtn.textContent = s.bgmEnabled ? "🎵" : "🔇";
+      bgmBtn.classList.toggle("on", s.bgmEnabled);
+      bgmBtn.classList.toggle("off", !s.bgmEnabled);
+      bgmBtn.setAttribute("aria-label", s.bgmEnabled ? "关闭背景音乐" : "开启背景音乐");
+      this.showToast(s.bgmEnabled ? "🎵 背景音乐已开启" : "🔇 背景音乐已关闭");
     });
 
     this.root.querySelector("#btn-home-cloud")?.addEventListener("click", () => {
@@ -796,15 +817,19 @@ export class UIOverlays {
         <div class="modal-title">设置 · 第${level.levelNumber}关 ${escapeHtml(level.sceneName)}</div>
         ${remainLine}
         <label class="toggle-row">
-          <span>音效反馈 (Web Audio)</span>
+          <span>🎵 背景音乐（治愈轻音）</span>
+          <input type="checkbox" id="opt-bgm" ${s.bgmEnabled ? "checked" : ""} />
+        </label>
+        <label class="toggle-row">
+          <span>🔊 整理音效（ASMR 反馈）</span>
           <input type="checkbox" id="opt-sfx" ${s.sfxEnabled ? "checked" : ""} />
         </label>
         <label class="toggle-row">
-          <span>触觉微震动</span>
+          <span>📳 触觉微震动</span>
           <input type="checkbox" id="opt-vib" ${s.vibrateEnabled ? "checked" : ""} />
         </label>
         <label class="toggle-row">
-          <span>满槽宽容态（推荐）</span>
+          <span>🛡️ 满槽宽容态（推荐）</span>
           <input type="checkbox" id="opt-grace" ${s.fullSlotGraceMode ? "checked" : ""} />
         </label>
         <div class="modal-tip">开启宽容态后，暂存栏占满时仍可继续点击场上匹配顶栏箱子的表层物品；关闭即为严格原版满槽立即判负。</div>
@@ -820,6 +845,12 @@ export class UIOverlays {
     `;
     this.root.appendChild(modal);
 
+    modal.querySelector<HTMLInputElement>("#opt-bgm")?.addEventListener("change", (e) => {
+      s.bgmEnabled = (e.target as HTMLInputElement).checked;
+      s.bgmInitialized = true;
+      this.storage.save();
+      this.cb.onSettingsChanged();
+    });
     modal.querySelector<HTMLInputElement>("#opt-sfx")?.addEventListener("change", (e) => {
       s.sfxEnabled = (e.target as HTMLInputElement).checked;
       this.storage.save();
