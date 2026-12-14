@@ -15,6 +15,12 @@
 - **移动端低功耗 0-FPS 按需渲染架构**：
   - 按实际容器宽度自适应原生视网膜分辨率（关闭 4× MSAA、启用 `low-power` WebGL），场景物品与接触阴影单批合批渲染；
   - 静止思考、首页选关、弹窗与切后台时自动停用渲染与 `Ticker.system` 降为 **0.0 FPS**，配合单场景显存回收与 `cleanBg` 懒加载，大幅降低长时间游玩发热量。
+- **全 36 关独立排行榜（Cloudflare D1 实时全服榜 + 离线回退）**：
+  - 每一关（`Lv.1 ~ Lv.36`）均配备独立排行榜，按星级优先、耗时更短、最高连消更高排序，支持自定义玩家昵称、36 关榜单快捷切换与通关后自动冲榜；
+  - 首页关卡卡片、首页顶栏、关内设置与通关结算均提供一键看榜入口，在无后端静态预览或离线环境下自动平滑回退本地榜。
+- **全关卡防误触重开保护**：
+  - 关内设置、暂存栏满槽弹窗与首页未完成存档均将破坏性重开/放弃按钮物理隔离至危险区；
+  - 触发重开、放弃或首页点击卡片覆盖未完成进度时，均弹出带实时进度摘要与 **800ms 防连点解锁倒计时** 的二次确认窗，杜绝误点清零整局进度。
 
 ## 快速启动与命令
 
@@ -67,14 +73,15 @@ super-organizer/
 │   ├── backgrounds/                # 12 张 3200×2000 WebP 2.5D 全景底图 (6 场景 × base/clean)
 │   └── atlases/                    # 8 套 WebP 图集 + PixiJS Spritesheet JSON
 ├── src/
-│   ├── core/                       # types, 32×32 Bitmask occlusion, GameSession, Beam-Search solver, StorageManager
+│   ├── core/                       # types, 32×32 Bitmask occlusion, GameSession, Beam-Search solver, StorageManager, LeaderboardService
 │   ├── audio/                      # Web Audio API 程序化音效（自动断开节点 + 静默挂起）与触觉震动
 │   ├── render/                     # AssetLoader (单场景显存回收+懒加载) 与 PixiJS v8 0-FPS 按需渲染 GameStage
-│   ├── ui/                         # 6 章 36 关手账选关、新手引导、设置/复活弹窗、Before/After 对比结算
+│   ├── ui/                         # 6 章 36 关手账选关、每关排行榜弹窗、防误触二次确认、Before/After 对比结算
 │   ├── editor/                     # ?editor=1 可视化关卡堆叠微调与一键 Solver 校验
 │   ├── data/                       # asset-registry.json, item-bitmasks.json, scene-hotspots.ts, levels/level_01~36.json
 │   └── main.ts                     # 应用入口、防长按选中拦截与生命周期节能协调
-├── tests/                          # Vitest 资源、遮挡、核心状态机与 36 关防死局自动化回归测试
+├── worker/                         # Cloudflare Worker 后端（/api/leaderboard* + D1 持久化 + Static Assets 回退）
+├── tests/                          # Vitest 资源、遮挡、核心状态机、排行榜与 36 关防死局自动化回归测试
 └── .github/workflows/deploy.yml    # GitHub Pages 自动化测试构建部署流
 ```
 

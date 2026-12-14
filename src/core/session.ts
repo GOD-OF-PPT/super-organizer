@@ -679,6 +679,22 @@ export class GameSession {
     };
   }
 
+  public getProgressSummary(): {
+    pickedItems: number;
+    remainingItems: number;
+    totalItems: number;
+    elapsedSec: number;
+  } {
+    const totalItems = this.level.items.length;
+    const remainingItems = this.occlusion.getRemainingIds().length;
+    return {
+      pickedItems: Math.max(0, totalItems - remainingItems),
+      remainingItems,
+      totalItems,
+      elapsedSec: Math.round(this.elapsedSec),
+    };
+  }
+
   public computeStars(): 1 | 2 | 3 {
     let stars = 1;
     if (this.elapsedSec <= this.level.threeStarTimeSec) stars += 1;

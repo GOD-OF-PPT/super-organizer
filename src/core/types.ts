@@ -130,8 +130,14 @@ export interface InLevelSnapshot {
   savedAtMs: number;
 }
 
+export interface PlayerProfile {
+  playerId: string;
+  nickname: string;
+}
+
 export interface SaveData {
   schemaVersion: 2;
+  playerProfile: PlayerProfile;
   coins: number;
   dailyFreeQuota: {
     dateKey: string;
@@ -164,6 +170,7 @@ export interface SaveData {
       cleared: boolean;
       bestStars: 0 | 1 | 2 | 3;
       bestTimeSec: number | null;
+      bestCombo?: number;
     }
   >;
   activeSnapshot: InLevelSnapshot | null;

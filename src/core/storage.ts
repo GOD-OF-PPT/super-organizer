@@ -1,4 +1,5 @@
-import type { InLevelSnapshot, SaveData } from "./types.ts";
+import { sanitizeNickname } from "./leaderboard.ts";
+import type { InLevelSnapshot, PlayerProfile, SaveData } from "./types.ts";
 
 const STORAGE_KEY = "super_organizer_h5_save_v2";
 
@@ -33,9 +34,32 @@ export function getTodayDateKey(): string {
   return `${y}-${m}-${day}`;
 }
 
+function generatePlayerProfile(): PlayerProfile {
+  let rawId = "";
+  try {
+    if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") {
+      rawId = crypto.randomUUID().replace(/-/g, "");
+    }
+  } catch {
+    // Fallback below
+  }
+  if (!rawId) {
+    const rand = Math.floor(Math.random() * 0xffffffff)
+      .toString(16)
+      .padStart(8, "0");
+    rawId = `p${Date.now().toString(36)}${rand}`;
+  }
+  const suffix = rawId.slice(-4).toUpperCase();
+  return {
+    playerId: `u_${rawId.slice(0, 24)}`,
+    nickname: `整理师#${suffix}`,
+  };
+}
+
 export function createDefaultSaveData(): SaveData {
   return {
     schemaVersion: 2,
+    playerProfile: generatePlayerProfile(),
     coins: 200,
     dailyFreeQuota: {
       dateKey: getTodayDateKey(),
@@ -96,15 +120,36 @@ export class StorageManager {
         return createDefaultSaveData();
       }
       const raw = localStorage.getItem(STORAGE_KEY);
-      if (!raw) return createDefaultSaveData();
+      if (!raw) {
+        const fresh = createDefaultSaveData();
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(fresh));
+        } catch {
+          // Ignore quota/privacy-mode errors gracefully
+        }
+        return fresh;
+      }
       const parsed = JSON.parse(raw) as Partial<SaveData>;
       if (parsed.schemaVersion !== 2) {
         return createDefaultSaveData();
       }
       const def = createDefaultSaveData();
+      const hasValidProfile =
+        typeof parsed.playerProfile?.playerId === "string" &&
+        parsed.playerProfile.playerId.length >= 4;
+      const mergedProfile: PlayerProfile = hasValidProfile
+        ? {
+            playerId: parsed.playerProfile!.playerId,
+            nickname: sanitizeNickname(
+              parsed.playerProfile!.nickname ?? "",
+              def.playerProfile.nickname
+            ),
+          }
+        : def.playerProfile;
       const merged: SaveData = {
         ...def,
         ...parsed,
+        playerProfile: mergedProfile,
         dailyFreeQuota: { ...def.dailyFreeQuota, ...(parsed.dailyFreeQuota ?? {}) },
         propsInventory: { ...def.propsInventory, ...(parsed.propsInventory ?? {}) },
         settings: { ...def.settings, ...(parsed.settings ?? {}) },
@@ -113,6 +158,13 @@ export class StorageManager {
         activeSnapshot: parsed.activeSnapshot ?? null,
       };
       refreshDailyQuotaIfNeeded(merged);
+      if (!hasValidProfile) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
+        } catch {
+          // Ignore write failures in restricted storage modes
+        }
+      }
       return merged;
     } catch {
       return createDefaultSaveData();
@@ -134,21 +186,33 @@ export class StorageManager {
     this.save();
   }
 
+  public setPlayerNickname(raw: string): string {
+    const clean = sanitizeNickname(raw, this.data.playerProfile.nickname);
+    this.data.playerProfile = {
+      ...this.data.playerProfile,
+      nickname: clean,
+    };
+    this.save();
+    return clean;
+  }
+
   public recordLevelClear(
     levelId: string,
     stars: 1 | 2 | 3,
     timeSec: number,
     maxCombo: number
-  ): { coinsEarned: number; isFirstClear: boolean } {
+  ): { coinsEarned: number; isFirstClear: boolean; isNewBestTime: boolean } {
     const prev = this.data.levelRecords[levelId];
     const isFirstClear = !prev || !prev.cleared;
     const prevStars = prev?.bestStars ?? 0;
+    const prevBestTime = prev?.bestTimeSec ?? null;
+    const isNewBestTime = prevBestTime == null || timeSec < prevBestTime;
 
     this.data.levelRecords[levelId] = {
       cleared: true,
       bestStars: Math.max(prevStars, stars) as 1 | 2 | 3,
-      bestTimeSec:
-        prev?.bestTimeSec != null ? Math.min(prev.bestTimeSec, timeSec) : timeSec,
+      bestTimeSec: prevBestTime != null ? Math.min(prevBestTime, timeSec) : timeSec,
+      bestCombo: Math.max(prev?.bestCombo ?? 1, Math.max(1, maxCombo)),
     };
 
     const baseCoins = isFirstClear ? 60 : 20;
@@ -158,7 +222,7 @@ export class StorageManager {
     this.data.coins += coinsEarned;
     this.data.activeSnapshot = null;
     this.save();
-    return { coinsEarned, isFirstClear };
+    return { coinsEarned, isFirstClear, isNewBestTime };
   }
 
   /**

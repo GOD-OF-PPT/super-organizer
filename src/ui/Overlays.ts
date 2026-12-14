@@ -1,5 +1,17 @@
+import {
+  formatClearTime,
+  type LeaderboardData,
+  type LeaderboardService,
+} from "../core/leaderboard.ts";
 import type { StorageManager } from "../core/storage.ts";
 import type { ChapterNumber, LevelData, SceneId } from "../core/types.ts";
+
+export interface LevelProgressSummary {
+  pickedItems: number;
+  remainingItems: number;
+  totalItems: number;
+  elapsedSec: number;
+}
 
 export interface OverlayCallbacks {
   onSelectLevel: (levelId: string) => void;
@@ -13,6 +25,7 @@ export interface OverlayCallbacks {
   onSettingsChanged: () => void;
   onCloseSettings?: () => void;
   onOpenEditor: () => void;
+  getLevelProgress?: () => LevelProgressSummary | null;
 }
 
 const SCENE_CHAPTERS: Array<{ sceneId: SceneId; name: string }> = [
@@ -24,9 +37,19 @@ const SCENE_CHAPTERS: Array<{ sceneId: SceneId; name: string }> = [
   { sceneId: "poolside", name: "泳池边" },
 ];
 
+function escapeHtml(raw: string): string {
+  return raw
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
 export class UIOverlays {
   private readonly root: HTMLElement;
   private readonly storage: StorageManager;
+  private readonly leaderboard: LeaderboardService;
   private readonly levels: LevelData[];
   private readonly cb: OverlayCallbacks;
 
@@ -37,11 +60,13 @@ export class UIOverlays {
   constructor(
     mount: HTMLElement,
     storage: StorageManager,
+    leaderboard: LeaderboardService,
     levels: LevelData[],
     callbacks: OverlayCallbacks
   ) {
     this.root = mount;
     this.storage = storage;
+    this.leaderboard = leaderboard;
     this.levels = levels;
     this.cb = callbacks;
   }
@@ -57,7 +82,7 @@ export class UIOverlays {
         <div class="loading-card">
           <img class="logo-img" src="./assets/atlases/atlas_common_ui_vfx.webp" style="display:none" />
           <div class="loading-title">超级整理师</div>
-          <div class="loading-sub">${text}</div>
+          <div class="loading-sub">${escapeHtml(text)}</div>
           <div class="loading-bar"><div class="loading-bar-fill"></div></div>
         </div>
       </div>
@@ -71,6 +96,10 @@ export class UIOverlays {
     const maxStars = this.levels.length * 3;
     const snap = save.activeSnapshot;
     const snapLevel = snap ? this.levels.find((l) => l.levelId === snap.levelId) : null;
+    const snapPicked =
+      snap && snapLevel
+        ? Math.max(0, snapLevel.items.length - snap.remainingSceneItemIds.length)
+        : 0;
 
     const chapterLevels = this.levels.filter((l) => l.chapter === activeChapterTab);
     const chapterTitles: Record<ChapterNumber, string> = {
@@ -87,22 +116,37 @@ export class UIOverlays {
         const rec = save.levelRecords[lv.levelId];
         const cleared = rec?.cleared ?? false;
         const stars = rec?.bestStars ?? 0;
+        const bestTimeBadge =
+          cleared && rec?.bestTimeSec != null
+            ? `<span class="card-best-time">⏱ ${formatClearTime(rec.bestTimeSec)}</span>`
+            : "";
         const bgUrl = `./assets/backgrounds/bg_${lv.sceneId}_${cleared ? "clean" : "base"}.webp`;
         const starsHtml = [1, 2, 3]
           .map((n) => `<span class="star-dot ${n <= stars ? "lit" : ""}">★</span>`)
           .join("");
         return `
-          <button class="chapter-card" data-level-id="${lv.levelId}">
+          <div class="chapter-card" role="button" tabindex="0" data-level-id="${lv.levelId}">
             <div class="card-thumb" style="background-image:url('${bgUrl}')">
               <span class="card-badge">Lv.${lv.levelNumber}</span>
               ${cleared ? '<span class="card-cleared-pill">已整洁</span>' : ""}
             </div>
             <div class="card-meta">
-              <div class="card-title">${lv.sceneName} · ${lv.title}</div>
+              <div class="card-title">${escapeHtml(lv.sceneName)} · ${escapeHtml(lv.title)}</div>
               <div class="card-sub">${lv.items.length} 件物品 · ${lv.boxQueue.length} 个收纳箱</div>
-              <div class="card-stars">${starsHtml}</div>
+              <div class="card-bottom-row">
+                <div class="card-stars-group">
+                  <div class="card-stars">${starsHtml}</div>
+                  ${bestTimeBadge}
+                </div>
+                <button
+                  type="button"
+                  class="card-rank-btn"
+                  data-rank-level-id="${lv.levelId}"
+                  aria-label="查看第${lv.levelNumber}关排行榜"
+                >🏆 榜单</button>
+              </div>
             </div>
-          </button>
+          </div>
         `;
       })
       .join("");
@@ -112,12 +156,12 @@ export class UIOverlays {
         ? `
         <div class="resume-banner">
           <div class="resume-info">
-            <div class="resume-title">上次未完成：Lv.${snapLevel.levelNumber} ${snapLevel.sceneName}</div>
+            <div class="resume-title">上次未完成：Lv.${snapLevel.levelNumber} ${escapeHtml(snapLevel.sceneName)}</div>
             <div class="resume-sub">剩余 ${snap.remainingSceneItemIds.length} 件物品 · 已保存实时进度</div>
           </div>
           <div class="resume-actions">
-            <button class="btn-primary btn-sm" id="btn-resume-snap">继续整理</button>
-            <button class="btn-ghost btn-sm" id="btn-discard-snap">放弃</button>
+            <button type="button" class="btn-primary btn-sm" id="btn-resume-snap">继续整理</button>
+            <button type="button" class="btn-danger-outline btn-sm" id="btn-discard-snap">放弃</button>
           </div>
         </div>
       `
@@ -128,6 +172,7 @@ export class UIOverlays {
         <div class="home-header">
           <div class="coin-pill">📦 已整洁 ${clearedCount} / ${this.levels.length}</div>
           <div class="star-pill">★ ${totalStars} / ${maxStars}</div>
+          <button type="button" class="icon-pill-btn" id="btn-home-leaderboard">🏆 排行榜</button>
         </div>
 
         <div class="home-hero">
@@ -141,7 +186,7 @@ export class UIOverlays {
           ${([1, 2, 3, 4, 5, 6] as const)
             .map(
               (ch) => `
-              <button class="chapter-tab ${ch === activeChapterTab ? "active" : ""}" data-chapter="${ch}">
+              <button type="button" class="chapter-tab ${ch === activeChapterTab ? "active" : ""}" data-chapter="${ch}">
                 第 ${ch} 章 · ${chapterTitles[ch]}
               </button>
             `
@@ -164,19 +209,92 @@ export class UIOverlays {
       });
     });
 
-    this.root.querySelectorAll<HTMLButtonElement>(".chapter-card").forEach((card) => {
+    this.root.querySelector("#btn-home-leaderboard")?.addEventListener("click", () => {
+      const targetLevel =
+        (snapLevel && snapLevel.chapter === activeChapterTab ? snapLevel : null) ??
+        chapterLevels.find((l) => save.levelRecords[l.levelId]?.cleared) ??
+        chapterLevels[0] ??
+        this.levels[0];
+      if (targetLevel) {
+        this.showLeaderboardModal(targetLevel, { allowStartChallenge: true });
+      }
+    });
+
+    this.root.querySelectorAll<HTMLButtonElement>(".card-rank-btn").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const lid = btn.dataset.rankLevelId;
+        const lv = this.levels.find((l) => l.levelId === lid);
+        if (lv) {
+          this.showLeaderboardModal(lv, { allowStartChallenge: true });
+        }
+      });
+    });
+
+    const handleCardSelect = (lid: string) => {
+      const targetLv = this.levels.find((l) => l.levelId === lid);
+      if (!targetLv) return;
+
+      // Protect any active mid-level progress from being silently overwritten by a home card tap
+      if (snap && snapLevel && snapPicked > 0) {
+        if (lid === snap.levelId) {
+          this.showRestartConfirmModal({
+            title: "检测到本关有未完成进度",
+            progressText: `Lv.${snapLevel.levelNumber} ${snapLevel.sceneName} · 已整理 ${snapPicked} / ${snapLevel.items.length} 件物品（耗时 ${formatClearTime(snap.elapsedSec)}）`,
+            warningText: "建议继续上次进度；如果选择重新开始，将清空已保存的本局进度。",
+            cancelText: "继续上次整理进度",
+            confirmText: "清空进度并重新开始",
+            onCancel: () => this.cb.onResumeSnapshot(),
+            onConfirm: () => this.cb.onSelectLevel(lid),
+          });
+          return;
+        }
+
+        this.showRestartConfirmModal({
+          title: `开启 Lv.${targetLv.levelNumber} 将覆盖未完成进度`,
+          progressText: `当前 Lv.${snapLevel.levelNumber} ${snapLevel.sceneName} 已整理 ${snapPicked} / ${snapLevel.items.length} 件物品（剩余 ${snap.remainingSceneItemIds.length} 件）`,
+          warningText: "每台设备仅保留 1 份进行中存档，开启新关卡后旧进度将被清空。",
+          cancelText: `保留 Lv.${snapLevel.levelNumber} 进度`,
+          confirmText: `覆盖进度并进入 Lv.${targetLv.levelNumber}`,
+          onConfirm: () => this.cb.onSelectLevel(lid),
+        });
+        return;
+      }
+
+      this.cb.onSelectLevel(lid);
+    };
+
+    this.root.querySelectorAll<HTMLElement>(".chapter-card").forEach((card) => {
       card.addEventListener("click", () => {
         const lid = card.dataset.levelId;
-        if (lid) this.cb.onSelectLevel(lid);
+        if (lid) handleCardSelect(lid);
+      });
+      card.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          const lid = card.dataset.levelId;
+          if (lid) handleCardSelect(lid);
+        }
       });
     });
 
     this.root.querySelector("#btn-resume-snap")?.addEventListener("click", () => {
       this.cb.onResumeSnapshot();
     });
+
     this.root.querySelector("#btn-discard-snap")?.addEventListener("click", () => {
-      this.cb.onDiscardSnapshot();
-      this.showHome(activeChapterTab);
+      if (!snap || !snapLevel) return;
+      this.showRestartConfirmModal({
+        title: "确认放弃未完成进度？",
+        progressText: `Lv.${snapLevel.levelNumber} ${snapLevel.sceneName} · 已整理 ${snapPicked} / ${snapLevel.items.length} 件物品（耗时 ${formatClearTime(snap.elapsedSec)}）`,
+        warningText: "放弃后本局实时存档将被永久清空，无法恢复。",
+        cancelText: "保留进度（取消）",
+        confirmText: "确认放弃进度",
+        onConfirm: () => {
+          this.cb.onDiscardSnapshot();
+          this.showHome(activeChapterTab);
+        },
+      });
     });
   }
 
@@ -210,6 +328,312 @@ export class UIOverlays {
     }, 2000);
   }
 
+  public showLeaderboardModal(
+    initialLevel: LevelData,
+    opts?: { allowStartChallenge?: boolean }
+  ): void {
+    let currentIdx = Math.max(
+      0,
+      this.levels.findIndex((l) => l.levelId === initialLevel.levelId)
+    );
+    let requestSeq = 0;
+
+    const modal = document.createElement("div");
+    modal.className = "modal-backdrop lb-backdrop";
+    modal.innerHTML = `
+      <div class="modal-card lb-modal-card">
+        <div class="lb-header-row">
+          <button type="button" class="lb-nav-btn" id="btn-lb-prev" aria-label="上一关">◀</button>
+          <div class="lb-title-box">
+            <div class="lb-title" id="lb-title-text"></div>
+            <div class="lb-subtitle" id="lb-subtitle-text"></div>
+          </div>
+          <button type="button" class="lb-nav-btn" id="btn-lb-next" aria-label="下一关">▶</button>
+          <button type="button" class="lb-close-btn" id="btn-lb-close" aria-label="关闭排行榜">✕</button>
+        </div>
+
+        <div class="lb-profile-bar" id="lb-profile-bar"></div>
+
+        <div class="lb-meta-row">
+          <span class="lb-source-badge" id="lb-source-badge">同步中...</span>
+          <span class="lb-count-text" id="lb-count-text"></span>
+        </div>
+
+        <div class="lb-list" id="lb-list">
+          <div class="lb-loading">🏆 正在加载本关排行榜...</div>
+        </div>
+
+        <div class="lb-my-bar" id="lb-my-bar"></div>
+      </div>
+    `;
+    this.root.appendChild(modal);
+
+    const prevBtn = modal.querySelector<HTMLButtonElement>("#btn-lb-prev")!;
+    const nextBtn = modal.querySelector<HTMLButtonElement>("#btn-lb-next")!;
+    const closeBtn = modal.querySelector<HTMLButtonElement>("#btn-lb-close")!;
+    const titleEl = modal.querySelector<HTMLElement>("#lb-title-text")!;
+    const subEl = modal.querySelector<HTMLElement>("#lb-subtitle-text")!;
+    const profileBarEl = modal.querySelector<HTMLElement>("#lb-profile-bar")!;
+    const sourceBadgeEl = modal.querySelector<HTMLElement>("#lb-source-badge")!;
+    const countTextEl = modal.querySelector<HTMLElement>("#lb-count-text")!;
+    const listEl = modal.querySelector<HTMLElement>("#lb-list")!;
+    const myBarEl = modal.querySelector<HTMLElement>("#lb-my-bar")!;
+
+    let editingNick = false;
+    let lastLoadedData: LeaderboardData | null = null;
+
+    const closeModal = () => {
+      requestSeq += 1;
+      modal.remove();
+    };
+
+    const renderStarsInline = (stars: number): string =>
+      [1, 2, 3]
+        .map((n) => `<span class="lb-star ${n <= stars ? "lit" : ""}">★</span>`)
+        .join("");
+
+    const renderProfileBar = () => {
+      const nick = this.storage.getData().playerProfile.nickname;
+      if (!editingNick) {
+        profileBarEl.innerHTML = `
+          <div class="lb-nick-display">
+            <span>我的昵称：<strong>${escapeHtml(nick)}</strong></span>
+            <button type="button" class="btn-ghost btn-xs" id="btn-lb-edit-nick">✏️ 改名</button>
+          </div>
+        `;
+        profileBarEl.querySelector("#btn-lb-edit-nick")?.addEventListener("click", () => {
+          editingNick = true;
+          renderProfileBar();
+        });
+      } else {
+        profileBarEl.innerHTML = `
+          <div class="lb-nick-editor">
+            <input
+              type="text"
+              class="lb-nick-input"
+              id="input-lb-nick"
+              maxlength="12"
+              placeholder="输入昵称（最多12字）"
+              value="${escapeHtml(nick)}"
+            />
+            <button type="button" class="btn-primary btn-xs" id="btn-lb-save-nick">保存</button>
+            <button type="button" class="btn-ghost btn-xs" id="btn-lb-cancel-nick">取消</button>
+          </div>
+        `;
+        const input = profileBarEl.querySelector<HTMLInputElement>("#input-lb-nick")!;
+        input.focus();
+        input.select();
+
+        const commitNickname = async () => {
+          const nextNick = this.storage.setPlayerNickname(input.value);
+          editingNick = false;
+          renderProfileBar();
+          await this.leaderboard.updateNickname(this.storage.getData(), nextNick);
+          this.showToast(`昵称已更新为「${nextNick}」`);
+          void loadCurrentLevel();
+        };
+
+        profileBarEl.querySelector("#btn-lb-save-nick")?.addEventListener("click", () => {
+          void commitNickname();
+        });
+        profileBarEl.querySelector("#btn-lb-cancel-nick")?.addEventListener("click", () => {
+          editingNick = false;
+          renderProfileBar();
+        });
+        input.addEventListener("keydown", (e) => {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            void commitNickname();
+          } else if (e.key === "Escape") {
+            editingNick = false;
+            renderProfileBar();
+          }
+        });
+      }
+    };
+
+    const renderBoardData = (lv: LevelData, data: LeaderboardData) => {
+      lastLoadedData = data;
+      const myId = this.storage.getData().playerProfile.playerId;
+
+      sourceBadgeEl.textContent =
+        data.source === "online" ? "🌐 实时全服榜" : "📱 本地榜（离线）";
+      sourceBadgeEl.className = `lb-source-badge ${data.source}`;
+      countTextEl.textContent = `共 ${data.totalPlayers} 位整理师上榜`;
+
+      if (data.top.length === 0) {
+        listEl.innerHTML = `<div class="lb-empty">本关虚位以待，成为首位通关整理师吧！</div>`;
+      } else {
+        listEl.innerHTML = data.top
+          .map((row) => {
+            const isMe = row.playerId === myId;
+            const medal =
+              row.rank === 1
+                ? "🥇"
+                : row.rank === 2
+                  ? "🥈"
+                  : row.rank === 3
+                    ? "🥉"
+                    : `#${row.rank}`;
+            const rankCls = row.rank <= 3 ? `top-${row.rank}` : "";
+            return `
+              <div class="lb-row ${isMe ? "is-me" : ""} ${rankCls}">
+                <div class="lb-rank-col">${medal}</div>
+                <div class="lb-name-col">
+                  <span class="lb-player-name">${escapeHtml(row.nickname)}</span>
+                  ${isMe ? '<span class="lb-me-tag">我</span>' : ""}
+                </div>
+                <div class="lb-stars-col">${renderStarsInline(row.bestStars)}</div>
+                <div class="lb-time-col">
+                  <span class="lb-time-val">${formatClearTime(row.bestTimeSec)}</span>
+                  <span class="lb-combo-val">×${Math.max(1, row.maxCombo)}</span>
+                </div>
+              </div>
+            `;
+          })
+          .join("");
+      }
+
+      if (data.myEntry) {
+        myBarEl.innerHTML = `
+          <div class="lb-my-summary">
+            <span class="lb-my-rank">我的最佳：第 <strong>${data.myEntry.rank}</strong> 名</span>
+            <span class="lb-my-metrics">
+              ${renderStarsInline(data.myEntry.bestStars)}
+              <strong>${formatClearTime(data.myEntry.bestTimeSec)}</strong>
+            </span>
+          </div>
+          ${
+            opts?.allowStartChallenge
+              ? `<button type="button" class="btn-primary btn-xs" id="btn-lb-challenge">刷新纪录</button>`
+              : ""
+          }
+        `;
+      } else {
+        myBarEl.innerHTML = `
+          <div class="lb-my-summary muted">暂未通关第 ${lv.levelNumber} 关，通关即可上榜！</div>
+          ${
+            opts?.allowStartChallenge
+              ? `<button type="button" class="btn-primary btn-xs" id="btn-lb-challenge">立即挑战</button>`
+              : ""
+          }
+        `;
+      }
+
+      myBarEl.querySelector("#btn-lb-challenge")?.addEventListener("click", () => {
+        closeModal();
+        this.cb.onSelectLevel(lv.levelId);
+      });
+    };
+
+    const loadCurrentLevel = async () => {
+      const lv = this.levels[currentIdx];
+      if (!lv) return;
+      const seq = ++requestSeq;
+
+      prevBtn.disabled = currentIdx <= 0;
+      nextBtn.disabled = currentIdx >= this.levels.length - 1;
+      titleEl.textContent = `🏆 第 ${lv.levelNumber} 关排行榜`;
+      subEl.textContent = `${lv.sceneName} · ${lv.title} ｜ 三星 ≤ ${formatClearTime(lv.threeStarTimeSec)}`;
+      sourceBadgeEl.textContent = "同步中...";
+      sourceBadgeEl.className = "lb-source-badge";
+      countTextEl.textContent = "";
+      listEl.innerHTML = `<div class="lb-loading">🏆 正在加载第 ${lv.levelNumber} 关榜单...</div>`;
+      myBarEl.innerHTML = `<div class="lb-my-summary muted">正在查询你的最佳成绩...</div>`;
+
+      const data = await this.leaderboard.fetchLeaderboard(lv, this.storage.getData(), 20);
+      if (seq !== requestSeq || !modal.isConnected) return;
+      renderBoardData(lv, data);
+    };
+
+    prevBtn.addEventListener("click", () => {
+      if (currentIdx > 0) {
+        currentIdx -= 1;
+        void loadCurrentLevel();
+      }
+    });
+    nextBtn.addEventListener("click", () => {
+      if (currentIdx < this.levels.length - 1) {
+        currentIdx += 1;
+        void loadCurrentLevel();
+      }
+    });
+    closeBtn.addEventListener("click", closeModal);
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) {
+        closeModal();
+      }
+    });
+
+    // Keep unused reference cleanly acknowledged
+    void lastLoadedData;
+    renderProfileBar();
+    void loadCurrentLevel();
+  }
+
+  private showRestartConfirmModal(opts: {
+    title: string;
+    progressText: string;
+    warningText: string;
+    cancelText: string;
+    confirmText: string;
+    lockMs?: number;
+    onCancel?: () => void;
+    onConfirm: () => void;
+  }): void {
+    const lockMs = opts.lockMs ?? 800;
+    const modal = document.createElement("div");
+    modal.className = "modal-backdrop confirm-backdrop";
+    modal.innerHTML = `
+      <div class="modal-card confirm-card" role="alertdialog" aria-modal="true">
+        <div class="confirm-badge">⚠️ 防误触二次确认</div>
+        <div class="modal-title confirm-title">${escapeHtml(opts.title)}</div>
+        <div class="confirm-progress-box">${escapeHtml(opts.progressText)}</div>
+        <div class="modal-desc confirm-warning">${escapeHtml(opts.warningText)}</div>
+        <div class="modal-actions-col">
+          <button type="button" class="btn-primary" id="btn-confirm-cancel">${escapeHtml(opts.cancelText)}</button>
+          <button type="button" class="btn-danger-solid" id="btn-confirm-ok" disabled>
+            ${escapeHtml(opts.confirmText)} (1s)
+          </button>
+        </div>
+      </div>
+    `;
+    this.root.appendChild(modal);
+
+    const cancelBtn = modal.querySelector<HTMLButtonElement>("#btn-confirm-cancel")!;
+    const okBtn = modal.querySelector<HTMLButtonElement>("#btn-confirm-ok")!;
+
+    let unlocked = false;
+    const unlockTimer = window.setTimeout(() => {
+      unlocked = true;
+      okBtn.disabled = false;
+      okBtn.classList.add("armed");
+      okBtn.textContent = opts.confirmText;
+    }, lockMs);
+
+    const cleanupAndClose = () => {
+      window.clearTimeout(unlockTimer);
+      modal.remove();
+    };
+
+    cancelBtn.addEventListener("click", () => {
+      cleanupAndClose();
+      opts.onCancel?.();
+    });
+
+    okBtn.addEventListener("click", () => {
+      if (!unlocked) return;
+      cleanupAndClose();
+      opts.onConfirm();
+    });
+
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) {
+        cleanupAndClose();
+      }
+    });
+  }
+
   public showSettingsModal(level: LevelData, remainBoxes?: number): void {
     const s = this.storage.getData().settings;
     const modal = document.createElement("div");
@@ -220,7 +644,7 @@ export class UIOverlays {
         : "";
     modal.innerHTML = `
       <div class="modal-card">
-        <div class="modal-title">设置 · 第${level.levelNumber}关 ${level.sceneName}</div>
+        <div class="modal-title">设置 · 第${level.levelNumber}关 ${escapeHtml(level.sceneName)}</div>
         ${remainLine}
         <label class="toggle-row">
           <span>音效反馈 (Web Audio)</span>
@@ -236,9 +660,12 @@ export class UIOverlays {
         </label>
         <div class="modal-tip">开启宽容态后，暂存栏占满时仍可继续点击场上匹配顶栏箱子的表层物品；关闭即为严格原版满槽立即判负。</div>
         <div class="modal-actions-col">
-          <button class="btn-primary" id="btn-set-resume">继续整理</button>
-          <button class="btn-secondary" id="btn-set-restart">重新开始本关</button>
-          <button class="btn-ghost" id="btn-set-home">保存进度并返回手账</button>
+          <button type="button" class="btn-primary" id="btn-set-resume">继续整理</button>
+          <button type="button" class="btn-secondary" id="btn-set-leaderboard">🏆 查看本关排行榜</button>
+          <button type="button" class="btn-ghost" id="btn-set-home">保存进度并返回手账</button>
+        </div>
+        <div class="modal-danger-zone">
+          <button type="button" class="btn-danger-outline" id="btn-set-restart">🔄 重新开始本关</button>
         </div>
       </div>
     `;
@@ -264,9 +691,25 @@ export class UIOverlays {
       modal.remove();
       this.cb.onCloseSettings?.();
     });
+    modal.querySelector("#btn-set-leaderboard")?.addEventListener("click", () => {
+      this.showLeaderboardModal(level, { allowStartChallenge: false });
+    });
     modal.querySelector("#btn-set-restart")?.addEventListener("click", () => {
-      modal.remove();
-      this.cb.onRestartLevel();
+      const progress = this.cb.getLevelProgress?.();
+      const progressText = progress
+        ? `当前已整理 ${progress.pickedItems} / ${progress.totalItems} 件物品 · 已耗时 ${formatClearTime(progress.elapsedSec)}`
+        : `第 ${level.levelNumber} 关 ${level.sceneName}（共 ${level.items.length} 件物品）`;
+      this.showRestartConfirmModal({
+        title: "确认重新开始本关？",
+        progressText,
+        warningText: "重新开始后本局整理进度与计时将被清空，无法恢复。",
+        cancelText: "继续整理（不重开）",
+        confirmText: "确认重新开始",
+        onConfirm: () => {
+          modal.remove();
+          this.cb.onRestartLevel();
+        },
+      });
     });
     modal.querySelector("#btn-set-home")?.addEventListener("click", () => {
       modal.remove();
@@ -285,11 +728,13 @@ export class UIOverlays {
         <div class="modal-actions-col">
           ${
             canRevive
-              ? `<button class="btn-primary" id="btn-fail-revive">取出前 3 格继续整理</button>`
+              ? `<button type="button" class="btn-primary" id="btn-fail-revive">取出前 3 格继续整理</button>`
               : `<div class="modal-tip">本局已达复活次数上限（2 次）</div>`
           }
-          <button class="btn-secondary" id="btn-fail-restart">重新挑战本关</button>
-          <button class="btn-ghost" id="btn-fail-home">返回手账选关</button>
+          <button type="button" class="btn-ghost" id="btn-fail-home">返回手账选关</button>
+        </div>
+        <div class="modal-danger-zone">
+          <button type="button" class="btn-danger-outline" id="btn-fail-restart">🔄 重新挑战本关</button>
         </div>
       </div>
     `;
@@ -300,8 +745,23 @@ export class UIOverlays {
       this.cb.onRevive();
     });
     modal.querySelector("#btn-fail-restart")?.addEventListener("click", () => {
-      modal.remove();
-      this.cb.onRestartLevel();
+      const progress = this.cb.getLevelProgress?.();
+      const progressText = progress
+        ? `当前已整理 ${progress.pickedItems} / ${progress.totalItems} 件物品 · 已耗时 ${formatClearTime(progress.elapsedSec)}`
+        : "重新挑战将清空本局所有收纳进度与计时。";
+      this.showRestartConfirmModal({
+        title: canRevive ? "确认放弃复活并重开？" : "确认重新挑战本关？",
+        progressText,
+        warningText: canRevive
+          ? "你还可以免费取出前 3 格继续当前进度，重开会清空本局整理成果。"
+          : "确认后将重置本关桌面物品与计时，重新开始挑战。",
+        cancelText: canRevive ? "返回使用复活" : "再想想（取消）",
+        confirmText: "确认重新挑战",
+        onConfirm: () => {
+          modal.remove();
+          this.cb.onRestartLevel();
+        },
+      });
     });
     modal.querySelector("#btn-fail-home")?.addEventListener("click", () => {
       modal.remove();
@@ -326,7 +786,7 @@ export class UIOverlays {
     wrap.innerHTML = `
       <div class="victory-top-stamp">
         <div class="stamp-badge">整理完成</div>
-        <div class="victory-scene-tag">Lv.${level.levelNumber} · ${level.sceneName} 焕然一新！</div>
+        <div class="victory-scene-tag">Lv.${level.levelNumber} · ${escapeHtml(level.sceneName)} 焕然一新！</div>
       </div>
 
       <div class="compare-slider-wrap">
@@ -340,22 +800,50 @@ export class UIOverlays {
 
       <div class="victory-sheet">
         <div class="victory-stars">${starsHtml}</div>
+        <div class="victory-rank-banner" id="vic-rank-banner">🏆 正在同步本关排行榜...</div>
         <div class="victory-stats">
-          <div>耗时 <strong>${timeSec}s</strong></div>
+          <div>耗时 <strong>${formatClearTime(timeSec)}</strong></div>
           <div>最高连消 <strong>×${Math.max(1, maxCombo)}</strong></div>
           <div>星币 <strong>+${coinsEarned}</strong></div>
         </div>
         <div class="victory-actions">
-          <button class="btn-ghost" id="btn-vic-home">返回手账</button>
+          <button type="button" class="btn-ghost" id="btn-vic-home">返回手账</button>
+          <button type="button" class="btn-secondary" id="btn-vic-rank">🏆 榜单</button>
           ${
             hasNextLevel
-              ? `<button class="btn-primary" id="btn-vic-next">下一关 →</button>`
-              : `<button class="btn-primary" id="btn-vic-next">全部通关！回手账</button>`
+              ? `<button type="button" class="btn-primary" id="btn-vic-next">下一关 →</button>`
+              : `<button type="button" class="btn-primary" id="btn-vic-next">全部通关！</button>`
           }
         </div>
       </div>
     `;
     this.root.appendChild(wrap);
+
+    const rankBanner = wrap.querySelector<HTMLElement>("#vic-rank-banner")!;
+    void this.leaderboard
+      .submitScore(level, this.storage.getData(), {
+        timeSec: Math.max(3, Math.round(timeSec)),
+        stars,
+        maxCombo: Math.max(1, maxCombo),
+      })
+      .then((res) => {
+        if (!wrap.isConnected) return;
+        const rankNum = res.myEntry?.rank;
+        const scopeLabel = res.source === "online" ? "全服排行" : "本地排行";
+        const newTag = res.isNewRecord
+          ? '<span class="vic-new-badge">✨ 新纪录</span>'
+          : "";
+        if (rankNum != null) {
+          rankBanner.innerHTML = `🏆 本关${scopeLabel} <strong>第 ${rankNum} 名</strong>（共 ${res.totalPlayers} 人）${newTag}`;
+        } else {
+          rankBanner.textContent = `🏆 本关成绩已记录，点击「榜单」查看排名`;
+        }
+      })
+      .catch(() => {
+        if (wrap.isConnected) {
+          rankBanner.textContent = "🏆 本关成绩已保存在本地，可随时查看榜单";
+        }
+      });
 
     const range = wrap.querySelector<HTMLInputElement>("#compare-range");
     range?.addEventListener("input", () => {
@@ -366,6 +854,9 @@ export class UIOverlays {
     wrap.querySelector("#btn-vic-home")?.addEventListener("click", () => {
       wrap.remove();
       this.cb.onBackHome();
+    });
+    wrap.querySelector("#btn-vic-rank")?.addEventListener("click", () => {
+      this.showLeaderboardModal(level, { allowStartChallenge: false });
     });
     wrap.querySelector("#btn-vic-next")?.addEventListener("click", () => {
       wrap.remove();

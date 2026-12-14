@@ -48,6 +48,7 @@ self.addEventListener("fetch", (event) => {
 
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
+  if (url.pathname.startsWith("/api/")) return;
 
   // Network-First (no HTTP stale cache) for HTML navigations & manifest.webmanifest so
   // installed PWAs always see fresh manifest icon URLs and auto-update their launcher icon!

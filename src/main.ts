@@ -1,5 +1,6 @@
 import "./styles.css";
 import { SoundManager } from "./audio/SoundManager.ts";
+import { LeaderboardService } from "./core/leaderboard.ts";
 import { buildBitmaskLookup } from "./core/occlusion.ts";
 import { GameSession } from "./core/session.ts";
 import { StorageManager } from "./core/storage.ts";
@@ -24,6 +25,7 @@ class SuperOrganizerApp {
   private readonly loader = new AssetLoader();
   private readonly sound = new SoundManager();
   private readonly storage = new StorageManager();
+  private readonly leaderboard = new LeaderboardService();
 
   private stage!: GameStage;
   private overlays!: UIOverlays;
@@ -53,7 +55,7 @@ class SuperOrganizerApp {
 
     this.syncAudioSettings();
 
-    this.overlays = new UIOverlays(uiMount, this.storage, ALL_LEVELS, {
+    this.overlays = new UIOverlays(uiMount, this.storage, this.leaderboard, ALL_LEVELS, {
       onSelectLevel: (levelId) => void this.startLevel(levelId, null),
       onResumeSnapshot: () => {
         const snap = this.storage.getData().activeSnapshot;
@@ -95,6 +97,7 @@ class SuperOrganizerApp {
         }
       },
       onOpenEditor: () => void this.openEditor(),
+      getLevelProgress: () => this.currentSession?.getProgressSummary() ?? null,
     });
 
     this.overlays.showLoading("正在初始化 PixiJS 渲染引擎与核心图集...");
@@ -193,6 +196,10 @@ class SuperOrganizerApp {
       startLevel: (id: string) => this.startLevel(id, null),
       tapItem: (instanceId: string) => this.stage.tapItemById(instanceId),
       openEditor: (id?: string) => this.openEditor(id),
+      openLeaderboard: (id = "level_01") => {
+        const lv = getLevelById(id);
+        if (lv) this.overlays.showLeaderboardModal(lv, { allowStartChallenge: false });
+      },
       getLevelsCount: () => ALL_LEVELS.length,
     };
 
