@@ -81,4 +81,37 @@ describe("236-Asset Registry, WebP Atlases & Bitmasks Integrity", () => {
     );
     expect(totalBytes).toBeLessThanOrEqual(2 * 1024 * 1024);
   });
+
+  it("includes complete favicon, multi-size PWA icons (any + maskable), manifest.webmanifest & sw.js", () => {
+    const requiredFiles = [
+      "public/favicon.svg",
+      "public/favicon.ico",
+      "public/manifest.webmanifest",
+      "public/sw.js",
+      "public/icons/icon-192.png",
+      "public/icons/icon-512.png",
+      "public/icons/icon-maskable-192.png",
+      "public/icons/icon-maskable-512.png",
+      "public/icons/apple-touch-icon.png",
+      "public/icons/favicon-32x32.png",
+      "public/icons/favicon-16x16.png",
+    ];
+    for (const rel of requiredFiles) {
+      const abs = path.join(ROOT, rel);
+      expect(fs.existsSync(abs), `Missing PWA file ${rel}`).toBe(true);
+      expect(fs.statSync(abs).size).toBeGreaterThan(200);
+    }
+
+    const manifest = JSON.parse(
+      fs.readFileSync(path.join(ROOT, "public/manifest.webmanifest"), "utf-8")
+    ) as {
+      id: string;
+      display: string;
+      icons: Array<{ src: string; sizes: string; purpose?: string }>;
+    };
+    expect(manifest.id).toBe("/");
+    expect(manifest.display).toBe("standalone");
+    expect(manifest.icons.some((i) => i.sizes === "512x512" && i.purpose === "any" && i.src.includes("?v="))).toBe(true);
+    expect(manifest.icons.some((i) => i.sizes === "512x512" && i.purpose === "maskable" && i.src.includes("?v="))).toBe(true);
+  });
 });

@@ -13,6 +13,7 @@
     "art:registry": "python3 tools/art-pipeline/build_registry.py",
     "art:vector": "python3 tools/art-pipeline/gen_vector_ui_vfx.py",
     "art:pack": "python3 tools/art-pipeline/process_and_pack.py",
+    "art:icons": "python3 tools/art-pipeline/gen_pwa_icons.py",
     "levels:gen": "tsx tools/level-gen/generate_levels.ts"
   },
   "dependencies": {

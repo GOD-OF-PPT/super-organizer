@@ -196,6 +196,8 @@ class SuperOrganizerApp {
       getLevelsCount: () => ALL_LEVELS.length,
     };
 
+    this.initPwaAutoUpdate();
+
     const params = new URLSearchParams(window.location.search);
     if (params.get("editor") === "1") {
       await this.openEditor(params.get("level") ?? "level_01");
@@ -323,6 +325,81 @@ class SuperOrganizerApp {
     } else if (this.currentSession.status === "victory") {
       this.storage.saveActiveSnapshot(null);
     }
+  }
+
+  private initPwaAutoUpdate(): void {
+    if (typeof window === "undefined" || !("serviceWorker" in navigator)) return;
+    const isSecureOrigin =
+      window.location.protocol === "https:" ||
+      window.location.hostname === "127.0.0.1" ||
+      window.location.hostname === "localhost";
+    if (!isSecureOrigin) return;
+
+    const versionMeta = document.querySelector<HTMLMetaElement>('meta[name="pwa-icon-version"]');
+    let activeVersion = versionMeta?.content ?? "";
+
+    const applyLiveIconVersion = (nextVer: string) => {
+      if (!nextVer || nextVer === "__ICON_HASH__" || nextVer === activeVersion) return;
+      activeVersion = nextVer;
+      if (versionMeta) versionMeta.content = nextVer;
+      const linkIds = [
+        "pwa-icon-svg",
+        "pwa-icon-32",
+        "pwa-icon-16",
+        "pwa-icon-ico",
+        "pwa-icon-apple",
+        "pwa-manifest-link",
+      ];
+      for (const id of linkIds) {
+        const el = document.getElementById(id) as HTMLLinkElement | null;
+        if (!el) continue;
+        const baseHref = el.getAttribute("href")?.split("?")[0];
+        if (baseHref) {
+          el.setAttribute("href", `${baseHref}?v=${encodeURIComponent(nextVer)}`);
+        }
+      }
+    };
+
+    const swUrl = activeVersion && activeVersion !== "__ICON_HASH__"
+      ? `./sw.js?v=${encodeURIComponent(activeVersion)}`
+      : "./sw.js";
+
+    let lastUpdateCheckMs = Date.now();
+    void navigator.serviceWorker
+      .register(swUrl, { updateViaCache: "none" })
+      .then((reg) => {
+        document.addEventListener("visibilitychange", () => {
+          if (document.visibilityState !== "visible") return;
+          const now = Date.now();
+          if (now - lastUpdateCheckMs < 60_000) return;
+          lastUpdateCheckMs = now;
+          void reg.update();
+        });
+      })
+      .catch(() => {
+        // Ignore registration errors in restricted WebViews
+      });
+
+    navigator.serviceWorker.addEventListener("message", (ev) => {
+      const data = ev.data as { type?: string; version?: string } | null;
+      if (data?.type === "PWA_ICON_VERSION" && typeof data.version === "string") {
+        applyLiveIconVersion(data.version);
+      }
+    });
+
+    navigator.serviceWorker.addEventListener("controllerchange", () => {
+      // Fallback: inspect fresh manifest.webmanifest if an open tab takes a newer SW controller
+      void fetch("./manifest.webmanifest", { cache: "no-store" })
+        .then((r) => (r.ok ? r.json() : null))
+        .then((m: { icons?: Array<{ src?: string }> } | null) => {
+          const firstSrc = m?.icons?.[0]?.src ?? "";
+          const match = /[?&]v=([0-9a-zA-Z_-]+)/.exec(firstSrc);
+          if (match?.[1]) applyLiveIconVersion(match[1]);
+        })
+        .catch(() => {
+          // Ignore offline fetch failure
+        });
+    });
   }
 
   private syncAudioSettings(): void {
