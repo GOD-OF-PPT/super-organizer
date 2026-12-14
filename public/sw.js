@@ -1,5 +1,6 @@
-/* Super Organizer H5 — Lightweight PWA Service Worker with Automatic Icon & Manifest Update */
+/* Super Organizer H5 — Lightweight PWA Service Worker with Automatic Icon & Release Update */
 const ICON_VERSION = "__ICON_HASH__";
+const BUILD_VERSION = "__BUILD_HASH__";
 const ICON_CACHE = `super-organizer-icons-${ICON_VERSION}`;
 
 const VERSIONED_ICONS = [
@@ -36,7 +37,11 @@ self.addEventListener("activate", (event) => {
       await self.clients.claim();
       const clients = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
       for (const client of clients) {
-        client.postMessage({ type: "PWA_ICON_VERSION", version: ICON_VERSION });
+        client.postMessage({
+          type: "PWA_ICON_VERSION",
+          version: ICON_VERSION,
+          buildVersion: BUILD_VERSION,
+        });
       }
     })()
   );
@@ -48,7 +53,7 @@ self.addEventListener("fetch", (event) => {
 
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
-  if (url.pathname.startsWith("/api/")) return;
+  if (url.pathname.startsWith("/api/") || url.pathname.endsWith("/version.json")) return;
 
   // Network-First (no HTTP stale cache) for HTML navigations & manifest.webmanifest so
   // installed PWAs always see fresh manifest icon URLs and auto-update their launcher icon!

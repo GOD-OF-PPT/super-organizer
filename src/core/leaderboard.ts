@@ -43,19 +43,6 @@ interface StoredLocalRow {
   updatedAt: number;
 }
 
-const BENCHMARK_NPCS: Array<{
-  id: string;
-  name: string;
-  mult: number;
-  stars: 1 | 2 | 3;
-  combo: number;
-}> = [
-  { id: "npc_01", name: "收纳小狸", mult: 0.96, stars: 3, combo: 5 },
-  { id: "npc_02", name: "阿橘整理师", mult: 1.12, stars: 2, combo: 4 },
-  { id: "npc_03", name: "晴天微缩控", mult: 1.3, stars: 2, combo: 3 },
-  { id: "npc_04", name: "周末断舍离", mult: 1.55, stars: 1, combo: 2 },
-];
-
 export function sanitizeNickname(raw: string, fallback = "整理达人"): string {
   if (typeof raw !== "string") return fallback;
   const cleaned = raw
@@ -92,20 +79,6 @@ export function compareLeaderboardEntries(
   if (a.bestTimeSec !== b.bestTimeSec) return a.bestTimeSec - b.bestTimeSec;
   if (a.maxCombo !== b.maxCombo) return b.maxCombo - a.maxCombo;
   return a.updatedAt - b.updatedAt;
-}
-
-export function buildLocalBenchmarkEntries(level: LevelData): LeaderboardEntry[] {
-  const baseTs = 1765000000000 + Math.max(0, level.levelNumber - 1) * 10000;
-  const raw = BENCHMARK_NPCS.map((npc, idx) => ({
-    playerId: npc.id,
-    nickname: npc.name,
-    bestTimeSec: Math.max(25, Math.round(level.threeStarTimeSec * npc.mult)),
-    bestStars: npc.stars,
-    maxCombo: npc.combo,
-    updatedAt: baseTs + idx * 1000,
-  }));
-  raw.sort(compareLeaderboardEntries);
-  return raw.map((row, idx) => ({ rank: idx + 1, ...row }));
 }
 
 function readLocalStore(): Record<string, StoredLocalRow[]> {
@@ -161,19 +134,12 @@ export class LeaderboardService {
   ): LeaderboardData {
     const map = new Map<string, StoredLocalRow>();
 
-    for (const npc of buildLocalBenchmarkEntries(level)) {
-      map.set(npc.playerId, {
-        playerId: npc.playerId,
-        nickname: npc.nickname,
-        bestTimeSec: npc.bestTimeSec,
-        bestStars: npc.bestStars,
-        maxCombo: npc.maxCombo,
-        updatedAt: npc.updatedAt,
-      });
-    }
-
+    // Only real player rows — never synthesize fake/NPC records
     const store = readLocalStore();
     for (const row of store[level.levelId] ?? []) {
+      if (!row || typeof row.playerId !== "string" || row.playerId.startsWith("npc_")) {
+        continue;
+      }
       map.set(row.playerId, { ...row });
     }
 
@@ -235,7 +201,9 @@ export class LeaderboardService {
     metrics: { timeSec: number; stars: 1 | 2 | 3; maxCombo: number }
   ): boolean {
     const store = readLocalStore();
-    const list = store[levelId] ? [...store[levelId]] : [];
+    const list = (store[levelId] ? [...store[levelId]] : []).filter(
+      (r) => !r.playerId.startsWith("npc_")
+    );
     const safeNick = sanitizeNickname(nickname);
     const safeTime = Math.max(3, Math.round(metrics.timeSec));
     const safeStars = normalizeStars(metrics.stars);
@@ -301,7 +269,7 @@ export class LeaderboardService {
         if (resp.ok) {
           const data = (await resp.json()) as LeaderboardData;
           if (data && data.ok && Array.isArray(data.top)) {
-            // Backfill a player's historical pre-leaderboard clear record once if missing online
+            // Backfill a player's historical cleared record once if missing online
             const rec = save.levelRecords[level.levelId];
             if (
               !data.myEntry &&

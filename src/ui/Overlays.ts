@@ -25,6 +25,7 @@ export interface OverlayCallbacks {
   onSettingsChanged: () => void;
   onCloseSettings?: () => void;
   onOpenEditor: () => void;
+  onSafeReload?: () => Promise<void>;
   getLevelProgress?: () => LevelProgressSummary | null;
 }
 
@@ -170,9 +171,12 @@ export class UIOverlays {
     this.root.innerHTML = `
       <div class="overlay-screen home-bg">
         <div class="home-header">
-          <div class="coin-pill">📦 已整洁 ${clearedCount} / ${this.levels.length}</div>
-          <div class="star-pill">★ ${totalStars} / ${maxStars}</div>
-          <button type="button" class="icon-pill-btn" id="btn-home-leaderboard">🏆 排行榜</button>
+          <div class="coin-pill">📦 ${clearedCount}/${this.levels.length}</div>
+          <div class="star-pill">★ ${totalStars}/${maxStars}</div>
+          <div class="home-header-actions">
+            <button type="button" class="icon-pill-btn cloud-pill-btn" id="btn-home-cloud">☁️ 云存档</button>
+            <button type="button" class="icon-pill-btn" id="btn-home-leaderboard">🏆 榜单</button>
+          </div>
         </div>
 
         <div class="home-hero">
@@ -207,6 +211,10 @@ export class UIOverlays {
         const ch = Number(btn.dataset.chapter) as ChapterNumber;
         this.showHome(ch);
       });
+    });
+
+    this.root.querySelector("#btn-home-cloud")?.addEventListener("click", () => {
+      this.showCloudSyncModal(activeChapterTab);
     });
 
     this.root.querySelector("#btn-home-leaderboard")?.addEventListener("click", () => {
@@ -394,10 +402,11 @@ export class UIOverlays {
 
     const renderProfileBar = () => {
       const nick = this.storage.getData().playerProfile.nickname;
+      const syncCode = this.storage.getSyncCode();
       if (!editingNick) {
         profileBarEl.innerHTML = `
           <div class="lb-nick-display">
-            <span>我的昵称：<strong>${escapeHtml(nick)}</strong></span>
+            <span>昵称：<strong>${escapeHtml(nick)}</strong> <span class="lb-code-pill">码 ${escapeHtml(syncCode)}</span></span>
             <button type="button" class="btn-ghost btn-xs" id="btn-lb-edit-nick">✏️ 改名</button>
           </div>
         `;
@@ -462,7 +471,7 @@ export class UIOverlays {
       countTextEl.textContent = `共 ${data.totalPlayers} 位整理师上榜`;
 
       if (data.top.length === 0) {
-        listEl.innerHTML = `<div class="lb-empty">本关虚位以待，成为首位通关整理师吧！</div>`;
+        listEl.innerHTML = `<div class="lb-empty">暂无玩家上榜，通关即可拿下本关首通第 1 名！</div>`;
       } else {
         listEl.innerHTML = data.top
           .map((row) => {
@@ -569,6 +578,146 @@ export class UIOverlays {
     void lastLoadedData;
     renderProfileBar();
     void loadCurrentLevel();
+  }
+
+  public showCloudSyncModal(activeChapterTab: ChapterNumber = 1): void {
+    const save = this.storage.getData();
+    const syncCode = this.storage.getSyncCode();
+    const clearedCount = Object.values(save.levelRecords).filter((r) => r.cleared).length;
+    const totalStars = Object.values(save.levelRecords).reduce((s, r) => s + r.bestStars, 0);
+    const cloudState = this.storage.getCloudSyncState();
+    const statusText =
+      cloudState === "synced"
+        ? "✅ 已开启实时云同步（发版 / 清缓存不丢档）"
+        : cloudState === "syncing"
+          ? "☁️ 正在同步云端存档..."
+          : "📱 本地多重备份（IndexedDB + Cookie，联网自动同步）";
+
+    const modal = document.createElement("div");
+    modal.className = "modal-backdrop cloud-backdrop";
+    modal.innerHTML = `
+      <div class="modal-card cloud-modal-card">
+        <div class="lb-header-row">
+          <div class="lb-title-box" style="text-align:left">
+            <div class="lb-title">☁️ 云存档与跨端找回</div>
+            <div class="lb-subtitle">发版自动保留进度 · 换浏览器 / 重装 PWA 一键找回</div>
+          </div>
+          <button type="button" class="lb-close-btn" id="btn-cloud-close" aria-label="关闭">✕</button>
+        </div>
+
+        <div class="cloud-info-card">
+          <div class="cloud-info-row">
+            <span>当前昵称</span>
+            <strong>${escapeHtml(save.playerProfile.nickname)}</strong>
+          </div>
+          <div class="cloud-info-row">
+            <span>专属云同步码</span>
+            <span class="cloud-code-group">
+              <strong class="cloud-sync-code" id="cloud-sync-code-val">${escapeHtml(syncCode)}</strong>
+              <button type="button" class="btn-ghost btn-xs" id="btn-copy-sync-code">复制</button>
+            </span>
+          </div>
+          <div class="cloud-info-row">
+            <span>当前进度</span>
+            <strong>已整洁 ${clearedCount} / ${this.levels.length} 关 · ★ ${totalStars}</strong>
+          </div>
+          <div class="cloud-status-pill ${cloudState}">${statusText}</div>
+        </div>
+
+        <div class="cloud-recover-box">
+          <div class="cloud-recover-title">🔍 找回历史进度（重装 PWA / 换设备）</div>
+          <div class="cloud-recover-row">
+            <input
+              type="text"
+              class="lb-nick-input"
+              id="input-recover-query"
+              maxlength="16"
+              placeholder="输入昵称（如：高登）或 6 位同步码"
+            />
+            <button type="button" class="btn-primary btn-sm" id="btn-recover-submit">找回</button>
+          </div>
+          <div class="cloud-recover-hint" id="cloud-recover-feedback">
+            支持通过曾设置的昵称或 6 位同步码拉取云端存档，并与本地进度安全合并。
+          </div>
+        </div>
+
+        <div class="modal-actions-col">
+          <button type="button" class="btn-secondary" id="btn-cloud-sync-now">☁️ 立即备份当前进度到云端</button>
+          <button type="button" class="btn-ghost" id="btn-cloud-safe-reload">🔄 检查新版本（保留进度刷新）</button>
+        </div>
+      </div>
+    `;
+    this.root.appendChild(modal);
+
+    const closeModal = () => modal.remove();
+    modal.querySelector("#btn-cloud-close")?.addEventListener("click", closeModal);
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) closeModal();
+    });
+
+    modal.querySelector("#btn-copy-sync-code")?.addEventListener("click", () => {
+      if (navigator.clipboard?.writeText) {
+        void navigator.clipboard
+          .writeText(syncCode)
+          .then(() => this.showToast(`同步码 ${syncCode} 已复制`))
+          .catch(() => this.showToast(`你的同步码：${syncCode}`));
+      } else {
+        this.showToast(`你的同步码：${syncCode}`);
+      }
+    });
+
+    const inputEl = modal.querySelector<HTMLInputElement>("#input-recover-query")!;
+    const submitBtn = modal.querySelector<HTMLButtonElement>("#btn-recover-submit")!;
+    const feedbackEl = modal.querySelector<HTMLElement>("#cloud-recover-feedback")!;
+
+    const runRecover = async () => {
+      const q = inputEl.value.trim();
+      if (!q) {
+        feedbackEl.textContent = "请先输入昵称或 6 位同步码";
+        return;
+      }
+      submitBtn.disabled = true;
+      submitBtn.textContent = "查询中...";
+      const res = await this.storage.recoverFromCloud(q);
+      submitBtn.disabled = false;
+      submitBtn.textContent = "找回";
+      feedbackEl.textContent = res.message;
+      if (res.ok) {
+        this.showToast(res.message);
+        closeModal();
+        this.showHome(activeChapterTab);
+      }
+    };
+
+    submitBtn.addEventListener("click", () => void runRecover());
+    inputEl.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        void runRecover();
+      }
+    });
+
+    const syncNowBtn = modal.querySelector<HTMLButtonElement>("#btn-cloud-sync-now")!;
+    syncNowBtn.addEventListener("click", async () => {
+      syncNowBtn.disabled = true;
+      syncNowBtn.textContent = "☁️ 正在备份...";
+      const ok = await this.storage.syncToCloudNow(false);
+      syncNowBtn.disabled = false;
+      syncNowBtn.textContent = "☁️ 立即备份当前进度到云端";
+      this.showToast(ok ? "☁️ 当前进度已安全备份到云端！" : "当前为离线状态，已保存在本地多重存档中");
+    });
+
+    const reloadBtn = modal.querySelector<HTMLButtonElement>("#btn-cloud-safe-reload")!;
+    reloadBtn.addEventListener("click", async () => {
+      reloadBtn.disabled = true;
+      reloadBtn.textContent = "🔄 正在同步并检查更新...";
+      if (this.cb.onSafeReload) {
+        await this.cb.onSafeReload();
+      } else {
+        await this.storage.syncToCloudNow(true);
+        window.location.reload();
+      }
+    });
   }
 
   private showRestartConfirmModal(opts: {

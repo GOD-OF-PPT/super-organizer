@@ -33,6 +33,7 @@ class SuperOrganizerApp {
   private currentSession: GameSession | null = null;
   private currentLevel: LevelData | null = null;
   private snapshotSaveTimer = 0;
+  private pendingReleaseBuild: string | null = null;
 
   public async bootstrap(): Promise<void> {
     const canvasMount = document.getElementById("canvas-mount")!;
@@ -74,6 +75,10 @@ class SuperOrganizerApp {
         this.flushSnapshotNow();
         this.currentSession = null;
         this.stage.sleepAndClearForHome();
+        if (this.pendingReleaseBuild) {
+          void this.applyPendingReleaseReload(this.pendingReleaseBuild);
+          return;
+        }
         this.overlays.showHome(this.currentLevel?.chapter ?? 1);
       },
       onNextLevel: () => {
@@ -97,10 +102,11 @@ class SuperOrganizerApp {
         }
       },
       onOpenEditor: () => void this.openEditor(),
+      onSafeReload: () => this.performSafeReload(),
       getLevelProgress: () => this.currentSession?.getProgressSummary() ?? null,
     });
 
-    this.overlays.showLoading("正在初始化 PixiJS 渲染引擎与核心图集...");
+    this.overlays.showLoading("正在初始化渲染引擎并同步云端存档...");
 
     this.stage = new GameStage(this.loader, this.sound, {
       onOpenSettings: () => {
@@ -160,8 +166,12 @@ class SuperOrganizerApp {
       onShowToast: (msg) => this.overlays.showToast(msg),
     });
 
-    await this.stage.init(canvasMount);
-    await this.loader.loadCommon();
+    const [, , hydrateRes] = await Promise.all([
+      this.stage.init(canvasMount),
+      this.loader.loadCommon(),
+      this.storage.hydrateAndSync(),
+    ]);
+    this.syncAudioSettings();
 
     this.editor = new LevelEditorOverlay(
       uiMount,
@@ -173,20 +183,29 @@ class SuperOrganizerApp {
       () => this.overlays.showHome(1)
     );
 
-    // Pause WebGL ticker & audio cleanly on mobile tab switch / screen lock
+    // Pause WebGL ticker & flush local + cloud save cleanly on mobile tab switch / screen lock / unload
     document.addEventListener("visibilitychange", () => {
       if (document.hidden) {
         this.flushSnapshotNow();
+        this.storage.flushToCloudUnload();
         this.sound.suspend();
         this.stage.setStageActive(false);
-      } else if (this.currentSession && this.currentSession.status === "playing") {
-        this.stage.setStageActive(true);
+      } else {
+        if (this.currentSession && this.currentSession.status === "playing") {
+          this.stage.setStageActive(true);
+        }
+        void this.checkAppReleaseUpdate();
       }
     });
     window.addEventListener("pagehide", () => {
       this.flushSnapshotNow();
+      this.storage.flushToCloudUnload();
       this.sound.suspend();
       this.stage.setStageActive(false);
+    });
+    window.addEventListener("beforeunload", () => {
+      this.flushSnapshotNow();
+      this.storage.flushToCloudUnload();
     });
 
     // Expose clean debug/QA handle for automated testing & inspection
@@ -204,6 +223,7 @@ class SuperOrganizerApp {
     };
 
     this.initPwaAutoUpdate();
+    void this.checkAppReleaseUpdate();
 
     const params = new URLSearchParams(window.location.search);
     if (params.get("editor") === "1") {
@@ -218,6 +238,13 @@ class SuperOrganizerApp {
     }
 
     this.overlays.showHome(1);
+    if (hydrateRes.restored) {
+      this.overlays.showToast(
+        hydrateRes.source === "cloud"
+          ? "☁️ 已自动从云端同步你的历史进度！"
+          : "💾 已自动从本地备份恢复你的进度！"
+      );
+    }
   }
 
   private async openEditor(levelId?: string): Promise<void> {
@@ -388,9 +415,12 @@ class SuperOrganizerApp {
       });
 
     navigator.serviceWorker.addEventListener("message", (ev) => {
-      const data = ev.data as { type?: string; version?: string } | null;
+      const data = ev.data as { type?: string; version?: string; buildVersion?: string } | null;
       if (data?.type === "PWA_ICON_VERSION" && typeof data.version === "string") {
         applyLiveIconVersion(data.version);
+        if (typeof data.buildVersion === "string") {
+          void this.handleDiscoveredBuildVersion(data.buildVersion);
+        }
       }
     });
 
@@ -407,6 +437,77 @@ class SuperOrganizerApp {
           // Ignore offline fetch failure
         });
     });
+  }
+
+  private async handleDiscoveredBuildVersion(remoteBuild: string): Promise<void> {
+    const buildMeta = document.querySelector<HTMLMetaElement>('meta[name="app-build-version"]');
+    const currentBuild = buildMeta?.content ?? "";
+    if (
+      !remoteBuild ||
+      remoteBuild === "dev" ||
+      remoteBuild === "__BUILD_HASH__" ||
+      !currentBuild ||
+      currentBuild === "dev" ||
+      currentBuild === "__BUILD_HASH__" ||
+      remoteBuild === currentBuild
+    ) {
+      return;
+    }
+
+    if (this.currentSession && this.currentSession.status === "playing") {
+      this.pendingReleaseBuild = remoteBuild;
+      this.overlays.showToast("✨ 发现新版本，返回手账后将自动保留进度更新");
+      return;
+    }
+
+    await this.applyPendingReleaseReload(remoteBuild);
+  }
+
+  private async applyPendingReleaseReload(remoteBuild: string): Promise<void> {
+    try {
+      if (sessionStorage.getItem("so_updated_build") === remoteBuild) {
+        return;
+      }
+      sessionStorage.setItem("so_updated_build", remoteBuild);
+    } catch {
+      // Ignore restricted sessionStorage
+    }
+    this.pendingReleaseBuild = null;
+    this.flushSnapshotNow();
+    await this.storage.syncToCloudNow(true);
+    window.location.reload();
+  }
+
+  private async checkAppReleaseUpdate(): Promise<void> {
+    const buildMeta = document.querySelector<HTMLMetaElement>('meta[name="app-build-version"]');
+    const currentBuild = buildMeta?.content ?? "";
+    if (!currentBuild || currentBuild === "dev" || currentBuild === "__BUILD_HASH__") {
+      return;
+    }
+    try {
+      const resp = await fetch(`./version.json?t=${Date.now()}`, { cache: "no-store" });
+      if (!resp.ok) return;
+      const info = (await resp.json()) as { buildVersion?: string };
+      if (typeof info.buildVersion === "string") {
+        await this.handleDiscoveredBuildVersion(info.buildVersion);
+      }
+    } catch {
+      // Ignore offline version checks
+    }
+  }
+
+  private async performSafeReload(): Promise<void> {
+    this.flushSnapshotNow();
+    await this.storage.syncToCloudNow(true);
+    try {
+      if ("serviceWorker" in navigator) {
+        const reg = await navigator.serviceWorker.getRegistration();
+        await reg?.update();
+      }
+    } catch {
+      // Ignore SW update failure
+    }
+    window.location.reload();
   }
 
   private syncAudioSettings(): void {

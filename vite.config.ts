@@ -91,7 +91,9 @@ function pwaAutoIconVersionPlugin(): Plugin {
     },
     transformIndexHtml(html) {
       iconHash = computePwaIconHash();
-      return html.replace(/__ICON_HASH__/g, iconHash);
+      return html
+        .replace(/__ICON_HASH__/g, iconHash)
+        .replace(/__BUILD_HASH__/g, "dev");
     },
     configureServer(server) {
       server.middlewares.use((req, res, next) => {
@@ -108,7 +110,16 @@ function pwaAutoIconVersionPlugin(): Plugin {
           const swSrc = fs.readFileSync(path.join(PUBLIC_DIR, "sw.js"), "utf-8");
           res.setHeader("Content-Type", "application/javascript; charset=utf-8");
           res.setHeader("Cache-Control", "no-cache");
-          res.end(swSrc.replace(/__ICON_HASH__/g, iconHash));
+          res.end(
+            swSrc.replace(/__ICON_HASH__/g, iconHash).replace(/__BUILD_HASH__/g, "dev")
+          );
+          return;
+        }
+        if (cleanPath === "/version.json") {
+          iconHash = computePwaIconHash();
+          res.setHeader("Content-Type", "application/json; charset=utf-8");
+          res.setHeader("Cache-Control", "no-store");
+          res.end(JSON.stringify({ buildVersion: "dev", iconVersion: iconHash }));
           return;
         }
         next();
@@ -118,11 +129,53 @@ function pwaAutoIconVersionPlugin(): Plugin {
       const distDir = path.join(ROOT, "dist");
       if (!fs.existsSync(distDir)) return;
       iconHash = computePwaIconHash();
-      fs.writeFileSync(path.join(distDir, "manifest.webmanifest"), buildManifestJson(iconHash), "utf-8");
+
+      // Compute deterministic build hash across built JS/CSS assets + index.html + iconHash
+      const buildHasher = crypto.createHash("sha256");
+      buildHasher.update(iconHash);
+      const indexPath = path.join(distDir, "index.html");
+      let indexHtml = fs.existsSync(indexPath) ? fs.readFileSync(indexPath, "utf-8") : "";
+      buildHasher.update(indexHtml);
+      const assetsDir = path.join(distDir, "assets");
+      if (fs.existsSync(assetsDir)) {
+        for (const entry of fs.readdirSync(assetsDir).sort()) {
+          const full = path.join(assetsDir, entry);
+          if (fs.statSync(full).isFile()) {
+            buildHasher.update(entry);
+            buildHasher.update(fs.readFileSync(full));
+          }
+        }
+      }
+      const buildHash = buildHasher.digest("hex").slice(0, 8);
+
+      if (indexHtml) {
+        indexHtml = indexHtml.replace(
+          /(<meta name="app-build-version" content=")[^"]*(")/,
+          `$1${buildHash}$2`
+        );
+        fs.writeFileSync(indexPath, indexHtml, "utf-8");
+      }
+
+      fs.writeFileSync(
+        path.join(distDir, "manifest.webmanifest"),
+        buildManifestJson(iconHash),
+        "utf-8"
+      );
+      fs.writeFileSync(
+        path.join(distDir, "version.json"),
+        JSON.stringify({ buildVersion: buildHash, iconVersion: iconHash }, null, 2) + "\n",
+        "utf-8"
+      );
       const swDistPath = path.join(distDir, "sw.js");
       if (fs.existsSync(swDistPath)) {
         const swContent = fs.readFileSync(swDistPath, "utf-8");
-        fs.writeFileSync(swDistPath, swContent.replace(/__ICON_HASH__/g, iconHash), "utf-8");
+        fs.writeFileSync(
+          swDistPath,
+          swContent
+            .replace(/__ICON_HASH__/g, iconHash)
+            .replace(/__BUILD_HASH__/g, buildHash),
+          "utf-8"
+        );
       }
     },
   };

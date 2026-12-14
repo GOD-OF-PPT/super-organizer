@@ -178,8 +178,15 @@ body,
 .home-header {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   margin-bottom: 10px;
+}
+
+.home-header-actions {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
 }
 
 .coin-pill,
@@ -188,17 +195,21 @@ body,
   background: var(--card);
   border: 2.5px solid var(--ink);
   border-radius: 999px;
-  padding: 5px 12px;
-  font-size: 13px;
+  padding: 5px 10px;
+  font-size: 12.5px;
   font-weight: 800;
   color: var(--ink);
+  white-space: nowrap;
   box-shadow: 0 3px 0 rgba(74, 53, 37, 0.15);
 }
 
 .icon-pill-btn {
-  margin-left: auto;
   cursor: pointer;
   background: #fff2cc;
+}
+
+.cloud-pill-btn {
+  background: #dff4fa;
 }
 
 .home-hero {
@@ -995,6 +1006,111 @@ body,
   display: inline-flex;
   align-items: center;
   gap: 4px;
+}
+
+.lb-code-pill {
+  display: inline-block;
+  margin-left: 4px;
+  background: #efe2c8;
+  color: #6b523e;
+  border-radius: 6px;
+  padding: 1px 5px;
+  font-size: 10.5px;
+  font-weight: 800;
+}
+
+/* Cloud Save & Recovery Modal */
+.cloud-backdrop {
+  z-index: 50;
+  padding: 14px;
+}
+
+.cloud-modal-card {
+  max-width: 370px;
+  padding: 16px 15px;
+}
+
+.cloud-info-card {
+  background: #f8f0e2;
+  border: 2px solid #dfd0b8;
+  border-radius: 14px;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.cloud-info-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12.5px;
+  color: #6b523e;
+}
+
+.cloud-info-row strong {
+  color: var(--ink);
+}
+
+.cloud-code-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cloud-sync-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 14px;
+  letter-spacing: 1px;
+  background: #fff8e2;
+  border: 1.5px solid #d9b45c;
+  border-radius: 8px;
+  padding: 1px 7px;
+}
+
+.cloud-status-pill {
+  margin-top: 2px;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 800;
+  border-radius: 999px;
+  padding: 4px 10px;
+  background: #eee3ce;
+  color: #6b523e;
+}
+
+.cloud-status-pill.synced {
+  background: #dff6e4;
+  color: #216e39;
+}
+
+.cloud-recover-box {
+  background: #fff8ea;
+  border: 2px dashed #d8bf95;
+  border-radius: 14px;
+  padding: 10px 11px;
+  margin-bottom: 12px;
+}
+
+.cloud-recover-title {
+  font-size: 12px;
+  font-weight: 900;
+  color: var(--ink);
+  margin-bottom: 7px;
+}
+
+.cloud-recover-row {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.cloud-recover-hint {
+  margin-top: 6px;
+  font-size: 11px;
+  line-height: 1.45;
+  color: #7c624d;
 }
 
 /* Anti-Accidental Restart Confirmation Modal */

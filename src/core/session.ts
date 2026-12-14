@@ -123,17 +123,62 @@ export class GameSession {
       return input;
     });
 
+    let validRemainingInputs: OcclusionItemInput[] | null = null;
+    let validRemainingSet: Set<string> | null = null;
+
     if (snapshot && snapshot.levelId === level.levelId) {
       const remainingSet = new Set(snapshot.remainingSceneItemIds);
       const remainingInputs: OcclusionItemInput[] = [];
       for (const inp of allInputs) {
         if (remainingSet.has(inp.instanceId)) {
           remainingInputs.push(inp);
-        } else {
+        }
+      }
+
+      // Verify snapshot integrity against current level.json (protects against future level edits)
+      const availByCategory = new Map<string, number>();
+      for (const inp of remainingInputs) {
+        availByCategory.set(inp.categoryId, (availByCategory.get(inp.categoryId) ?? 0) + 1);
+      }
+      for (const b of snapshot.bufferSlots ?? []) {
+        availByCategory.set(b.categoryId, (availByCategory.get(b.categoryId) ?? 0) + 1);
+      }
+      for (const h of snapshot.holdTrayItems ?? []) {
+        availByCategory.set(h.categoryId, (availByCategory.get(h.categoryId) ?? 0) + 1);
+      }
+
+      const neededByCategory = new Map<string, number>();
+      for (const box of snapshot.activeBoxes ?? []) {
+        const need = Math.max(0, box.targetCount - box.settledCount);
+        if (need > 0) {
+          neededByCategory.set(box.categoryId, (neededByCategory.get(box.categoryId) ?? 0) + need);
+        }
+      }
+      for (const q of snapshot.remainingBoxQueue ?? []) {
+        neededByCategory.set(q.categoryId, (neededByCategory.get(q.categoryId) ?? 0) + q.targetCount);
+      }
+
+      let snapshotConsistent = remainingInputs.length > 0 || neededByCategory.size === 0;
+      for (const [cat, need] of neededByCategory.entries()) {
+        if ((availByCategory.get(cat) ?? 0) < need) {
+          snapshotConsistent = false;
+          break;
+        }
+      }
+
+      if (snapshotConsistent) {
+        validRemainingInputs = remainingInputs;
+        validRemainingSet = remainingSet;
+      }
+    }
+
+    if (snapshot && validRemainingInputs && validRemainingSet) {
+      for (const inp of allInputs) {
+        if (!validRemainingSet.has(inp.instanceId)) {
           this.pickedIds.add(inp.instanceId);
         }
       }
-      this.occlusion = new OcclusionSystem(remainingInputs, masks);
+      this.occlusion = new OcclusionSystem(validRemainingInputs, masks);
       this.elapsedSec = snapshot.elapsedSec;
       this.reviveUsedCount = snapshot.reviveUsedCount;
       this.extraBoxUnlocked = snapshot.extraBoxUnlocked;
@@ -652,16 +697,42 @@ export class GameSession {
   }
 
   public exportSnapshot(): InLevelSnapshot {
-    const activeBoxes = this.activeBoxes
-      .filter((b): b is ActiveBoxState => b !== null)
-      .map((b) => ({
-        slotIndex: b.slotIndex,
-        categoryId: b.categoryId,
-        targetCount: b.targetCount,
-        settledCount: b.settledCount,
-      }));
+    // Fold any in-flight items atomically into the exported snapshot so mid-flight reloads/unloads
+    // can never drop a picked item or desync box counts.
+    const queueCopy = this.remainingBoxQueue.map((q) => ({ ...q }));
+    const activeBoxes: InLevelSnapshot["activeBoxes"] = [];
+    for (const b of this.activeBoxes) {
+      if (!b) continue;
+      const effectiveSettled = b.settledCount + b.inFlightCount;
+      if (effectiveSettled >= b.targetCount) {
+        const nextSpec = queueCopy.shift();
+        if (nextSpec) {
+          activeBoxes.push({
+            slotIndex: b.slotIndex,
+            categoryId: nextSpec.categoryId,
+            targetCount: nextSpec.targetCount,
+            settledCount: 0,
+          });
+        }
+      } else {
+        activeBoxes.push({
+          slotIndex: b.slotIndex,
+          categoryId: b.categoryId,
+          targetCount: b.targetCount,
+          settledCount: effectiveSettled,
+        });
+      }
+    }
 
-    // Snapshot captures strictly settled state (caller calls after settle)
+    const bufferCopy = this.bufferSlots.map((b) => ({ ...b }));
+    const existingIds = new Set(bufferCopy.map((b) => b.instanceId));
+    for (const pending of this.pendingBufferItems.values()) {
+      if (!existingIds.has(pending.instanceId)) {
+        bufferCopy.push({ ...pending });
+        existingIds.add(pending.instanceId);
+      }
+    }
+
     return {
       levelId: this.level.levelId,
       sceneId: this.level.sceneId,
@@ -671,8 +742,8 @@ export class GameSession {
       unlockedBufferSlots: this.unlockedBufferSlots,
       maxCombo: this.maxCombo,
       activeBoxes,
-      remainingBoxQueue: this.remainingBoxQueue.map((q) => ({ ...q })),
-      bufferSlots: this.bufferSlots.map((b) => ({ ...b })),
+      remainingBoxQueue: queueCopy,
+      bufferSlots: bufferCopy,
       holdTrayItems: this.holdTrayItems.map((b) => ({ ...b })),
       remainingSceneItemIds: this.occlusion.getRemainingIds(),
       savedAtMs: Date.now(),

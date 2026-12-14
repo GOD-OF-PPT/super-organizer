@@ -133,6 +133,7 @@ export interface InLevelSnapshot {
 export interface PlayerProfile {
   playerId: string;
   nickname: string;
+  syncCode?: string;
 }
 
 export interface SaveData {
@@ -174,4 +175,6 @@ export interface SaveData {
     }
   >;
   activeSnapshot: InLevelSnapshot | null;
+  updatedAtMs?: number;
+  snapshotUpdatedAtMs?: number;
 }
